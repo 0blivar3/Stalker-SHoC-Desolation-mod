@@ -1,0 +1,201 @@
+;-------------------------------------------------------------------------------------
+;-- GARBAGE
+;-------------------------------------------------------------------------------------
+
+[logic@gar_dolg_blokpost_camper1]
+active = walker@gar_dolg_blokpost_camper1
+
+[walker@gar_dolg_blokpost_camper1]
+path_walk = camper_walk1
+path_look = camper_look1
+meet = meet@neutral
+
+
+[logic@gar_dolg_blokpost_camper2]
+active = walker@gar_dolg_blokpost_camper2
+
+[walker@gar_dolg_blokpost_camper2]
+path_walk = camper_walk2
+path_look = camper_look2
+meet = meet@neutral
+
+
+[logic@gar_dolg_blokpost_camper3]
+active = walker@gar_dolg_blokpost_camper3
+
+[walker@gar_dolg_blokpost_camper3]
+path_walk = camper_walk3
+path_look = camper_look3
+meet = meet@neutral
+
+
+[logic@gar_dolg_blokpost_zoneguard1]
+active = walker@gar_dolg_blokpost_zoneguard1
+meet = meet@zoneguard1
+on_death = death@prapor
+
+[walker@gar_dolg_blokpost_zoneguard1]
+path_walk = zoneguard_walk1
+path_look = zoneguard_look1
+meet = meet@zoneguard1
+soundgroup = gar_dolg_zoneguard
+danger = danger_condition@gar_angar_seryi
+
+[meet@zoneguard1]
+meet_state = 7|guard@talk_hello
+meet_state_wpn = 7|guard@talk_hello
+victim = 7|actor
+victim_wpn = 7|actor
+use	= true
+use_wpn = true
+;meet_dialog = gar_dolg_blokpost
+
+
+[death@prapor]
+on_info = %+sar2_death_18%
+
+[logic@gar_dolg_blokpost_zoneguard2]
+active = walker@gar_dolg_blokpost_zoneguard2
+
+[walker@gar_dolg_blokpost_zoneguard2]
+path_walk = zoneguard_walk2
+path_look = zoneguard_look2
+meet = meet@zoneguard2
+soundgroup = gar_dolg_zoneguard
+danger = danger_condition@gar_angar_seryi
+
+[logic@gar_dolg_blokpost_zoneguard3]
+active = walker@gar_dolg_blokpost_zoneguard3
+
+[walker@gar_dolg_blokpost_zoneguard3]
+path_walk = zoneguard_walk3
+path_look = zoneguard_look3
+meet = meet@zoneguard2
+soundgroup = gar_dolg_zoneguard
+danger = danger_condition@gar_angar_seryi
+
+[meet@zoneguard2]
+meet_state = 7|guard@talk_hello
+meet_state_wpn = 7|guard@talk_hello
+victim = 7|actor
+victim_wpn = 7|actor
+use	= true
+use_wpn = true
+;meet_dialog = gar_dolg_blokpost
+
+
+
+[logic@gar_dolg_blokpost_kamp1]
+active = kamp@gar_dolg_blokpost_kamp1
+
+[kamp@gar_dolg_blokpost_kamp1]
+center_point = kamp_point
+meet = meet@neutral
+soundgroup = gar_dolg_blokpost
+path_walk = kamp_point_task
+
+
+[logic@gar_dolg_blokpost_kamp2]
+active = kamp@gar_dolg_blokpost_kamp2
+
+[kamp@gar_dolg_blokpost_kamp2]
+center_point = kamp_point
+path_walk = kamp_point_task
+meet = meet@neutral
+soundgroup = gar_dolg_blokpost
+
+
+[logic@gar_dolg_blokpost_kamp3]
+active = kamp@gar_dolg_blokpost_kamp3
+
+[kamp@gar_dolg_blokpost_kamp3]
+center_point = kamp_point
+path_walk = kamp_point_task
+meet = meet@neutral
+soundgroup = gar_dolg_blokpost
+
+
+[logic@gar_dolg_blokpost_kamp4]
+active = kamp@gar_dolg_blokpost_kamp4
+
+[kamp@gar_dolg_blokpost_kamp4]
+center_point = kamp_point
+path_walk = kamp_point_task
+meet = meet@neutral
+soundgroup = gar_dolg_blokpost
+
+
+[logic@gar_dolg_blokpost_kamp5]
+active = kamp@gar_dolg_blokpost_kamp5
+
+[kamp@gar_dolg_blokpost_kamp5]
+center_point = kamp_point
+path_walk = kamp_point_task
+meet = meet@neutral
+soundgroup = gar_dolg_blokpost
+
+
+[logic@gar_dolg_blokpost_patrol]
+active = walker@gar_dolg_blokpost_patrol
+
+[walker@gar_dolg_blokpost_patrol]
+path_walk = patrol
+
+
+[logic@gar_dolg_blokpost_raid1]
+active = patrol@gar_dolg_blokpost_raid1
+
+[patrol@gar_dolg_blokpost_raid1]
+path_walk = raid_walk
+formation = back
+
+[danger_condition@gar_angar_seryi]
+ignore_distance = 15
+ignore_ distance_corpse = 0
+
+;*****************************************************************
+;Fleshes (Dolg Quest)
+;*****************************************************************
+[logic@gar_nest_flesh]
+active = mob_home@gar_nest_flesh
+
+[mob_home@gar_nest_flesh]
+path_home = home
+home_min_radius = 15
+home_max_radius = 30
+
+
+;*****************************************************************
+;Dogs 
+;*****************************************************************
+[logic@gar_dogs_nest]
+active = mob_home@gar_dogs_nest
+
+[mob_home@gar_dogs_nest]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+;*****************************************************************
+;Dogs 2
+;*****************************************************************
+[logic@gar_dogs_nest2]
+active = mob_home@gar_dogs_nest2
+
+[mob_home@gar_dogs_nest2]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+
+;----------------
+;----- meet -----
+;----------------
+
+[meet@neutral]
+meet_state = 5|guard@wait
+meet_state_wpn = 10|backoff@threat_weap
+victim = 10|actor
+victim_wpn = 10|actor
+use = true
+use_wpn = true

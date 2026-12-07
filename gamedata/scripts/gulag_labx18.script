@@ -1,0 +1,123 @@
+local t = {}
+
+function load_job(sj, gname, type, squad, groups)
+--'--------------------------------------------------------------------------	
+--' Labx18
+--'--------------------------------------------------------------------------	
+	if type == "dar_poltergeist_ring" then
+	    t = { section = "logic@dar_poltergeist_ring_base",
+		    idle = 0,
+		    prior = 10, state = {0},
+		    online = true,
+		    in_rest = "", out_rest = "",
+	    }
+	    table.insert(sj, t)
+	    t = { section = "logic@dar_poltergeist_ring_1_1",
+		    idle = 0,
+		    prior = 5, state = {0},
+		    online = false,
+		    in_rest = "", out_rest = "",
+	    }
+	    table.insert(sj, t)
+	    t = { section = "logic@dar_poltergeist_ring_1_2",
+		    idle = 0,
+		    prior = 5, state = {0},
+		    online = false,
+		    in_rest = "", out_rest = "",
+	    }
+	    table.insert(sj, t)
+	    t = { section = "logic@dar_poltergeist_ring_end",
+		    idle = 0,
+		    prior = 5, state = {0},
+		    online = false,
+		    in_rest = "", out_rest = "",
+	    }
+	    table.insert(sj, t)
+	    t = { section = "logic@dar_poltergeist_ring_end",
+		    idle = 0,
+		    prior = 5, state = {0},
+		    online = false,
+		    in_rest = "", out_rest = "",
+	    }
+	    table.insert(sj, t)
+	    t = { section = "logic@dar_poltergeist_ring_end",
+		    idle = 0,
+		    prior = 5, state = {0},
+		    online = false,
+		    in_rest = "", out_rest = "",
+	    }
+	    table.insert(sj, t)
+	end
+	
+	if type == "dar_poltergeist_tele" then
+	    t = { section = "logic@dar_poltergeist",
+		    idle = 0,
+		    prior = 5, state = {0},
+		    in_rest = "", out_rest = "dar_poltergeist_tele_restr",
+	    }
+	    table.insert(sj, t)
+	end
+
+	if type == "dar_angar_gigant" then
+		t = { section = "logic@angar_gigant",
+			idle = 0,
+			prior = 5, state = {0},
+			in_rest = "", out_rest = "dar_angar_gigant_territory",
+		}
+		table.insert(sj, t)
+	end
+
+end
+
+
+
+
+function load_states(gname, type)
+
+	if type == "dar_poltergeist_tele" then
+		return function(gulag)
+			return 0
+		end
+	end
+	
+	if type == "dar_angar_gigant" then        
+		return function(gulag)
+			return 0
+		end
+	end
+	
+	if type == "dar_poltergeist_ring" then        
+		return function(gulag)
+			return 0 
+		end
+	end
+	
+end
+
+--------------------------------------------------------------------------
+-- Dynamic ltx
+--------------------------------------------------------------------------
+function load_ltx(gname, type)
+	return nil
+end
+
+function checkStalker(npc_community, gulag_type, npc_rank, se_obj)
+	return false
+end
+
+function checkMonster(npc_community, gulag_type, npc_rank, se_obj)
+
+    if gulag_type == "dar_poltergeist_tele" then
+		return npc_community == "poltergeist"
+	end
+		
+	if gulag_type == "dar_angar_gigant" then
+		return npc_community == "pseudo_gigant"
+	end
+	
+	if gulag_type == "dar_poltergeist_ring" then
+		return npc_community == "poltergeist"
+	end
+
+	return false
+end

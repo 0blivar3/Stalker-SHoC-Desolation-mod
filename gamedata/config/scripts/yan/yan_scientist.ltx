@@ -1,0 +1,36 @@
+[logic]
+active = walker@yan_start
+actor_dialogs = actor_dialogs
+combat_ignore = combat_ignore
+trade = misc\trade_ecolog.ltx
+inv_max_weight = 10000
+
+[walker@yan_start]
+path_walk = yan_ucheniy_walk_talk
+path_look = yan_ucheniy_look_talk
+combat_ignore_cond = always
+danger = danger_condition@yan_ecolog
+def_state_standing = yan_professor_wait
+def_state_moving1 = yan_professor_walk
+def_state_moving2 = yan_professor_walk
+def_state_moving3 = yan_professor_walk
+meet = meet@yan_general_scientist_1
+
+[meet@yan_general_scientist_1]
+meet_state 		= 1 | yan_professor_wait@yantar_professor_talk_1
+meet_state_wpn 	= 1 | yan_professor_wait@yantar_professor_talk_1
+victim 			= 1 | actor
+victim_wpn 		= nil
+use             = true
+use_wpn         = false
+abuse = false
+precond = usability
+
+[danger_condition@yan_ecolog]
+ignore_distance = 0
+
+[actor_dialogs]
+id = yantar_general_ucheniy_talk_start,yantar_general_ucheniy_talk_end
+
+[combat_ignore]
+combat_ignore_cond = always

@@ -1,0 +1,819 @@
+;-------------------------------------------------------------------------------------------------
+;-- ESCAPE BLOCKPOST
+;-------------------------------------------------------------------------------------------------
+[logic@esc_blockpost_patrol1]
+active = patrol@esc_blokpost_day_patrol_commander
+
+[patrol@esc_blokpost_day_patrol_commander]
+path_walk = day_patrol_walk
+path_look = day_patrol_look
+formation = back
+commander = true
+
+
+[logic@esc_blockpost_follower1]
+active = patrol@esc_blokpost_day_patrol_follower1
+
+[patrol@esc_blokpost_day_patrol_follower1]
+path_walk = day_patrol_walk
+path_look = day_patrol_look
+formation = back
+commander = false
+
+
+[logic@esc_blockpost_follower2]
+active = patrol@esc_blokpost_day_patrol_follower2
+
+[patrol@esc_blokpost_day_patrol_follower2]
+path_walk = day_patrol_walk
+path_look = day_patrol_look
+formation = back
+commander = false
+
+
+[logic@esc_blockpost_commander_day]
+active = camper@esc_blockpost_commander_day
+on_death = death@commander
+
+[camper@esc_blockpost_commander_day]
+path_walk = commander_walk
+path_look = commander_look
+
+[death@commander]
+on_info = %+esc_commander_die%
+
+
+[logic@esc_blockpost_post1]
+active = walker@esc_blockpost_post1
+
+[walker@esc_blockpost_post1]
+path_walk = post_walk1
+path_look = post_look1
+
+
+[logic@esc_blockpost_post2]
+active = walker@esc_blockpost_post2
+
+[walker@esc_blockpost_post2]
+path_walk = post_walk2
+path_look = post_look2
+
+
+[logic@esc_blockpost_camper_day]
+active = camper@esc_blockpost_camper_day
+
+[camper@esc_blockpost_camper_day]
+path_walk = camper_day_walk
+path_look = camper_day_look
+sniper = true
+def_state_campering = threat
+
+
+[logic@esc_blockpost_patrol_yard]
+active = walker@esc_blockpost_patrol_yard
+
+[walker@esc_blockpost_patrol_yard]
+path_walk = patrol_yard_walk
+
+
+[logic@esc_blockpost_watch_tv1]
+active = walker@esc_blockpost_watch_tv1
+
+[walker@esc_blockpost_watch_tv1]
+path_walk = watch_walk1
+path_look = watch_look1
+
+
+[logic@esc_blockpost_watch_tv2]
+active = walker@esc_blockpost_watch_tv2
+
+[walker@esc_blockpost_watch_tv2]
+path_walk = watch_walk2
+path_look = watch_look2
+
+
+[logic@esc_blockpost_kamp1]
+active = kamp@esc_blockpost_kamp1
+
+[kamp@esc_blockpost_kamp1]
+center_point = kamp
+path_walk = kamp_task
+soundgroup = esc_blokpost_soldier
+
+
+[logic@esc_blockpost_kamp2]
+active = kamp@esc_blockpost_kamp2
+on_death = death@commander
+
+[kamp@esc_blockpost_kamp2]
+center_point = kamp
+path_walk = kamp_task
+soundgroup = esc_blokpost_soldier
+
+
+[logic@esc_blockpost_sleep1]
+active = sleeper@esc_blockpost_sleep1
+
+[sleeper@esc_blockpost_sleep1]
+path_main = sleep1
+wakeable = false
+
+
+[logic@esc_blockpost_sleep2]
+active = sleeper@esc_blockpost_sleep2
+
+[sleeper@esc_blockpost_sleep2]
+path_main = sleep2
+wakeable = false
+
+
+[logic@esc_blockpost_sleep3]
+active = sleeper@esc_blockpost_sleep3
+
+[sleeper@esc_blockpost_sleep3]
+path_main = sleep3
+wakeable = false
+
+
+[logic@esc_blockpost_sleep4]
+active = sleeper@esc_blockpost_sleep4
+
+[sleeper@esc_blockpost_sleep4]
+path_main = sleep4
+wakeable = false
+
+
+[logic@esc_blockpost_comander_guard1]
+active = walker@esc_blockpost_comander_guard1
+
+[walker@esc_blockpost_comander_guard1]
+path_walk = guard_walk1
+path_look = guard_look1
+
+
+[logic@esc_blockpost_comander_guard2]
+active = walker@esc_blockpost_comander_guard2
+
+[walker@esc_blockpost_comander_guard2]
+path_walk = guard_walk2
+path_look = guard_look2
+
+
+[logic@esc_blockpost_camper1]
+active = camper@esc_blockpost_camper1
+
+[camper@esc_blockpost_camper1]
+path_walk = camper1_walk
+path_look = camper1_look
+sniper = true
+
+
+[logic@esc_blockpost_camper2]
+active = camper@esc_blockpost_camper2
+
+[camper@esc_blockpost_camper2]
+path_walk = camper2_walk
+path_look = camper2_look
+sniper = true
+
+
+[logic@esc_blockpost_alarm_patrol1]
+active = walker@esc_blockpost_alarm_patrol1
+
+[walker@esc_blockpost_alarm_patrol1]
+path_walk = alarm1_walk
+
+
+[logic@esc_blockpost_alarm_patrol2]
+active = walker@esc_blockpost_alarm_patrol2
+
+[walker@esc_blockpost_alarm_patrol2]
+path_walk = alarm2_walk
+
+
+;-----------------------------------------------------------------------------
+;------------------------------  ESCAPE SPECNAZ  -----------------------------
+;-----------------------------------------------------------------------------
+[logic@esc_specnaz_kamp]
+active = kamp@esc_specnaz_kamp
+
+[kamp@esc_specnaz_kamp]
+center_point = kamp
+soundgroup = esc_blokpost_specnaz
+
+
+[logic@esc_specnaz_raid1]
+active = walker@esc_specnaz_raid1
+
+[walker@esc_specnaz_raid1]
+path_walk = way1
+path_look = look1
+on_signal = start_raid| patrol@esc_specnaz_raid1
+
+[patrol@esc_specnaz_raid1]
+path_walk = walk_raid1
+formation = line
+commander = true
+move_type = raid
+
+
+[logic@esc_specnaz_raid2]
+active = walker@esc_specnaz_raid2
+
+[walker@esc_specnaz_raid2]
+path_walk = way2
+path_look = look2
+on_signal = start_raid| patrol@esc_specnaz_raid2
+
+[patrol@esc_specnaz_raid2]
+path_walk = walk_raid2
+formation = line
+commander = true
+move_type = raid
+
+
+[logic@esc_specnaz_follower1]
+active = walker@esc_specnaz_follower1
+
+[walker@esc_specnaz_follower1]
+path_walk = way3
+path_look = look1
+on_signal = start_raid| patrol@esc_specnaz_follower1
+
+[patrol@esc_specnaz_follower1]
+path_walk = walk_raid1
+formation = line
+move_type = raid
+
+
+[logic@esc_specnaz_follower2]
+active = walker@esc_specnaz_follower2
+
+[walker@esc_specnaz_follower2]
+path_walk = way4
+path_look = look1
+on_signal = start_raid| patrol@esc_specnaz_follower2
+
+[patrol@esc_specnaz_follower2]
+path_walk = walk_raid1
+formation = line
+move_type = raid
+
+
+[logic@esc_specnaz_follower3]
+active = walker@esc_specnaz_follower3
+
+[walker@esc_specnaz_follower3]
+path_walk = way5
+path_look = look2
+on_signal = start_raid| patrol@esc_specnaz_follower3
+
+[patrol@esc_specnaz_follower3]
+path_walk = walk_raid2
+formation = line
+move_type = raid
+
+
+[logic@esc_specnaz_follower4]
+active = walker@esc_specnaz_follower4
+
+[walker@esc_specnaz_follower4]
+path_walk = way6
+path_look = look2
+on_signal = start_raid| patrol@esc_specnaz_follower4
+
+[patrol@esc_specnaz_follower4]
+path_walk = walk_raid2
+formation = line
+move_type = raid
+
+;-------------------------------------------------------------------------------------------------
+;-- ESCAPE LAGER
+;-------------------------------------------------------------------------------------------------
+; Волк
+[logic@esc_lager_volk]
+active = walker@esc_lager_volk_walker3
+on_death = death@wolf
+
+[walker@esc_lager_volk_walker3]
+path_walk = wolf_walk
+path_look = wolf_look
+meet = meet@wolf
+danger = danger_condition@shustryi
+
+[meet@wolf]
+meet_state		= 15|guard@wait
+meet_state_wpn	= 15|backoff@threat_weap
+victim		= 15|actor
+victim_wpn		= 15|actor
+use			= true
+use_wpn		= false
+syndata		= backoff@threat_weap
+;meet_dialog = {-agroprom_military_case_have} escape_lager_volk_talk, escape_lager_leader_hello
+
+[death@wolf]
+on_info = %+esc_wolf_dead%
+
+
+;Fanat
+[logic@esc_lager_fanat]
+active = walker@esc_lager_fanat
+on_death = death@fanat
+
+[walker@esc_lager_fanat]
+path_walk = wolf_walk
+path_look = wolf_look
+meet = meet@wolf
+danger = danger_condition@shustryi
+
+;Шустрый
+
+[logic@esc_lager_shustryi]
+active = sleeper4@esc_lager
+combat_ignore = combat_ignore
+
+[sleeper4@esc_lager]
+path_main = sleep4
+meet = meet@friend
+danger = danger_condition@shustryi
+
+[danger_condition@shustryi]
+ignore_distance = 0
+
+;охранники
+
+[logic@esc_lager_zoneguard1]
+active = walker@esc_lager_zoneguard1
+
+[walker@esc_lager_zoneguard1]
+path_walk  = guard_walk1
+path_look  = guard_look1
+meet = meet@zoneguard_novice_lager1
+
+[meet@zoneguard_novice_lager1]
+meet_state 		= 10| wait@talk_hello
+meet_state_wpn 	= 10| threat@threat_weap
+victim 			= 10| actor
+victim_wpn 		= 10| actor
+use			= true
+use_wpn		= true
+;meet_dialog		= escape_lager_guard_start_dialog
+
+
+[logic@esc_lager_zoneguard2]
+active = walker@esc_lager_zoneguard2
+
+[walker@esc_lager_zoneguard2]
+path_walk  = guard_walk2
+path_look  = guard_look2
+meet = meet@zoneguard_novice_lager2
+
+[meet@zoneguard_novice_lager2]
+meet_state 		= 10| wait@talk_hello
+meet_state_wpn 	= 10| threat@threat_weap
+victim 			= 10| actor
+victim_wpn 		= 10| actor
+use			= true
+use_wpn		= true
+;meet_dialog		= escape_lager_guard_start_dialog
+
+
+[logic@esc_lager_walker1]
+active = walker1@esc_lager
+
+[walker1@esc_lager]
+path_walk  = guard_walk1
+path_look  = guard_look1
+meet = meet@lager
+
+
+[logic@esc_lager_walker2]
+active = walker2@esc_lager
+
+[walker2@esc_lager]
+path_walk  = guard_walk2
+path_look  = guard_look2
+meet = meet@lager
+
+
+[logic@esc_lager_walker3]
+active = walker3@esc_lager
+
+[walker3@esc_lager]
+path_walk  = guard_walk3
+meet = meet@lager
+
+
+[logic@esc_lager_walker4]
+active = walker4@esc_lager
+
+[walker4@esc_lager]
+path_walk  = guard_walk4
+meet = meet@lager
+
+
+; сид€щие днЄм у костра
+[logic@esc_lager_kamp1]
+active = kamp1@esc_lager
+
+[kamp1@esc_lager]
+center_point  = camp_center
+path_walk = camp_center_task
+soundgroup = esc_lager
+meet = meet@lager
+
+
+;сп€щие ночью
+[logic@esc_lager_sleeper1]
+active = sleeper1@esc_lager
+
+[sleeper1@esc_lager]
+path_main = sleep1
+meet = meet@lager
+
+
+[logic@esc_lager_sleeper2]
+active = sleeper2@esc_lager
+
+[sleeper2@esc_lager]
+path_main = sleep2
+meet = meet@lager
+
+
+[logic@esc_lager_sleeper3]
+active = sleeper3@esc_lager
+
+[sleeper3@esc_lager]
+path_main = sleep3
+meet = meet@lager
+
+
+;сп€щие ночью и днЄм
+
+[logic@esc_lager_sleeper5]
+active = sleeper5@esc_lager
+
+[sleeper5@esc_lager]
+path_main = sleep5
+meet = meet@lager
+
+
+[logic@esc_lager_sleeper6]
+active = sleeper6@esc_lager
+
+[sleeper6@esc_lager]
+path_main = sleep6
+meet = meet@lager
+
+
+[logic@esc_lager_sleeper7]
+active = sleeper7@esc_lager
+
+[sleeper7@esc_lager]
+path_main = sleep7
+meet = meet@lager
+
+[meet@lager]
+;meet_dialog = esc_lager_no_talk
+
+[combat_ignore]
+
+[death@fanat]
+on_info = %+esc_fanat_die%
+;-----------------------------------
+;----- Soldiers on the bridge ------
+;-----------------------------------
+
+[logic@esc_bridge_post1]
+active = walker@esc_bridge_post1
+combat_ignore = combat_ignore@esc_bridge
+on_hit = hit@soldier
+on_death = death@soldier
+
+[walker@esc_bridge_post1]
+path_walk = post1_walk
+path_look = post1_look
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[logic@esc_bridge_post2]
+active = walker@esc_bridge_post2
+combat_ignore = combat_ignore@esc_bridge
+on_hit = hit@soldier
+on_death = death@soldier_kuzn
+
+[walker@esc_bridge_post2]
+path_walk = post2_walk
+path_look = post2_look
+meet = meet@sold_zoneguard
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+on_actor_dist_le_nvis = 35 | remark@esc_bridge_post2_1
+on_info = {+esc_bridge_pass_fire} walker3@esc_bridge_post2
+
+[remark@esc_bridge_post2_1]
+anim = guard
+target = actor
+on_actor_dist_le_nvis = 20 | remark@esc_bridge_post2
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+on_info = {+esc_bridge_pass_fire} walker3@esc_bridge_post2
+
+[remark@esc_bridge_post2]
+anim = guard
+target = actor
+snd = esc_bridge_soldiers
+on_signal = sound_end| walker2@esc_bridge_post2
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+[walker2@esc_bridge_post2]
+path_walk = post2_walk
+path_look = post2_look
+meet = meet@sold_zoneguard
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+[walker3@esc_bridge_post2]
+path_walk = post2_walk
+path_look = post2_look
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[logic@esc_bridge_post3]
+active = walker@esc_bridge_post3
+combat_ignore = combat_ignore@esc_bridge
+on_hit = hit@soldier
+on_death = death@soldier
+
+[walker@esc_bridge_post3]
+path_walk = post3_walk
+path_look = post3_look
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+on_info = {+esc_bridge_pass_fire} walker@esc_bridge_post3_fire %=bar_arena_hit%
+
+[walker@esc_bridge_post3_fire]
+path_walk = post3_walk
+path_look = post3_look
+on_info = {-esc_bridge_pass_fire} walker@esc_bridge_post3
+
+[logic@esc_bridge_post4]
+active = walker@esc_bridge_post4
+combat_ignore = combat_ignore@esc_bridge
+on_hit = hit@soldier
+on_death = death@soldier
+
+[walker@esc_bridge_post4]
+path_walk = post4_walk
+path_look = post4_look
+meet = meet@sold_zoneguard
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+on_info = {+esc_bridge_pass_fire} walker2@esc_bridge_post4 %=bar_arena_hit%
+
+[walker2@esc_bridge_post4]
+path_walk = post4_walk
+path_look = post4_look
+on_info = {-esc_bridge_pass_fire} walker@esc_bridge_post4
+
+
+[logic@esc_bridge_post5]
+active = walker@esc_bridge_post5
+on_hit = hit@soldier
+on_death = death@soldier
+combat_ignore = combat_ignore@esc_bridge
+
+[walker@esc_bridge_post5]
+path_walk = post5_walk
+path_look = post5_look
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[logic@esc_bridge_post6]
+active = walker@esc_bridge_post6
+combat_ignore = combat_ignore@esc_bridge
+on_hit = hit@soldier
+on_death = death@soldier
+
+[walker@esc_bridge_post6]
+path_walk = post6_walk
+path_look = post6_look
+meet = meet@sold_zoneguard
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+on_actor_dist_le = 25| remark@esc_bridge_post2
+on_info = {+esc_bridge_pass_fire} walker3@esc_bridge_post6
+
+[remark@esc_bridge_post6]
+anim = guard
+target = actor
+snd = esc_bridge_soldiers
+on_signal = sound_end| walker2@esc_bridge_post6
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+[walker2@esc_bridge_post6]
+path_walk = post6_walk
+path_look = post6_look
+meet = meet@sold_zoneguard
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+[walker3@esc_bridge_post6]
+path_walk = post6_walk
+path_look = post6_look
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+[logic@esc_bridge_kamp1]
+active = kamp@esc_bridge_post1
+combat_ignore = combat_ignore@esc_bridge
+
+[kamp@esc_bridge_post1]
+center_point = kamp_point
+path_walk = kamp_point_task
+soundgroup = esc_bridge_soldiers
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[logic@esc_bridge_kamp3]
+active = kamp@esc_bridge_post3
+combat_ignore = combat_ignore@esc_bridge
+
+[kamp@esc_bridge_post3]
+center_point = kamp_point
+path_walk = kamp_point_task
+soundgroup = esc_bridge_soldiers
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[logic@esc_bridge_kamp4]
+active = kamp@esc_bridge_post4
+combat_ignore = combat_ignore@esc_bridge
+
+[kamp@esc_bridge_post4]
+center_point = kamp_point
+path_walk = kamp_point_task
+soundgroup = esc_bridge_soldiers
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[logic@esc_bridge_patrol]
+active = walker@esc_bridge_patrol
+combat_ignore = combat_ignore@esc_bridge
+
+[walker@esc_bridge_patrol]
+path_walk = patrol_walk
+path_look = patrol_look
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor =is_alive(032)}
+
+
+[meet@sold_zoneguard]
+meet_state 		= 30| {+esc_bridge_pass_on} guard, guard@ {+esc_bridge_pass_on} talk_hello, wait
+meet_state_wpn 	= 30| {+esc_bridge_pass_on} guard, guard@ {+esc_bridge_pass_on} talk_hello, wait
+victim 			= 30| actor
+victim_wpn 		= 30| actor
+use			= true
+use_wpn		= true
+;zone			= esc_bridge_kill_zone|{-esc_bridge_pass_on} true@ {-esc_bridge_pass_on} esc_bridge_soldiers
+meet_dialog		= esc_bridge_soldiers_start
+precond = visibility
+
+[combat_ignore@esc_bridge]
+combat_ignore_cond = {-esc_bridge_pass_fire =fighting_actor}
+
+[hit@soldier]
+on_info = {=hit_by_actor} %+esc_bridge_pass_fire%
+
+[death@soldier]
+on_info = {=killed_by_actor} %+esc_bridge_pass_fire%
+
+[death@soldier_kuzn]
+on_info = {=killed_by_actor} %+esc_bridge_pass_fire%
+
+;------------------------------
+;-------- Dogs swarm ----------
+;------------------------------
+
+[logic@esc_dogs_swarm1]
+active = mob_home@esc_dogs_swarm1
+
+[mob_home@esc_dogs_swarm1]
+path_home = path1
+home_min_radius = 30
+home_max_radius = 50
+
+
+[logic@esc_dogs_swarm2]
+active = mob_home@esc_dogs_swarm1
+
+[mob_home@esc_dogs_swarm2]
+path_home = path2
+home_min_radius = 30
+home_max_radius = 50
+
+
+[logic@esc_dogs_swarm3]
+active = mob_home@esc_dogs_swarm3
+
+[mob_home@esc_dogs_swarm3]
+path_home = path3
+home_min_radius = 30
+home_max_radius = 50
+
+
+;------------------------------
+;-----Boars Dogs rush ---------
+;------------------------------
+
+[logic@esc_boars_dogs]
+active = mob_home@esc_boars_dogs
+
+[mob_home@esc_boars_dogs]
+path_home = home_point
+home_min_radius = 15
+home_max_radius = 20
+
+;-------------------------
+;------- Flesh 1 ---------
+;-------------------------
+[logic@esc_flesh_1_camp]
+active = mob_camp@esc_flesh_1_camp
+
+[mob_camp@esc_flesh_1_camp]
+path_look = look
+path_home = walk
+time_change_point = 60000
+home_min_radius = 15
+home_max_radius = 30
+
+;--------------------------
+;------ Bridge Boars ------
+;--------------------------
+[logic@esc_bridge_boar]
+active = mob_home@esc_bridge_boar
+
+[mob_home@esc_bridge_boar]
+path_home = path1
+home_min_radius = 20
+home_max_radius = 40
+
+;--------------------------
+;------ Small Homes ------
+;--------------------------
+[logic@esc_small_home1]
+active = mob_home@esc_small_home1
+
+[mob_home@esc_small_home1]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+
+[logic@esc_small_home2]
+active = mob_home@esc_small_home2
+
+[mob_home@esc_small_home2]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+
+[logic@esc_small_home3]
+active = mob_home@esc_small_home3
+
+[mob_home@esc_small_home3]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+
+[logic@esc_small_home4]
+active = mob_home@esc_small_home4
+
+[mob_home@esc_small_home4]
+path_home = home
+home_min_radius = 10
+home_max_radius = 20
+
+
+[logic@esc_small_home5]
+active = mob_home@esc_small_home5
+
+[mob_home@esc_small_home5]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+
+[logic@esc_small_home6]
+active = mob_home@esc_small_home6
+
+[mob_home@esc_small_home6]
+path_home = home
+home_min_radius = 20
+home_max_radius = 40
+
+;-------------------------
+;------- Flesh 2 ---------
+;-------------------------
+[logic@esc_flesh_2_camp]
+active = mob_camp@esc_flesh_2_camp
+
+[mob_camp@esc_flesh_2_camp]
+path_look = look
+path_home = walk
+time_change_point = 60000
+home_min_radius = 15
+home_max_radius = 30

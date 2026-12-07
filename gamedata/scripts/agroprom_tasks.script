@@ -1,5 +1,3 @@
--- вырезаем выдачу сюжетных сообщений (голос/текст).
-
 -- AGROPROM
 
 function proceed()
@@ -10,8 +8,8 @@ function proceed()
 	if actor:object("agr_nii_security_shedule_file") then
 		actor:give_info_portion("agr_nii_security_shedule_file_have")
 	-- gunslinger's flash
-    elseif actor:object("gunslinger_flash") then 
-        actor:give_info_portion("agr_find_ghost_start")
+    -- elseif actor:object("gunslinger_flash") then 
+    -- actor:give_info_portion("agr_find_ghost_start")
         return true
 
 	end
@@ -84,7 +82,7 @@ function have_krots_flash(task, objective)
 end
 
 function agr_trader_documents()
-	-- news_manager.send_tip( db.actor, "tips_agr_trader_documents", nil, "trader", nil )
+	news_manager.send_tip( db.actor, "tips_agr_trader_documents", nil, "trader", nil )
 end
 
 function have_gunslingers_flash(task, objective)
@@ -96,7 +94,7 @@ function have_gunslingers_flash(task, objective)
 end
 
 function ghost_tips ()
-	-- news_manager.send_tip( db.actor, "ghost_tips", nil, "prizrak", nil )
+	news_manager.send_tip( db.actor, "ghost_tips", nil, "prizrak", nil )
 	db.actor:give_info_portion ("agr_gunslinger_flash_have")
 end
 
