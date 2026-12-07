@@ -229,30 +229,35 @@ local function position_saver_save(actor)
 		return false
 	end
 
-	if io == nil then
-		position_saver_notify(actor, "Position file writing is unavailable")
-		return false
-	end
-
-	local file = io.open("positions/actor_positions.txt", "a")
-	if file == nil then
-		position_saver_notify(actor, "Could not write positions/actor_positions.txt")
-		return false
-	end
-
 	local pos = actor:position()
-	file:write(string.format(
-		"level=%s\tx=%.3f\ty=%.3f\tz=%.3f\tlevel_vertex=%d\tgame_vertex=%d\n",
+	local record = string.format(
+		"level=%s\tx=%.3f\ty=%.3f\tz=%.3f\tlevel_vertex=%d\tgame_vertex=%d",
 		level.name(),
 		pos.x,
 		pos.y,
 		pos.z,
 		actor:level_vertex_id(),
 		actor:game_vertex_id()
-	))
-	file:close()
-	position_saver_notify(actor, "Position saved to positions/actor_positions.txt")
-	return true
+	)
+
+	printf("POSITION_CAPTURE %s", record)
+
+	local file_saved = false
+	if io ~= nil then
+		local file = io.open("positions/actor_positions.txt", "a")
+		if file ~= nil then
+			file:write(record, "\r\n")
+			file:close()
+			file_saved = true
+		end
+	end
+
+	if file_saved then
+		position_saver_notify(actor, "Position saved to file and game log")
+	else
+		position_saver_notify(actor, "Position logged; direct file writing unavailable")
+	end
+	return file_saved
 end
 
 local function position_saver_update(actor)
