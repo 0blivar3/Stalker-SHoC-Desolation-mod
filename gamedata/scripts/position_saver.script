@@ -1,0 +1,60 @@
+position_saver = {}
+
+local console = nil
+local command_name = "mm_net_player_name"
+local idle_value = "_"
+local key_value = "dik_numpad0"
+local output_path = "positions/actor_positions.txt"
+
+local function show_message(actor, message)
+	if actor ~= nil and news_manager ~= nil then
+		news_manager.send_tip(actor, message)
+	end
+end
+
+local function save_position(actor)
+	if actor == nil then
+		return false
+	end
+
+	if io == nil then
+		show_message(actor, "Position file writing is unavailable")
+		return false
+	end
+
+	local file = io.open(output_path, "a")
+	if file == nil then
+		show_message(actor, "Could not write positions/actor_positions.txt")
+		return false
+	end
+
+	local pos = actor:position()
+	file:write(string.format(
+		"level=%s\tx=%.3f\ty=%.3f\tz=%.3f\tlevel_vertex=%d\tgame_vertex=%d\n",
+		level.name(),
+		pos.x,
+		pos.y,
+		pos.z,
+		actor:level_vertex_id(),
+		actor:game_vertex_id()
+	))
+	file:close()
+	show_message(actor, "Position saved to positions/actor_positions.txt")
+	return true
+end
+
+function position_saver.update(actor)
+	if console == nil then
+		console = get_console()
+		console:execute(command_name .. " " .. idle_value)
+		console:execute(
+			"bind_console " .. command_name .. " " .. key_value .. " knumpad0"
+		)
+		return
+	end
+
+	if console:get_string(command_name) == key_value then
+		save_position(actor)
+		console:execute(command_name .. " " .. idle_value)
+	end
+end

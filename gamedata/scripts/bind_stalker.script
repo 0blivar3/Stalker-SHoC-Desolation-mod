@@ -1,3 +1,5 @@
+prefetch("position_saver")
+
 function init    (obj)
 	xr_motivator.AddToMotivator(obj)
 end
@@ -213,6 +215,7 @@ end
 ----------------------------------------------------------------------------------------------------------------------
 function actor_binder:update(delta)
 	object_binder.update(self, delta)
+	position_saver.update(self.object)
 
 	-- DEBUG slowdown
 --	slowdown.update()
