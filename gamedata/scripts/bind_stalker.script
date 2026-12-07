@@ -1,5 +1,3 @@
-prefetch("position_saver")
-
 function init    (obj)
 	xr_motivator.AddToMotivator(obj)
 end
@@ -213,9 +211,75 @@ function actor_binder:map_location_added_callback(spot_type_str, object_id)
 	--'news_manager.send_task(db.actor, "new")
 end
 ----------------------------------------------------------------------------------------------------------------------
+
+-- Position capture hotkey: NumPad 0.
+local position_saver_console = nil
+local position_saver_console_command = "mm_net_player_name"
+local position_saver_console_default = "_"
+local position_saver_console_key = "dik_numpad0"
+
+local function position_saver_notify(actor, message)
+	if actor ~= nil and news_manager ~= nil then
+		news_manager.send_tip(actor, message)
+	end
+end
+
+local function position_saver_save(actor)
+	if actor == nil then
+		return false
+	end
+
+	if io == nil then
+		position_saver_notify(actor, "Position file writing is unavailable")
+		return false
+	end
+
+	local file = io.open("positions/actor_positions.txt", "a")
+	if file == nil then
+		position_saver_notify(actor, "Could not write positions/actor_positions.txt")
+		return false
+	end
+
+	local pos = actor:position()
+	file:write(string.format(
+		"level=%s\tx=%.3f\ty=%.3f\tz=%.3f\tlevel_vertex=%d\tgame_vertex=%d\n",
+		level.name(),
+		pos.x,
+		pos.y,
+		pos.z,
+		actor:level_vertex_id(),
+		actor:game_vertex_id()
+	))
+	file:close()
+	position_saver_notify(actor, "Position saved to positions/actor_positions.txt")
+	return true
+end
+
+local function position_saver_update(actor)
+	if position_saver_console == nil then
+		position_saver_console = get_console()
+		position_saver_console:execute(
+			position_saver_console_command .. " " .. position_saver_console_default
+		)
+		position_saver_console:execute(
+			"bind_console " .. position_saver_console_command ..
+			" " .. position_saver_console_key .. " knumpad0"
+		)
+		return
+	end
+
+	if position_saver_console:get_string(position_saver_console_command) ==
+		position_saver_console_key then
+		position_saver_save(actor)
+		position_saver_console:execute(
+			position_saver_console_command .. " " .. position_saver_console_default
+		)
+	end
+end
+
 function actor_binder:update(delta)
 	object_binder.update(self, delta)
-	position_saver.update(self.object)
+	position_saver_update(self.object)
 
 	-- DEBUG slowdown
 --	slowdown.update()
@@ -450,5 +514,4 @@ end
 
 test_section_iteration("system.ltx","space_restrictor")
 /**/
-
 
