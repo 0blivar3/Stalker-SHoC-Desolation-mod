@@ -49,8 +49,8 @@ local function find_next_index(level_key)
             for line in file:lines() do
                 local saved_name = string.match(line, "name=([^\t]+)")
                 if saved_name ~= nil then
-                    local saved_key, saved_index = string.match(saved_name, "^(.*)_(%d+)$")
-                    if saved_key == level_key and saved_index ~= nil then
+                    local saved_index = string.match(saved_name, "^" .. CONFIG.name_prefix .. "_" .. level_key .. "_(%d+)$")
+                    if saved_index ~= nil then
                         local index = tonumber(saved_index)
                         if index ~= nil and index > highest then
                             highest = index
