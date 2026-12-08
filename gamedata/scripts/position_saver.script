@@ -1,0 +1,145 @@
+-- Desolation Position Saver
+-- Captures the actor position with NumPad 0.
+-- Output: gamedata/positions/actor_positions.txt (the positions folder must exist).
+
+local M = {}
+
+local CONFIG = {
+    console_command = "mm_net_player_name",
+    console_default = "_",
+    console_key = "dik_numpad0",
+    output_file = "positions/actor_positions.txt",
+    name_prefix = "point",
+    name_digits = 3
+}
+
+local console = nil
+local next_index_by_level = {}
+
+local function notify(actor, message)
+    if actor ~= nil and news_manager ~= nil then
+        news_manager.send_tip(actor, message)
+    end
+end
+
+local function safe_level_name()
+    if level ~= nil and level.name ~= nil then
+        return tostring(level.name())
+    end
+    return "unknown_level"
+end
+
+local function safe_level_id()
+    if level ~= nil and level.id ~= nil then
+        return level.id()
+    end
+    return -1
+end
+
+local function make_level_key(level_name)
+    return string.lower(string.gsub(level_name, "[^%w_%-]", "_"))
+end
+
+local function find_next_index(level_key)
+    local highest = 0
+
+    if io ~= nil then
+        local file = io.open(CONFIG.output_file, "r")
+        if file ~= nil then
+            for line in file:lines() do
+                local saved_name = string.match(line, "name=([^\t]+)")
+                if saved_name ~= nil then
+                    local saved_key, saved_index = string.match(saved_name, "^(.*)_(%d+)$")
+                    if saved_key == level_key and saved_index ~= nil then
+                        local index = tonumber(saved_index)
+                        if index ~= nil and index > highest then
+                            highest = index
+                        end
+                    end
+                end
+            end
+            file:close()
+        end
+    end
+
+    return highest + 1
+end
+
+local function make_point_name(level_key)
+    local index = next_index_by_level[level_key]
+    if index == nil then
+        index = find_next_index(level_key)
+    end
+
+    next_index_by_level[level_key] = index + 1
+
+    return string.format(
+        "%s_%s_%0" .. tostring(CONFIG.name_digits) .. "d",
+        CONFIG.name_prefix,
+        level_key,
+        index
+    )
+end
+
+local function save(actor)
+    if actor == nil then
+        return false
+    end
+
+    local position = actor:position()
+    local location_name = safe_level_name()
+    local level_key = make_level_key(location_name)
+    local point_name = make_point_name(level_key)
+    local level_id = safe_level_id()
+
+    local record = string.format(
+        "name=%s\tlocation=%s\tlevel_id=%s\tx=%.3f\ty=%.3f\tz=%.3f\tlevel_vertex=%d\tgame_vertex=%d",
+        point_name,
+        location_name,
+        tostring(level_id),
+        position.x,
+        position.y,
+        position.z,
+        actor:level_vertex_id(),
+        actor:game_vertex_id()
+    )
+
+    printf("POSITION_CAPTURE %s", record)
+
+    if io == nil then
+        notify(actor, "Position logged; file writing is unavailable")
+        return false
+    end
+
+    local file, error_message = io.open(CONFIG.output_file, "a")
+    if file == nil then
+        printf("POSITION_SAVER: cannot open '%s': %s", CONFIG.output_file, tostring(error_message))
+        notify(actor, "Position logged; cannot open positions/actor_positions.txt")
+        return false
+    end
+
+    file:write(record, "\r\n")
+    file:close()
+
+    notify(actor, "Position saved: " .. point_name)
+    return true
+end
+
+function M.update(actor)
+    if console == nil then
+        console = get_console()
+        console:execute(CONFIG.console_command .. " " .. CONFIG.console_default)
+        console:execute(
+            "bind_console " .. CONFIG.console_command ..
+            " " .. CONFIG.console_key .. " knumpad0"
+        )
+        return
+    end
+
+    if console:get_string(CONFIG.console_command) == CONFIG.console_key then
+        save(actor)
+        console:execute(CONFIG.console_command .. " " .. CONFIG.console_default)
+    end
+end
+
+return M
