@@ -1,3 +1,5 @@
+local position_saver = require("position_saver")
+
 function init    (obj)
 	xr_motivator.AddToMotivator(obj)
 end
@@ -32,8 +34,8 @@ function actor_binder:net_spawn(data)
 	level.show_indicators()
 
 	self.bCheckStart = true
-	self.weapon_hide = false -- спрятано или нет оружие при разговоре.
-	weapon_hide = false -- устанавливаем глобальный дефолтовый флаг.
+	self.weapon_hide = false -- Г±ГЇГ°ГїГІГ Г­Г® ГЁГ«ГЁ Г­ГҐГІ Г®Г°ГіГ¦ГЁГҐ ГЇГ°ГЁ Г°Г Г§ГЈГ®ГўГ®Г°ГҐ.
+	weapon_hide = false -- ГіГ±ГІГ Г­Г ГўГ«ГЁГўГ ГҐГ¬ ГЈГ«Г®ГЎГ Г«ГјГ­Г»Г© Г¤ГҐГґГ®Г«ГІГ®ГўГ»Г© ГґГ«Г ГЈ.
 
 	if object_binder.net_spawn(self,data) == false then
 		return false
@@ -52,7 +54,7 @@ function actor_binder:net_spawn(data)
 		actor_stats.add_to_ranking(self.object:id())
 	end
 
-	--' Загружаем настройки дропа
+	--' Г‡Г ГЈГ°ГіГ¦Г ГҐГ¬ Г­Г Г±ГІГ°Г®Г©ГЄГЁ Г¤Г°Г®ГЇГ 
 	death_manager.init_drop_settings()
 
 	return true
@@ -125,7 +127,7 @@ function actor_binder:take_item_from_box(box, item)
 		return
 	end
 	
-	--' Необходимо уменьшить счетчик в респавнере
+	--' ГЌГҐГ®ГЎГµГ®Г¤ГЁГ¬Г® ГіГ¬ГҐГ­ГјГёГЁГІГј Г±Г·ГҐГІГ·ГЁГЄ Гў Г°ГҐГ±ГЇГ ГўГ­ГҐГ°ГҐ
 	respawner:remove_spawned(item:id())
 
 	local smart_terrain = db.strn_by_respawn[respawner:name()]
@@ -151,9 +153,9 @@ end
 ----------------------------------------------------------------------------------------------------------------------
 function actor_binder:info_callback(npc, info_id)
 	printf("*INFO*: npc='%s' id='%s'", npc:name(), info_id)
-	--' Сюжет
+	--' Г‘ГѕГ¦ГҐГІ
 	level_tasks.proceed(self.object)
-	-- Отметки на карте
+	-- ГЋГІГ¬ГҐГІГЄГЁ Г­Г  ГЄГ Г°ГІГҐ
 	level_tasks.process_info_portion(info_id)
 end
 ----------------------------------------------------------------------------------------------------------------------
@@ -212,79 +214,9 @@ function actor_binder:map_location_added_callback(spot_type_str, object_id)
 end
 ----------------------------------------------------------------------------------------------------------------------
 
--- Position capture hotkey: NumPad 0.
-local position_saver_console = nil
-local position_saver_console_command = "mm_net_player_name"
-local position_saver_console_default = "_"
-local position_saver_console_key = "dik_numpad0"
-
-local function position_saver_notify(actor, message)
-	if actor ~= nil and news_manager ~= nil then
-		news_manager.send_tip(actor, message)
-	end
-end
-
-local function position_saver_save(actor)
-	if actor == nil then
-		return false
-	end
-
-	local pos = actor:position()
-	local record = string.format(
-		"level=%s\tx=%.3f\ty=%.3f\tz=%.3f\tlevel_vertex=%d\tgame_vertex=%d",
-		level.name(),
-		pos.x,
-		pos.y,
-		pos.z,
-		actor:level_vertex_id(),
-		actor:game_vertex_id()
-	)
-
-	printf("POSITION_CAPTURE %s", record)
-
-	local file_saved = false
-	if io ~= nil then
-		local file = io.open("positions/actor_positions.txt", "a")
-		if file ~= nil then
-			file:write(record, "\r\n")
-			file:close()
-			file_saved = true
-		end
-	end
-
-	if file_saved then
-		position_saver_notify(actor, "Position saved to file and game log")
-	else
-		position_saver_notify(actor, "Position logged; direct file writing unavailable")
-	end
-	return file_saved
-end
-
-local function position_saver_update(actor)
-	if position_saver_console == nil then
-		position_saver_console = get_console()
-		position_saver_console:execute(
-			position_saver_console_command .. " " .. position_saver_console_default
-		)
-		position_saver_console:execute(
-			"bind_console " .. position_saver_console_command ..
-			" " .. position_saver_console_key .. " knumpad0"
-		)
-		return
-	end
-
-	if position_saver_console:get_string(position_saver_console_command) ==
-		position_saver_console_key then
-		position_saver_save(actor)
-		position_saver_console:execute(
-			position_saver_console_command .. " " .. position_saver_console_default
-		)
-	end
-end
-
 function actor_binder:update(delta)
 	object_binder.update(self, delta)
-	position_saver_update(self.object)
+	position_saver.update(self.object)
 
 	-- DEBUG slowdown
 --	slowdown.update()
@@ -293,16 +225,16 @@ function actor_binder:update(delta)
 	
 	game_stats.update (delta, self.object)
 
-	-- апдейт погоды
+	-- Г ГЇГ¤ГҐГ©ГІ ГЇГ®ГЈГ®Г¤Г»
 	self.weather_manager:update()
 	
-	-- апдейт схемы детектора
+	-- Г ГЇГ¤ГҐГ©ГІ Г±ГµГҐГ¬Г» Г¤ГҐГІГҐГЄГІГ®Г°Г 
 	self.actor_detector:update()
 
-	-- апдейт звуковой схемы актера
+	-- Г ГЇГ¤ГҐГ©ГІ Г§ГўГіГЄГ®ГўГ®Г© Г±ГµГҐГ¬Г» Г ГЄГІГҐГ°Г 
 	xr_sound.update_actor()
 	
-	--' Проверка потери жизни
+	--' ГЏГ°Г®ГўГҐГ°ГЄГ  ГЇГ®ГІГҐГ°ГЁ Г¦ГЁГ§Г­ГЁ
 --[[
 	if self.object.health - lasthealth > 0.001 or
 	   self.object.health - lasthealth < -0.001 then
@@ -311,14 +243,14 @@ function actor_binder:update(delta)
 		lasttime = game.time()
 	end
 ]]	
-	-- Обновление отключения ввода с клавиатуры.
+	-- ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ Г®ГІГЄГ«ГѕГ·ГҐГ­ГЁГї ГўГўГ®Г¤Г  Г± ГЄГ«Г ГўГЁГ ГІГіГ°Г».
 	if self.st.disable_input_time ~= nil and
 	   game.get_game_time():diffSec(self.st.disable_input_time) >= self.st.disable_input_idle 
 	then
 		level.enable_input()
 		self.st.disable_input_time = nil
 	end
-	-- Обновление сна с переносом чувака в указанную позицию
+	-- ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ Г±Г­Г  Г± ГЇГҐГ°ГҐГ­Г®Г±Г®Г¬ Г·ГіГўГ ГЄГ  Гў ГіГЄГ Г§Г Г­Г­ГіГѕ ГЇГ®Г§ГЁГ¶ГЁГѕ
 	if self.st.sleep_relocate_time ~= nil and
 	   game.get_game_time():diffSec(self.st.sleep_relocate_time) >= self.st.sleep_relocate_idle 
 	then
@@ -328,7 +260,7 @@ function actor_binder:update(delta)
 		self.st.sleep_relocate_time = nil
 	end
 
-	-- Апдейт прятание оружия игрока во время диалога
+	-- ГЂГЇГ¤ГҐГ©ГІ ГЇГ°ГїГІГ Г­ГЁГҐ Г®Г°ГіГ¦ГЁГї ГЁГЈГ°Г®ГЄГ  ГўГ® ГўГ°ГҐГ¬Гї Г¤ГЁГ Г«Г®ГЈГ 
 	if weapon_hide == true or self.object:is_talking() then
 		if self.weapon_hide == false then
 			self.object:hide_weapon()
@@ -341,7 +273,7 @@ function actor_binder:update(delta)
 		end
 	end	
 
-	-- обновление рестрикторов, которые под логикой, срабатывает через интервалы времени
+	-- Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ Г°ГҐГ±ГІГ°ГЁГЄГІГ®Г°Г®Гў, ГЄГ®ГІГ®Г°Г»ГҐ ГЇГ®Г¤ Г«Г®ГЈГЁГЄГ®Г©, Г±Г°Г ГЎГ ГІГ»ГўГ ГҐГІ Г·ГҐГ°ГҐГ§ ГЁГ­ГІГҐГ°ГўГ Г«Г» ГўГ°ГҐГ¬ГҐГ­ГЁ
 	if self.next_restrictors_update_time < time then
 		bind_restrictor.actor_update(delta)
 
@@ -350,19 +282,19 @@ function actor_binder:update(delta)
 		task_manager.actor_update()
 	end
 
-	-- обновление постпроцессов
+	-- Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ ГЇГ®Г±ГІГЇГ°Г®Г¶ГҐГ±Г±Г®Гў
 	if post_process ~= 0 then
 		if post_process:update () == true then
 		   post_process = 0
 		end
 	end
 
-	-- обновление пси-антенны
+	-- Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ ГЇГ±ГЁ-Г Г­ГІГҐГ­Г­Г»
 	if sr_psy_antenna.psy_antenna then
 		sr_psy_antenna.psy_antenna:update(delta)
 	end
 
-	--' Вывод сообщения о большой радиации
+	--' Г‚Г»ГўГ®Г¤ Г±Г®Г®ГЎГ№ГҐГ­ГЁГї Г® ГЎГ®Г«ГјГёГ®Г© Г°Г Г¤ГЁГ Г¶ГЁГЁ
 	if self.object.radiation >= 0.7 then
 		local hud = get_hud()
 		local custom_static = hud:GetCustomStatic("cs_radiation_danger")
@@ -416,7 +348,7 @@ function actor_binder:save(packet)
 	printf("actor_binder:save(): self.object:name()='%s'", self.object:name())
 	object_binder.save(self, packet)
 
-	--' Сохраняем уровень сложности
+	--' Г‘Г®ГµГ°Г Г­ГїГҐГ¬ ГіГ°Г®ГўГҐГ­Гј Г±Г«Г®Г¦Г­Г®Г±ГІГЁ
 	if save_treasure_manager == true then
 		packet:w_u8(level.get_game_difficulty() + 128)
 	else
@@ -424,7 +356,7 @@ function actor_binder:save(packet)
 	end
 
 
-	--' Сохраняем данные об отключенном вводе
+	--' Г‘Г®ГµГ°Г Г­ГїГҐГ¬ Г¤Г Г­Г­Г»ГҐ Г®ГЎ Г®ГІГЄГ«ГѕГ·ГҐГ­Г­Г®Г¬ ГўГўГ®Г¤ГҐ
 	if self.st.disable_input_time == nil then
 		packet:w_bool(false)
 	else
@@ -450,7 +382,7 @@ function actor_binder:load(reader)
 	object_binder.load(self, reader)
 	printf("actor_binder:object_binder.load(): self.object:name()='%s'", self.object:name())
 
-	--' Загружаем уровень сложности
+	--' Г‡Г ГЈГ°ГіГ¦Г ГҐГ¬ ГіГ°Г®ГўГҐГ­Гј Г±Г«Г®Г¦Г­Г®Г±ГІГЁ
 	local game_difficulty = reader:r_u8()
 	
 	local load_treasure_manager = false      
@@ -486,7 +418,7 @@ function actor_binder:load(reader)
 end
 ----------------------------------------------------------------------------------------------------------------------
 
---старт префетча звуков
+--Г±ГІГ Г°ГІ ГЇГ°ГҐГґГҐГІГ·Г  Г§ГўГіГЄГ®Гў
 --if string.find(command_line(), "-noprefetch") == nil then
 --	sound_prefetch.prefetch_sounds()
 --end
