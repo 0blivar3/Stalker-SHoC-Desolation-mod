@@ -79,6 +79,8 @@ _out         main                ( _input I )
         float3        	pos        		= P.xyz;
         float         	distance		= length		(pos);
         float         	fog				= saturate		(distance*fog_params.w + fog_params.x); //
+        // Ease fog in progressively to create a denser, more atmospheric distance haze.
+        fog = pow(fog, 0.88f);
                       	color			= lerp     		(color,fog_color,fog);        			//
         half        	skyblend		= saturate		(fog*fog);
 
