@@ -32,19 +32,19 @@
 		<class>esc_wolf</class>
 		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
 		
-		<rank>434</rank>
-		<reputation>5</reputation>
+		<rank>500</rank>
+		<reputation>105</reputation>
 		<money min="600" max="2000" infinitive="0"/>
 		
-		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
 		<crouch_type>-1</crouch_type>
  
-		<visual>actors\neytral\stalker_neytral_balon_1</visual>
+		<visual>actors\neytral\stalker_neytral_balon_2_exclusive</visual>
 		<supplies>
 			[spawn] \n
 			wpn_pm \n
 			ammo_9x18_fmj = 1 \n
-			wpn_ak74u \n
+			wpn_ak74 \n
 			ammo_5.45x39_fmj \n
 			device_torch \n
 		</supplies>
@@ -94,26 +94,26 @@
 <!---------------------------------------esc_fox----------------------------------------------------->	
 	<specific_character id="esc_fox" team_default = "1">
 		<name>esc_fox_name</name>
-		<icon>ui_npc_u_stalker_neytral_balon_4</icon>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
 		<bio>esc_fox_bio</bio>
 
 		<class>esc_fox</class>
 		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
 		
-		<rank>338</rank>
-		<reputation>-3</reputation>
+		<rank>538</rank>
+		<reputation>104</reputation>
 		
 		<snd_config>characters_voice\human_01\stalker\</snd_config>
 		<crouch_type>-1</crouch_type>
 		<panic_treshold>0</panic_treshold>
 
-		<visual>actors\neytral\stalker_neytral_balon_4</visual>
+		<visual>actors\bandit\stalker_bandit_veteran</visual>
 		<supplies>
 			[spawn] \n
-			wpn_pm \n
+			wpn_fort \n
 			ammo_9x18_fmj = 1 \n
-			wpn_bm16 \n
-			ammo_12x70_buck \n
+			wpn_toz34 \n
+			ammo_12x76_dart \n
 			device_torch \n
 		</supplies>
 				
@@ -127,23 +127,25 @@
 <!---------------------------------------esc_tutorial_wounded----------------------------------------------------->	
 	<specific_character id="esc_tutorial_wounded" team_default = "1">
 		<name>esc_tolik_name</name>
-		<icon>ui_npc_u_green_stalker_2</icon>
+		<icon>ui_npc_u_stalker_neytral_rukzak_2</icon>
 		<bio>esc_tolik_bio</bio>
 
 		<class>esc_tutorial_wounded</class>
 		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
 		
-		<rank>196</rank>
-		<reputation>6</reputation>
+		<rank>165</rank>
+		<reputation>61</reputation>
 		<money min="200" max="600" infinitive="0"/>
 		
 		<snd_config>characters_voice\human_02\newbie\</snd_config>
 		<crouch_type>-1</crouch_type>
 
-		<visual>actors\novice\green_stalker_2</visual>
+		<visual>actors\neytral\stalker_neytral_rukzak_2</visual>
 		<supplies>
 			[spawn] \n
-			wpn_pm \n
+			wpn_bm16 \n
+			ammo_12x70_buck = 1 \n
+			wpn_fort \n
 			ammo_9x18_fmj = 1 \n
 		</supplies>
 
@@ -158,23 +160,23 @@
 <!---------------------------------------esc_shustryi----------------------------------------------------->	
 	<specific_character id="esc_shustryi" team_default = "1">
 		<name>esc_shustryi_name</name>
-		<icon>ui_npc_u_green_stalker_1</icon>
+		<icon>ui_npc_u_stalker_bandit_8</icon>
 		<bio>esc_shustryi_bio</bio>
 
 		<class>esc_shustryi</class>
 		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
 		
 		<rank>196</rank>
-		<reputation>6</reputation>
+		<reputation>-91</reputation>
 		<money min="200" max="600" infinitive="0"/>
 		
-		<snd_config>characters_voice\human_02\newbie\</snd_config>
+		<snd_config>characters_voice\human_03\stalker\</snd_config>
 		<crouch_type>-1</crouch_type>
 
-		<visual>actors\novice\green_stalker_1</visual>
+		<visual>actors\bandit\stalker_bandit_8</visual>
 		<supplies>
 			[spawn] \n
-			wpn_pm \n
+			wpn_fort \n
 			ammo_9x18_fmj = 1 \n
 		</supplies>
 
@@ -190,24 +192,26 @@
 <!-------------------------------------ranger----------------------------------------------------->	
 	<specific_character id="esc_ranger" team_default = "1">
 		<name>esc_petruha_name</name>
-		<icon>ui_npc_u_green_stalker_8</icon>
+		<icon>ui_npc_u_stalker_neytral_balon_8</icon>
 		<bio>esc_petruha_bio</bio>
 
 		<class>esc_ranger</class>
 		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
 		
-		<rank>279</rank>
-		<reputation>16</reputation>
+		<rank>379</rank>
+		<reputation>216</reputation>
 		<money min="200" max="600" infinitive="0"/>
 		
 		<snd_config>characters_voice\human_01\stalker\</snd_config>
 		<crouch_type>-1</crouch_type>
 		
-		<visual>actors\novice\green_stalker_8</visual>
+		<visual>actors\neytral\stalker_neytral_balon_8</visual>
 		<supplies>
 			[spawn] \n
 			wpn_bm16 \n
 			ammo_12x70_buck \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
 #include "gameplay\character_drugs.xml" \n
 #include "gameplay\character_food.xml"	
 		</supplies>
@@ -222,7 +226,7 @@
 <!-------------------------------------provodnik----------------------------------------------------->		
 	<specific_character id="esc_provodnik" team_default = "1">
 		<name>esc_provodnik_name</name>
-		<icon>ui_npc_u_stalker_neytral_rukzak_1</icon>
+		<icon>ui_npc_u_stalker_neytral_hood_8</icon>
 		<bio>esc_provodnik_bio</bio>
 
 		<class>esc_provodnik</class>
@@ -235,10 +239,10 @@
 		<snd_config>characters_voice\human_02\stalker\</snd_config>
 		<crouch_type>-1</crouch_type>
 
-		<visual>actors\neytral\stalker_neytral_rukzak_1</visual>
+		<visual>actors\neytral\stalker_neytral_hood_8</visual>
 		<supplies>
 			[spawn] \n
-			wpn_pm \n
+			wpn_pb \n
 			ammo_9x18_fmj = 1 \n
 			wpn_mp5 \n
 			ammo_9x19_fmj = 1 \n
@@ -348,6 +352,69 @@
 #include "gameplay\character_criticals_3.xml"
 #include "gameplay\character_dialogs.xml"	
 </specific_character>
+
+    <specific_character id="esc_bandit_novice_default4" team_default = "1">
+		<name>GENERATE_NAME_bandit</name>
+		<icon>ui_npc_u_stalker_bandit_8</icon>
+		<bio>esc_bandit_novice_bio</bio>
+		
+		<class>esc_bandit_novice</class>
+		<community>bandit</community> <terrain_sect>stalker_bandit_terrain</terrain_sect>
+		
+		<rank>91</rank>
+		<reputation>-69</reputation>
+		
+		<snd_config>characters_voice\human_03\bandit\</snd_config>
+		<crouch_type>1</crouch_type>
+		
+		<panic_treshold>0</panic_treshold>
+		
+		<visual>actors\bandit\stalker_bandit_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_pmm = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"		
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"	
+</specific_character>
+
+     <specific_character id="esc_bandit_novice_default5" team_default = "1">
+		<name>GENERATE_NAME_bandit</name>
+		<icon>ui_npc_u_stalker_bandit_5</icon>
+		<bio>esc_bandit_novice_bio</bio>
+		
+		<class>esc_bandit_novice</class>
+		<community>bandit</community> <terrain_sect>stalker_bandit_terrain</terrain_sect>
+		
+		<rank>59</rank>
+		<reputation>-60</reputation>
+		
+		<snd_config>characters_voice\human_02\bandit\</snd_config>
+		<crouch_type>1</crouch_type>
+		
+		<panic_treshold>0</panic_treshold>
+		
+		<visual>actors\bandit\stalker_bandit_5</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+			wpn_toz34 \n
+			ammo_12x70_buck \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"					
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"		
+#include "gameplay\character_dialogs.xml"	
+	</specific_character>
 	
 	
 	<!---------------------------STALKER NOVICE----------------------->	
@@ -586,6 +653,420 @@
 			wpn_pm \n
 			ammo_9x18_fmj = 1 \n
 			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default11" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_6</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>61</rank>
+		<reputation>-5</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_6</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default12" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_2</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>65</rank>
+		<reputation>12</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_2</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pb \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default13" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_10</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>71</rank>
+		<reputation>21</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_10</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default14" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_10</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>102</rank>
+		<reputation>31</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_10</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x76_zhekan = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default15" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_antigas</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>31</rank>
+		<reputation>11</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_03\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_antigas</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default16" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_antigas</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>52</rank>
+		<reputation>16</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_03\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_antigas</visual>
+		<supplies>
+			[spawn] \n
+			wpn_bm16 \n
+			ammo_12x70_buck = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default17" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_4</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>78</rank>
+		<reputation>18</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_4</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x70_buck = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default18" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_3</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>21</rank>
+		<reputation>-5</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_realism_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default19" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_1</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>68</rank>
+		<reputation>12</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_realism_7</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x70_buck = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default20" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_2</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>22</rank>
+		<reputation>11</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_realism_9</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default21" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_3</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>30</rank>
+		<reputation>15</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_realism_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default22" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_2</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>26</rank>
+		<reputation>16</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_2a</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pb \n
+			ammo_9x18_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+			
+		<start_dialog>hello_dialog</start_dialog>
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="esc_stalker_novice_default23" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_green_stalker_4</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_novice</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>26</rank>
+		<reputation>16</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\novice\green_stalker_4a</visual>
+		<supplies>
+			[spawn] \n
+			wpn_bm16 \n
+			ammo_12x70_buck = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
 #include "gameplay\character_items.xml" \n
 #include "gameplay\character_drugs.xml" \n
 #include "gameplay\character_food.xml"
@@ -962,5 +1443,153 @@
 #include "gameplay\character_criticals_6.xml"
 					
 		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<!-------------------------------------Desolation----------------------------------------------------->
+	
+	<!-------------------------------------Ruzhye----------------------------------------------------->
+	<specific_character id="esc_ruzhye" team_default = "1">
+		<name>esc_ruzhye_name</name>
+		<icon>ui_npc_u_stalker_neytral_balon_8</icon>
+		<bio>esc_petruha_bio</bio>
+
+		<class>esc_stalker_novice_bio</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>379</rank>
+		<reputation>-81</reputation>
+		<money min="200" max="600" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<visual>actors\neytral\stalker_neytral_balon_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x70_buck \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"	
+		</supplies>
+#include "gameplay\character_criticals_3.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
+	</specific_character>
+	<!-------------------------------------Зелёный----------------------------------------------------->
+	<specific_character id="esc_zeleniy" team_default = "1">
+		<name>esc_tolik_name</name>
+		<icon>ui_npc_u_stalker_neytral_rukzak_2</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_zeleniy</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>165</rank>
+		<reputation>61</reputation>
+		<money min="400" max="900" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+
+		<visual>actors\neytral\stalker_neytral_rukzak_2</visual>
+		<supplies>
+			[spawn] \n
+			wpn_bm16 \n
+			ammo_12x70_buck = 1 \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_5.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>		
+	</specific_character>
+	<!-------------------------------------Сталкер с хутора 1----------------------------------------------------->
+	<specific_character id="esc_stalker_hutor1" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_neytral_hood_8</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_hutor1</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>265</rank>
+		<reputation>31</reputation>
+		<money min="400" max="900" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+
+		<visual>actors\neytral\stalker_neytral_hood_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_mp5 \n
+			ammo_9x19_fmj = 1 \n
+			wpn_pb \n
+			ammo_9x18_fmj = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_5.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>		
+	</specific_character>
+	<!-------------------------------------Сталкер с хутора 2----------------------------------------------------->
+	<specific_character id="esc_stalker_hutor2" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_stalker_hutor2</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>121</rank>
+		<reputation>11</reputation>
+		<money min="400" max="900" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+
+		<visual>actors\bandit\stalker_bandit_veteran</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x70_buck = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_5.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>		
+	</specific_character>
+	<!-------------------------------------Вася Забор----------------------------------------------------->
+	<specific_character id="esc_vasya_zabor" team_default = "1">
+		<name>esc_vasya_zabor_name</name>
+		<icon>ui_npc_u_stalker_bandit_8</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_vasya_zabor</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>121</rank>
+		<reputation>-12</reputation>
+		<money min="400" max="900" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_03\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+
+		<visual>actors\bandit\stalker_bandit_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_5.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>		
 	</specific_character>
 </xml>
