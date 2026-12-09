@@ -31,7 +31,7 @@
 #ifndef SMAP_size
 #define SMAP_size        2048
 #endif
-#define PARALLAX_H 0.02
+#define PARALLAX_H 0.024
 #define parallax float2(PARALLAX_H, -PARALLAX_H/2)
 
 #ifdef        USE_R2_STATIC_SUN
@@ -257,7 +257,7 @@ void        tonemap              (out half4 low, out half4 high, half3 rgb, half
 }
 half4		combine_bloom        (half3  low, half4 high)	{
         // Reduce broad highlight glow while preserving the existing bloom threshold and tonemapping.
-        return        half4(low + high*(high.a*0.82h), 1.h);
+        return        half4(low + high*(high.a*0.92h), 1.h);
 }
 
 float3	v_hemi        	(float3 n)                        	{        return L_hemi_color*(.5f + .5f*n.y);                   }
