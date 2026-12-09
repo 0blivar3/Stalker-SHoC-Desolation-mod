@@ -48,7 +48,6 @@ surface_bumped                sload_i         ( p_bumped I)        // + texld, m
         float2 ray_step = (view_dir.xy / max(abs(view_dir.z), 0.12f)) *
                           (pom_scale / step_count);
 
-        [unroll]
         for (int pom_step = 0; pom_step < 12; ++pom_step)
         {
                 if (pom_step < step_count && current_layer < surface_depth)
@@ -75,7 +74,7 @@ surface_bumped                sload_i         ( p_bumped I)        // + texld, m
         half pom_shadow = 0.0h;
         if (light_ts.z > 0.05f && distance_fade > 0.01f)
         {
-                [unroll]
+
                 for (int shadow_step = 1; shadow_step <= 4; ++shadow_step)
                 {
                         float shadow_fraction = shadow_step * 0.20f;
