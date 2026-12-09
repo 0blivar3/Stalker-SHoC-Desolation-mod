@@ -37,8 +37,10 @@ half4 	main		( v2p I )	: COLOR
 	// Subtle radial chromatic aberration, strongest near the screen edges.
 	float2 chroma_dir = center - float2(0.5f, 0.5f);
 	float2 chroma_offset = chroma_dir * 0.0018f;
-	half chroma_red = tex2D(s_image, center + chroma_offset).r;
-	half chroma_blue = tex2D(s_image, center - chroma_offset).b;
+	float2 chroma_red_tc = saturate(center + chroma_offset);
+	float2 chroma_blue_tc = saturate(center - chroma_offset);
+	half chroma_red = tex2D(s_image, chroma_red_tc).r;
+	half chroma_blue = tex2D(s_image, chroma_blue_tc).b;
 	img.r = lerp(img.r, chroma_red, 0.35h);
 	img.b = lerp(img.b, chroma_blue, 0.35h);
 	half4 	bloom	= tex2D		(s_bloom, center);
