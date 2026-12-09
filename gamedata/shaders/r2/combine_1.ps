@@ -62,6 +62,10 @@ _out         main                ( _input I )
 #endif
 		half3       color     = C.rgb + spec     ;
 
+        // Subtle color restraint keeps highly saturated surfaces grounded in the Zone.
+        half        scene_luma = dot(color, half3(0.299h, 0.587h, 0.114h));
+        color = lerp(half3(scene_luma, scene_luma, scene_luma), color, 0.94h);
+
         //. color + hemi + sun + lighting + specular
 		//			color 	= 	hdiffuse+hspecular+L.rgb+spec+C.rgb;
         //. hemi + sun + lighting + specular
@@ -79,6 +83,8 @@ _out         main                ( _input I )
         float3        	pos        		= P.xyz;
         float         	distance		= length		(pos);
         float         	fog				= saturate		(distance*fog_params.w + fog_params.x); //
+        // Ease fog in progressively to create a denser, more atmospheric distance haze.
+        fog = pow(fog, 0.84f);
                       	color			= lerp     		(color,fog_color,fog);        			//
         half        	skyblend		= saturate		(fog*fog);
 
@@ -96,6 +102,11 @@ _out         main                ( _input I )
 #ifdef        USE_SUPER_SPECULAR
         color        	= spec          - hspecular	;
 #endif
+
+        // Gentle radial vignette adds lens depth without darkening the image heavily.
+        half2 vignette_uv = (half2)I.tc0.xy - half2(0.5h, 0.5h);
+        half vignette = saturate(1.0h - dot(vignette_uv, vignette_uv) * 0.18h);
+        color *= vignette;
 
         _out        	o;
         tonemap        	(o.low, o.high, color, tm_scale )	;

@@ -70,5 +70,13 @@ half4 	main		( v2p I )	: COLOR
 
 	half3 	final	=  mblur	(center, dc, (s0+s1+s2+s3)/4.h);
 
+  // Subtle radial chromatic aberration, strongest near the screen edges.
+  float2 chroma_dir = center - float2(0.5f, 0.5f);
+  float2 chroma_offset = chroma_dir * 0.0018f;
+  half chroma_red = tex2D(s_image, center + chroma_offset).r;
+  half chroma_blue = tex2D(s_image, center - chroma_offset).b;
+  final.r = lerp(final.r, chroma_red, 0.35h);
+  final.b = lerp(final.b, chroma_blue, 0.35h);
+
   return combine_bloom(final,tex2D	(s_bloom, I.tc0));
 }
