@@ -88,6 +88,11 @@ _out         main                ( _input I )
                       	color			= lerp     		(color,fog_color,fog);        			//
         half        	skyblend		= saturate		(fog*fog);
 
+        // Gentle radial vignette adds lens depth without darkening the image heavily.
+        half2 vignette_uv = (half2)I.tc0.xy - half2(0.5h, 0.5h);
+        half vignette = saturate(1.0h - dot(vignette_uv, vignette_uv) * 0.18h);
+        color *= vignette;
+
 #ifdef         DBG_TMAPPING
         color                        	= D.xyz;
 #endif
