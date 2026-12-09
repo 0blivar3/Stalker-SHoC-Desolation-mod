@@ -5,12 +5,12 @@
 //waterdistortion
 //waterdistortion2
 
-#define W_POSITION_SHIFT_HEIGHT (1.f/80.f)	//(1.f/100.f)	//amplitude /50 - small, /10 - large
-#define W_POSITION_SHIFT_SPEED	(18.f)		//(25.0f)
+#define W_POSITION_SHIFT_HEIGHT (1.f/90.f)	//(1.f/100.f)	//amplitude /50 - small, /10 - large
+#define W_POSITION_SHIFT_SPEED	(17.f)		//(25.0f)
 #define W_DISTORT_BASE_TILE_0	(1.0f)		//(1.0f)
 #define W_DISTORT_BASE_TILE_1	(1.1f)		//(1.1f)
-#define W_DISTORT_AMP_0		(+0.10f)	//(+0.15f)
-#define W_DISTORT_AMP_1		(+0.32f)	//(-0.30f)
+#define W_DISTORT_AMP_0		(+0.09f)	//(+0.15f)
+#define W_DISTORT_AMP_1		(+0.28f)	//(-0.30f)
 #define W_DISTORT_POWER		(1.0f)		//(1.0f)
 
 #endif
