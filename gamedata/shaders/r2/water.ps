@@ -56,7 +56,7 @@ half4   main_ps_2_0  ( vf I )          : COLOR
         half3         env               = lerp                (env0,env1,L_ambient.w);
 
         half          fresnel                = saturate        (dot(vreflect,v2point));
-        half         amount             = 0.15h+0.25h*pow        (fresnel,9);                        // 1=full env, 0=no env
+        half         amount             = 0.12h+0.22h*pow        (fresnel,9);                        // 1=full env, 0=no env
 
         half3        c_reflection       = env*amount        ;
         half3        final              = lerp(c_reflection,base.rgb,base.a)        ;
