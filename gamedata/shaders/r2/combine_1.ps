@@ -92,6 +92,15 @@ _out         main                ( _input I )
         color                        	= D.xyz;
 #endif
 
+        // Subtle cinematic grading: cooler shadows and gently warmer highlights.
+        // This uses only the already-computed scene color; no extra textures or render passes.
+        half3 grade_luma = half3(0.299h, 0.587h, 0.114h);
+        half scene_level = dot(color, grade_luma);
+        half shadow_weight = 1.0h - saturate(scene_level * 1.5h);
+        half highlight_weight = saturate((scene_level - 0.45h) * 1.5h);
+        color += half3(0.010h, 0.014h, 0.022h) * shadow_weight;
+        color += half3(0.018h, 0.010h, 0.003h) * highlight_weight;
+
         // final tone-mapping
 #ifdef        USE_VTF
         half          	tm_scale        = I.tc0.w;                // interpolated from VS
