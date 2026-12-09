@@ -29,9 +29,41 @@ half4   tbase                 (float2 tc)        {
 surface_bumped                sload_i         ( p_bumped I)        // + texld, mad, nrm(3), mad  = 1+1+3+1 = 6, 15+6=21, OK
 {
         surface_bumped      S;
-        half        height	=       tex2D      (s_bumpX, I.tcdh).w;                                //
-                    height  =       height*parallax.x + parallax.y;                        //
-        float2		new_tc  =       I.tcdh + height*normalize        (I.eye);                //
+        // Parallax Occlusion Mapping: march through the height field in tangent space.
+        // Eight fixed steps keep the shader-model-3.0 path predictable on legacy X-Ray R2.
+        const int   POM_STEPS = 8;
+        const float POM_LAYER_STEP = 1.0f / 8.0f;
+        float3      view_dir = normalize(float3(I.eye));
+        float2      ray_step = (view_dir.xy / max(abs(view_dir.z), 0.15f)) *
+                               (PARALLAX_H / 8.0f);
+        float2      current_tc = I.tcdh;
+        float2      previous_tc = current_tc;
+        float       current_layer = 0.0f;
+        float       previous_layer = 0.0f;
+        float       surface_depth = 1.0f - tex2D(s_bumpX, current_tc).w;
+        float       previous_surface_depth = surface_depth;
+
+        [unroll]
+        for (int pom_step = 0; pom_step < POM_STEPS; ++pom_step)
+        {
+                if (current_layer >= surface_depth)
+                        break;
+
+                previous_tc = current_tc;
+                previous_layer = current_layer;
+                previous_surface_depth = surface_depth;
+
+                current_tc += ray_step;
+                current_layer += POM_LAYER_STEP;
+                surface_depth = 1.0f - tex2D(s_bumpX, current_tc).w;
+        }
+
+        // Refine the last march interval to reduce visible layer stepping.
+        float after_depth = surface_depth - current_layer;
+        float before_depth = previous_surface_depth - previous_layer;
+        float blend_denom = after_depth - before_depth;
+        float blend_weight = saturate(after_depth / (blend_denom + 0.0001f));
+        float2 new_tc = lerp(current_tc, previous_tc, blend_weight);
         half4       Nu      =       tex2D		(s_bump,         new_tc);                // IN:  normal.gloss
         half4       NuE     =       tex2D      	(s_bumpX,       new_tc);                // IN:         normal_error.height
         S.base              =       tbase                (new_tc);                                // IN:  rgb.a
