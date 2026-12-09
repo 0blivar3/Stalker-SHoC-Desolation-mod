@@ -46,7 +46,7 @@ float4 	main		( float2 tc : TEXCOORD0, float4 tcJ : TEXCOORD1 ) : COLOR
 
 #ifdef 	SUN_FARPLANE
 	float f		= saturate	(_P.z/SUN_FARPLANE);
-	s			= lerp		(s, 0.333h, f*f);
+	s			= lerp		(s, 0.333h, f*f*(3.f-2.f*f));
 #endif
 
 	return 		blend		(Ldynamic_color * light * s, tc);
