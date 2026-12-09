@@ -1,12 +1,12 @@
 [thunderbolt_common]
-altitude				= 10, 20 			;altitude in deg (min/max по вертикали)
-delta_longitude			= 17				;in deg 	(разброс по горизонту)
-min_dist_factor			= 0.94				;(<0.95) 	(расстояние от FAR_PLANE)
-tilt					= 17				;lightning tilt in deg (15-30) (отклонение молнии от оси)
-second_propability		= 0.5				;(0-1) 		(вероятность появления следующей молнии после этой)
-sky_color				= 0.1				;(0-1) 		(коэффициет сколько прибавится к цвету неба)
-sun_color				= 0.9				;(0-1) 		(коэффициет сколько прибавится к цвету солнца)
-fog_color				= 0.1				;(0-1) 		(коэффициет сколько прибавится к цвету fog)
+altitude				= 8, 22 			;altitude in deg (min/max ГЇГ® ГўГҐГ°ГІГЁГЄГ Г«ГЁ)
+delta_longitude			= 22				;in deg 	(Г°Г Г§ГЎГ°Г®Г± ГЇГ® ГЈГ®Г°ГЁГ§Г®Г­ГІГі)
+min_dist_factor			= 0.92				;(<0.95) 	(Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ Г®ГІ FAR_PLANE)
+tilt					= 20				;lightning tilt in deg (15-30) (Г®ГІГЄГ«Г®Г­ГҐГ­ГЁГҐ Г¬Г®Г«Г­ГЁГЁ Г®ГІ Г®Г±ГЁ)
+second_propability		= 0.35				;(0-1) 		(ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј ГЇГ®ГїГўГ«ГҐГ­ГЁГї Г±Г«ГҐГ¤ГіГѕГ№ГҐГ© Г¬Г®Г«Г­ГЁГЁ ГЇГ®Г±Г«ГҐ ГЅГІГ®Г©)
+sky_color				= 0.1				;(0-1) 		(ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГІ Г±ГЄГ®Г«ГјГЄГ® ГЇГ°ГЁГЎГ ГўГЁГІГ±Гї ГЄ Г¶ГўГҐГІГі Г­ГҐГЎГ )
+sun_color				= 0.9				;(0-1) 		(ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГІ Г±ГЄГ®Г«ГјГЄГ® ГЇГ°ГЁГЎГ ГўГЁГІГ±Гї ГЄ Г¶ГўГҐГІГі Г±Г®Г«Г­Г¶Г )
+fog_color				= 0.1				;(0-1) 		(ГЄГ®ГЅГґГґГЁГ¶ГЁГҐГІ Г±ГЄГ®Г«ГјГЄГ® ГЇГ°ГЁГЎГ ГўГЁГІГ±Гї ГЄ Г¶ГўГҐГІГі fog)
 
 [thunderbolt_collection_default]
 sect_thunderbolt_00
@@ -22,7 +22,7 @@ sect_thunderbolt_stancia_03
 
 [sect_thunderbolt_stancia_00]
 lightning_model			= dm\dm_lightning_stancia_01.dm
-color_anim				= weathers\thunderbolt_00	; отыгрывается вся последовательность, независимо от FPS and FrameCount 
+color_anim				= weathers\thunderbolt_00	; Г®ГІГ»ГЈГ°Г»ГўГ ГҐГІГ±Гї ГўГ±Гї ГЇГ®Г±Г«ГҐГ¤Г®ГўГ ГІГҐГ«ГјГ­Г®Г±ГІГј, Г­ГҐГ§Г ГўГЁГ±ГЁГ¬Г® Г®ГІ FPS and FrameCount 
 sound					= anomaly\stancia_thunder
 gradient_top_opacity   	= 0.75
 gradient_top_radius     = 2.500, 1.250
@@ -35,7 +35,7 @@ gradient_center_shader 	= effects\sun
 
 [sect_thunderbolt_stancia_01]
 lightning_model			= dm\dm_lightning_stancia_02.dm
-color_anim				= weathers\thunderbolt_00	; отыгрывается вся последовательность, независимо от FPS and FrameCount 
+color_anim				= weathers\thunderbolt_00	; Г®ГІГ»ГЈГ°Г»ГўГ ГҐГІГ±Гї ГўГ±Гї ГЇГ®Г±Г«ГҐГ¤Г®ГўГ ГІГҐГ«ГјГ­Г®Г±ГІГј, Г­ГҐГ§Г ГўГЁГ±ГЁГ¬Г® Г®ГІ FPS and FrameCount 
 sound					= anomaly\stancia_thunder
 gradient_top_opacity   	= 1
 gradient_top_radius     = 3, 1.750
@@ -48,7 +48,7 @@ gradient_center_shader 	= effects\sun
 
 [sect_thunderbolt_stancia_02]
 lightning_model			= dm\dm_lightning_stancia_03.dm
-color_anim				= weathers\thunderbolt_00	; отыгрывается вся последовательность, независимо от FPS and FrameCount 
+color_anim				= weathers\thunderbolt_00	; Г®ГІГ»ГЈГ°Г»ГўГ ГҐГІГ±Гї ГўГ±Гї ГЇГ®Г±Г«ГҐГ¤Г®ГўГ ГІГҐГ«ГјГ­Г®Г±ГІГј, Г­ГҐГ§Г ГўГЁГ±ГЁГ¬Г® Г®ГІ FPS and FrameCount 
 sound					= anomaly\stancia_thunder
 gradient_top_opacity   	= 0.8
 gradient_top_radius     = 2, 1
@@ -61,7 +61,7 @@ gradient_center_shader 	= effects\sun
 
 [sect_thunderbolt_stancia_03]
 lightning_model			= dm\dm_lightning-01.dm
-color_anim				= weathers\thunderbolt_00	; отыгрывается вся последовательность, независимо от FPS and FrameCount 
+color_anim				= weathers\thunderbolt_00	; Г®ГІГ»ГЈГ°Г»ГўГ ГҐГІГ±Гї ГўГ±Гї ГЇГ®Г±Г«ГҐГ¤Г®ГўГ ГІГҐГ«ГјГ­Г®Г±ГІГј, Г­ГҐГ§Г ГўГЁГ±ГЁГ¬Г® Г®ГІ FPS and FrameCount 
 sound					= nature\thunder-0
 gradient_top_opacity   	= 0.6
 gradient_top_radius     = 0.500, 0.250
@@ -74,7 +74,7 @@ gradient_center_shader 	= effects\sun
 
 [sect_thunderbolt_00]
 lightning_model			= dm\dm_lightning-01.dm
-color_anim				= weathers\thunderbolt_00	; отыгрывается вся последовательность, независимо от FPS and FrameCount 
+color_anim				= weathers\thunderbolt_00	; Г®ГІГ»ГЈГ°Г»ГўГ ГҐГІГ±Гї ГўГ±Гї ГЇГ®Г±Г«ГҐГ¤Г®ГўГ ГІГҐГ«ГјГ­Г®Г±ГІГј, Г­ГҐГ§Г ГўГЁГ±ГЁГ¬Г® Г®ГІ FPS and FrameCount 
 sound					= nature\thunder-0
 gradient_top_opacity   	= 0.6
 gradient_top_radius     = 0.500, 0.250
