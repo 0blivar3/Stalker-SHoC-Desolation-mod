@@ -63,7 +63,7 @@ half3        sun_reflect       = reflect        (v2point, Nw)        ;
         half3        final              = lerp(c_reflection,base.rgb,base.a)        ;
         // A restrained sun glint follows the reflected light direction across normal-map ripples.
         half sun_alignment = saturate(dot(sun_reflect, -L_sun_dir_w));
-        half sun_glint = pow(sun_alignment, 32h) * 0.08h;
+        half sun_glint = pow(sun_alignment, 32.0h) * 0.08h;
         final += L_sun_color * sun_glint;
         					 final*=I.c0*2		;
 
