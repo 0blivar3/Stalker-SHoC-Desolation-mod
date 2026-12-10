@@ -52,7 +52,7 @@ surface_bumped sload_i(p_bumped I)
         // NuE.z is the height component already used by the original bump loader.
         float height_delta = (float)NuE.z - 0.5f;
         float2 parallax_offset = (view_ts.xy / view_z) *
-                                 (height_delta * 0.025f * angle_scale * distance_fade);
+                                 (height_delta * PARALLAX_H * angle_scale * distance_fade);
 
         // Limit extreme offsets to reduce UV swimming and edge artifacts.
         parallax_offset = clamp(parallax_offset, -0.025f, 0.025f);
