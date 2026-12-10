@@ -1,63 +1,275 @@
 class "WeatherManager"
+
+local dynamic_weather_levels = {
+	l01_escape = true,
+	l02_garbage = true,
+	l03_agroprom = true,
+	l04_darkvalley = true,
+	l05_bar = true,
+	l06_rostok = true,
+	l07_military = true
+}
+
+local dynamic_weather_order = {"clear", "pasmurno", "rain", "groza"}
+
+local dynamic_weather_transitions = {
+	clear = {
+		clear = 75,
+		pasmurno = 15,
+		rain = 10,
+		groza = 5
+	},
+	pasmurno = {
+		clear = 65,
+		pasmurno = 5,
+		rain = 20,
+		groza = 10
+	},
+	rain = {
+		clear = 65,
+		pasmurno = 10,
+		rain = 5,
+		groza = 20
+	},
+	groza = {
+		clear = 65,
+		pasmurno = 10,
+		rain = 20,
+		groza = 5
+	}
+}
+
+local dynamic_weather_prefix = {
+	clear = "dynamic_clear_",
+	pasmurno = "dynamic_pasmurno_",
+	rain = "dynamic_rain_",
+	groza = "dynamic_groza_"
+}
+
+local function get_level_weather_type()
+	local ini = ini_file("game.ltx")
+	return utils.cfg_get_string(ini, level.name(), "weathers", db.actor, false, "", "default")
+end
+
+local function is_dynamic_weather_level(level_name, weather_type)
+	return weather_type == "default" and dynamic_weather_levels[level_name] == true
+end
+
+local function get_absolute_game_hour()
+	return level.get_time_days() * 24 + level.get_time_hours()
+end
+
+local function encode_weather_tracking(level_name, state, absolute_hour)
+	if state == nil or absolute_hour == nil then
+		return level_name
+	end
+
+	local day = math.floor(absolute_hour / 24)
+	local hour = absolute_hour - day * 24
+	return level_name .. "|dynamic|" .. state .. "|" .. tostring(day) .. "|" .. tostring(hour)
+end
+
+local function decode_weather_tracking(value)
+	if value == nil then
+		return "", nil, nil
+	end
+
+	local level_name, state, day, hour = string.match(value, "^(.-)|dynamic|([%a_]+)|(%d+)|(%d+)$")
+	if level_name ~= nil then
+		return level_name, state, tonumber(day) * 24 + tonumber(hour)
+	end
+
+	-- Old saves store only the level name. Keep that format readable.
+	return value, nil, nil
+end
+
+local function choose_next_dynamic_weather(current_state)
+	local weights = dynamic_weather_transitions[current_state] or dynamic_weather_transitions.clear
+	local total = 0
+	for _, state in ipairs(dynamic_weather_order) do
+		total = total + weights[state]
+	end
+
+	if total <= 0 then
+		return "clear"
+	end
+
+	-- A fixed order and a cumulative roll avoid pairs() iteration instability.
+	-- The original AMK clear row totals 105; using the actual total normalizes it.
+	local roll = math.random(1, total)
+	local cumulative = 0
+	for _, state in ipairs(dynamic_weather_order) do
+		cumulative = cumulative + weights[state]
+		if roll <= cumulative then
+			return state
+		end
+	end
+
+	return "clear"
+end
+
+local function get_dynamic_weather_section(state, hour)
+	local prefix = dynamic_weather_prefix[state] or dynamic_weather_prefix.clear
+	return prefix .. string.format("%02d", hour)
+end
+
 function WeatherManager:__init()
-	--printf					("WeatherManager:WeatherManager()")
 	self.weather_change_day = 0
 	self.update_time = 0
 	self.update_level = ""
+	self.dynamic_weather_enabled = false
+	self.dynamic_weather_state = nil
+	self.dynamic_weather_last_hour = nil
+	self.dynamic_weather_applied_state = nil
+	self.dynamic_weather_applied_hour = nil
+end
+
+function WeatherManager:apply_dynamic_weather(now)
+	local hour = level.get_time_hours()
+	local weather = get_dynamic_weather_section(self.dynamic_weather_state, hour)
+
+	self.weather_change_day = level.get_time_days()
+	self.dynamic_weather_last_hour = get_absolute_game_hour()
+	self.dynamic_weather_applied_state = self.dynamic_weather_state
+	self.dynamic_weather_applied_hour = hour
+	self.update_level = encode_weather_tracking(
+		level.name(),
+		self.dynamic_weather_state,
+		self.dynamic_weather_last_hour
+	)
+
+	printf("DYNAMIC WEATHER: state [%s], section [%s]", self.dynamic_weather_state, weather)
+	level.set_weather(weather, now)
 end
 
 function WeatherManager:reset()
-	--printf					("WeatherManager:WeatherManager():Reset()")
-	-- Загрузить кондлист с погодой.
+	local weather_type = get_level_weather_type()
+	self.dynamic_weather_enabled = is_dynamic_weather_level(level.name(), weather_type)
+
+	local tracked_level, saved_state, saved_hour = decode_weather_tracking(self.update_level)
+	if saved_state ~= nil then
+		self.dynamic_weather_state = saved_state
+		self.dynamic_weather_last_hour = saved_hour
+	end
+
 	local ini = ini_file("game.ltx")
-	local weather = utils.cfg_get_string(ini, level.name(), "weathers", db.actor, false, "", "default")
 	local postprocess = utils.cfg_get_string(ini, level.name(), "postprocess", db.actor, false, "")
 	if postprocess ~= nil then
 		printf("LEVEL POSTPROCESS: level: [%s], postprocess: [%s]", level.name(), postprocess)
-		level.add_pp_effector(postprocess, 999, true)	
+		level.add_pp_effector(postprocess, 999, true)
 	else
 		printf("LEVEL POSTPROCESS: level: [%s], postprocess: [none]", level.name())
 		level.remove_pp_effector(999)
-	end	
+	end
 
+	if self.dynamic_weather_enabled then
+		if self.dynamic_weather_state == nil then
+			self.dynamic_weather_state = "clear"
+		end
+		if self.dynamic_weather_last_hour == nil then
+			self.dynamic_weather_last_hour = get_absolute_game_hour()
+		end
+		self:apply_dynamic_weather(true)
+		return
+	end
+
+	local weather = weather_type
 	if weather == "default" then
-		-- сетим дефолтовую погоду
 		self.weather_list = xr_logic.parse_condlist(db.actor, level.name(), "weather", "default")
-	else		
+	else
 		self.weather_list = xr_logic.parse_condlist(db.actor, level.name(), "weather", weather)
-	end	
+	end
 	self:select_weather(true)
+	if self.dynamic_weather_state ~= nil and self.dynamic_weather_last_hour ~= nil then
+		self.update_level = encode_weather_tracking(level.name(), self.dynamic_weather_state, self.dynamic_weather_last_hour)
+	end
 end
 
 function WeatherManager:select_weather(now)
 	self.weather_change_day = level.get_time_days()
-	self.update_level = level.name()
+	self.update_level = encode_weather_tracking(
+		level.name(),
+		self.dynamic_weather_state,
+		self.dynamic_weather_last_hour
+	)
 	local weather = xr_logic.pick_section_from_condlist(db.actor, db.actor, self.weather_list)
 	printf("WEATHER: '%s' now '%s'", weather, tostring(now))
-	level.set_weather(weather,now);
+	level.set_weather(weather, now)
 end
 
 function WeatherManager:load(F)
-	self.update_level 		= F:r_stringZ();
-	self.update_time 		= F:r_u32();
+	self.update_level = F:r_stringZ()
+	self.update_time = F:r_u32()
 end
 
 function WeatherManager:save(F)
-	F:w_stringZ				(self.update_level);
-	F:w_u32					(self.update_time);
+	F:w_stringZ(self.update_level)
+	F:w_u32(self.update_time)
 end
 
 function WeatherManager:update()
-	if self.update_time <= time_global() then
-		printf("weather_update day [%s]", level.get_time_days())
-		
-		if self.update_level ~= level.name() then
-			self:select_weather(true)			
+	if self.update_time > time_global() then
+		return
+	end
+
+	local tracked_level, saved_state, saved_hour = decode_weather_tracking(self.update_level)
+	if saved_state ~= nil then
+		self.dynamic_weather_state = saved_state
+		self.dynamic_weather_last_hour = saved_hour
+	end
+
+	local current_level = level.name()
+	local weather_type = get_level_weather_type()
+	local dynamic_enabled = is_dynamic_weather_level(current_level, weather_type)
+	local current_hour = get_absolute_game_hour()
+
+	if tracked_level ~= current_level then
+		self.dynamic_weather_enabled = dynamic_enabled
+		if dynamic_enabled then
+			if self.dynamic_weather_state == nil then
+				self.dynamic_weather_state = "clear"
+			end
+			self.dynamic_weather_last_hour = current_hour
+			self:apply_dynamic_weather(true)
+		else
+			self.dynamic_weather_enabled = false
+			local weather = weather_type
+			if weather == "default" then
+				self.weather_list = xr_logic.parse_condlist(db.actor, current_level, "weather", "default")
+			else
+				self.weather_list = xr_logic.parse_condlist(db.actor, current_level, "weather", weather)
+			end
+			self:select_weather(true)
+			if self.dynamic_weather_state ~= nil and self.dynamic_weather_last_hour ~= nil then
+				self.update_level = encode_weather_tracking(current_level, self.dynamic_weather_state, self.dynamic_weather_last_hour)
+			end
 		end
-		
+	elseif dynamic_enabled then
+		self.dynamic_weather_enabled = true
+		if self.dynamic_weather_state == nil then
+			self.dynamic_weather_state = "clear"
+		end
+		if self.dynamic_weather_last_hour == nil then
+			self.dynamic_weather_last_hour = current_hour
+		end
+
+		if current_hour ~= self.dynamic_weather_last_hour then
+			self.dynamic_weather_state = choose_next_dynamic_weather(self.dynamic_weather_state)
+			self:apply_dynamic_weather(false)
+		elseif self.dynamic_weather_applied_state ~= self.dynamic_weather_state
+			or self.dynamic_weather_applied_hour ~= level.get_time_hours() then
+			-- Reapply the saved state after loading: reset() runs before load().
+			self:apply_dynamic_weather(true)
+		end
+	else
+		self.dynamic_weather_enabled = false
 		if self.weather_change_day ~= level.get_time_days() then
 			self:select_weather(false)
+			if self.dynamic_weather_state ~= nil and self.dynamic_weather_last_hour ~= nil then
+				self.update_level = encode_weather_tracking(current_level, self.dynamic_weather_state, self.dynamic_weather_last_hour)
+			end
 		end
-		self.update_time = self.update_time + 10000
 	end
+
+	self.update_time = self.update_time + 10000
 end
