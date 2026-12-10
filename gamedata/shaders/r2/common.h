@@ -21,7 +21,6 @@
 // #define FP16_FILTER                	//- HW-options defined
 // #define FP16_BLEND                	//- HW-options defined
 //
-// #define USE_PARALLAX                	//- shader defined
 // #define USE_TDETAIL                	//- shader defined
 // #define USE_LM_HEMI                	//- shader defined
 // #define USE_DISTORT                	//- shader defined
@@ -31,8 +30,6 @@
 #ifndef SMAP_size
 #define SMAP_size        2048
 #endif
-#define PARALLAX_H 0.045
-#define parallax float2(PARALLAX_H, -PARALLAX_H/2)
 
 #ifdef        USE_R2_STATIC_SUN
 #  define xmaterial half(1.0h/4.h)
@@ -133,28 +130,14 @@ struct         p_bumped        {
         half3       M1                : TEXCOORD2;        // nmap 2 eye - 1
         half3       M2                : TEXCOORD3;        // nmap 2 eye - 2
         half3       M3                : TEXCOORD4;        // nmap 2 eye - 3
-#ifdef USE_PARALLAX
-        half3       eye                : TEXCOORD5;        // vector to point in tangent space
-  #ifdef USE_TDETAIL
-        float2      tcdbump     : TEXCOORD6;        // d-bump
-    #ifdef USE_LM_HEMI
-        float2      lmh                    : TEXCOORD7;        // lm-hemi
-    #endif
-  #else
-    #ifdef USE_LM_HEMI
-        float2      lmh                   : TEXCOORD6;        // lm-hemi
-    #endif
+#ifdef USE_TDETAIL
+        float2      tcdbump          : TEXCOORD5;        // d-bump
+  #ifdef USE_LM_HEMI
+        float2      lmh              : TEXCOORD6;        // lm-hemi
   #endif
 #else
-  #ifdef USE_TDETAIL
-        float2      tcdbump          : TEXCOORD5;        // d-bump
-    #ifdef USE_LM_HEMI
-        float2      lmh                    : TEXCOORD6;        // lm-hemi
-    #endif
-  #else
-    #ifdef USE_LM_HEMI
-        float2      lmh                   : TEXCOORD5;        // lm-hemi
-    #endif
+  #ifdef USE_LM_HEMI
+        float2      lmh              : TEXCOORD5;        // lm-hemi
   #endif
 #endif
 };
