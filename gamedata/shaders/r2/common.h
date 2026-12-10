@@ -31,6 +31,9 @@
 #define SMAP_size        2048
 #endif
 
+// UV displacement strength for the lightweight parallax path.
+#define PARALLAX_H       0.025f
+
 #ifdef        USE_R2_STATIC_SUN
 #  define xmaterial half(1.0h/4.h)
 #else
