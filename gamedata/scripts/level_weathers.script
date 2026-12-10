@@ -120,6 +120,8 @@ function WeatherManager:__init()
 	self.dynamic_weather_enabled = false
 	self.dynamic_weather_state = nil
 	self.dynamic_weather_last_hour = nil
+	self.dynamic_weather_applied_state = nil
+	self.dynamic_weather_applied_hour = nil
 end
 
 function WeatherManager:apply_dynamic_weather(now)
@@ -128,6 +130,8 @@ function WeatherManager:apply_dynamic_weather(now)
 
 	self.weather_change_day = level.get_time_days()
 	self.dynamic_weather_last_hour = get_absolute_game_hour()
+	self.dynamic_weather_applied_state = self.dynamic_weather_state
+	self.dynamic_weather_applied_hour = hour
 	self.update_level = encode_weather_tracking(
 		level.name(),
 		self.dynamic_weather_state,
@@ -252,6 +256,10 @@ function WeatherManager:update()
 		if current_hour ~= self.dynamic_weather_last_hour then
 			self.dynamic_weather_state = choose_next_dynamic_weather(self.dynamic_weather_state)
 			self:apply_dynamic_weather(false)
+		elseif self.dynamic_weather_applied_state ~= self.dynamic_weather_state
+			or self.dynamic_weather_applied_hour ~= level.get_time_hours() then
+			-- Reapply the saved state after loading: reset() runs before load().
+			self:apply_dynamic_weather(true)
 		end
 	else
 		self.dynamic_weather_enabled = false
