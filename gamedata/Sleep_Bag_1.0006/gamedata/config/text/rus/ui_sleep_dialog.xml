@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="sleep_title_1">
+		<text>Спать</text>
+	</string>
+	<string id="sleep1">
+		<text>1ч</text>
+	</string>
+	<string id="sleep2">
+		<text>2ч</text>
+	</string>
+	<string id="sleep3">
+		<text>3ч</text>
+	</string>
+	<string id="sleep4">
+		<text>4ч</text>
+	</string>
+	<string id="sleep5">
+		<text>5ч</text>
+	</string>
+	<string id="sleep6">
+		<text>6ч</text>
+	</string>
+	<string id="sleep7">
+		<text>7ч</text>
+	</string>
+	<string id="sleep8">
+		<text>8ч</text>
+	</string>
+	<string id="sleep9">
+		<text>9ч</text>
+	</string>
+	<string id="sleep10">
+		<text>10ч</text>
+	</string>
+	<string id="sleep11">
+		<text>11ч</text>
+	</string>
+	<string id="sleep12">
+		<text>12ч</text>
+	</string>
+	<string id="sleep13">
+		<text>13ч</text>
+	</string>
+	<string id="sleep14">
+		<text>14ч</text>
+	</string>
+	<string id="sleep15">
+		<text>15ч</text>
+	</string>
+	<string id="sleep16">
+		<text>16ч</text>
+	</string>
+	<string id="sleep17">
+		<text>17ч</text>
+	</string>
+	<string id="sleep18">
+		<text>18ч</text>
+	</string>
+	<string id="sleep19">
+		<text>19ч</text>
+	</string>
+	<string id="sleep20">
+		<text>20ч</text>
+	</string>
+	<string id="sleep21">
+		<text>21ч</text>
+	</string>
+	<string id="sleep22">
+		<text>22ч</text>
+	</string>
+	<string id="sleep23">
+		<text>23ч</text>
+	</string>
+	<string id="sleep24">
+		<text>24ч</text>
+	</string>
+	<string id="sleep_warning_radiation">
+		<text>Вы не можете спать, когда у вас высокий уровень облучённости организма.</text>
+	</string>
+	<string id="sleep_warning_enemy">
+		<text>Вы не можете спать, когда рядом враги.</text>
+	</string>
+	<string id="sleep_warning_satiety_or_bleeding">
+		<text>Вы не можете спать дальше, вы сильно голодны или у вас кровотечение.</text>
+	</string>
+	</string_table>
