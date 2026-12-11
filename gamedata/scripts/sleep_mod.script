@@ -6,89 +6,36 @@
 ****************************************************
 --]]
 
-local updatetimer = 0
-local updateitem = 0
-local chkabc = "true"
-local isitem = "false"
-local abcbag
-local devicebt = "no"
-local abcload = "no"
+-- Sleep bag GUI activation.
+-- The bag is activated when the player drops it from the inventory.
 local abcuiison = "false"
-local abcbag_id
+local abcbag_id = nil
 
 function uptabc(what)
-local c_gtime = time_global()
-if (level.present()) and (db.actor ~= nil) then
-   if (what ~= nil) and (what ~= "abc") and (what ~= "load") and (abcload == "true") then
-	   if (updateitem == 0) then 
-			updateitem = time_global() + 1500
-		end   
- 	 local obj_name = what:name()
-	 -- logf("obj_name = " .. obj_name)
-	 if (string.find(obj_name, "sleep_bag")) then
-	 isitem = "true" 
-     abcbag = "sleep_bag"
-	 abcload = "true"
-	 devicebt = "no"
-	 abcuiison = "true"
-	 abcbag_id = what:id()
+	if not level.present() or db.actor == nil or what == nil then
+		return
 	end
-	if (string.find(obj_name, "device_torch")) or (string.find(obj_name, "wpn_binoc")) or (string.find(obj_name, "device_pda")) or (string.find(obj_name, "bolt")) then 
-	  devicebt = "false"	 
-	  chkabc = "false"
-	  abcload = "false"
-	end
-   end
-   if (what == "load") then
-	 abcload = "true"
-	 chkabc = "true"
-   end
-    local abcbino = db.actor:object("wpn_binoc")
 
-    if abcbino ~= nil then
-  	 abcload = "true"
-	 chkabc = "true"
-	 devicebt = "false"
-	else 
-	 abcload = "false"
-	 isitem = "false"
+	-- "load" and "abc" are legacy startup notifications, not items.
+	if type(what) == "string" then
+		return
 	end
-	if (c_gtime > updateitem) and (updateitem > 0) then 
-	 updateitem = 0
-	 if (abcload == "true") and (chkabc == "true") and (isitem == "true") and (devicebt == "false") then
-    	 updateitem = 0
-    	 isitem = "false"
-    	 chkabc = "true"
-		 abcload = "no"
-		 -- alterei
-		 abcuiison = "true"
-	 	 check_abc_bag(abcbag)
-    	 abcbag = "false"		 
-     end
-    end
-  if updatetimer == 0 then updatetimer = time_global() + 1000 end
-  if (c_gtime > updatetimer) then
-    updatetimer = 0
-    local abcleepbag = db.actor:object("sleep_bag")
-    if abcleepbag == nil and abcuiison == "false" then
-		-- alterei
-		if level.object_by_id(abcbag_id) == nil then
-		 alife():create("sleep_bag", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id()) 
-		end
+
+	local obj_name = what:name()
+	if obj_name == nil or string.find(obj_name, "sleep_bag", 1, true) == nil then
+		return
 	end
-  end
-end
-end
 
-function check_abc_bag(obj)
-     local abcleepbag = db.actor:object("sleep_bag")  
+	-- Prevent opening multiple copies of the sleep menu.
+	if abcuiison == "true" then
+		return
+	end
 
-	-- alterei
-	  if level.object_by_id(abcbag_id) == nil then
-	    local gui_win = sleep(get_hud())
-		level.start_stop_menu(gui_win, true)
-		abcuiison = "true"
-	  end
+	abcbag_id = what:id()
+	abcuiison = "true"
+
+	local gui_win = sleep(get_hud())
+	level.start_stop_menu(gui_win, true)
 end
 
 class "sleep" (CUIScriptWnd)
@@ -293,11 +240,8 @@ function sleep:check_game()
 end
 
 function sleep:on_quit()
- abcuiison = "false"
- if abcleepbag == nil and chkabc == "true" then 
-	alife():create("sleep_bag", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id()) 
- end
- self:GetHolder():start_stop_menu (self,true)
+	abcuiison = "false"
+	self:GetHolder():start_stop_menu(self, true)
 end
 
 function sleep:cancel()
