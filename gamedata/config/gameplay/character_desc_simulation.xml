@@ -337,7 +337,7 @@
 	
 	<specific_character id="sim_bandit_novice_default12" team_default = "1">
 		<name>GENERATE_NAME_stalker</name>
-		<icon>ui_npc_u_stalker_bandit_5</icon>
+		<icon>ui_npc_u_stalker_bandit_4</icon>
 		<map_icon x="3" y="2"></map_icon>
 		<bio>sim_bandit_novice_bio</bio>
 		
@@ -3252,14 +3252,252 @@
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
 
+<!---------------------------STALKER HUNTER----------------------->
+	
+	<specific_character id="sim_stalker_hunter_default1" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
 
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>114</rank>
+		<reputation>16</reputation>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default2" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>130</rank>
+		<reputation>20</reputation>
+		
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x76_dart = 1 \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_master</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>109</rank>
+		<reputation>12</reputation>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_2</visual>
+		<supplies>
+			[spawn] \n
+			wpn_bm16 \n
+			ammo_12x70_buck = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>203</rank>
+		<reputation>31</reputation>
+		
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_master</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>212</rank>
+		<reputation>16</reputation>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_2</visual>
+		<supplies>
+			[spawn] \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default6" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>116</rank>
+		<reputation>15</reputation>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_3</visual>
+		<supplies>
+			[spawn] \n
+			wpn_toz34 \n
+			ammo_12x76_zhekan = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default7" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>123</rank>
+		<reputation>17</reputation>
+		
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_3</visual>
+		<supplies>
+			[spawn] \n
+			wpn_mp5 \n
+			ammo_9x19_fmj = 1 \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_stalker_hunter_default8" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_bandit_master</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>sim_stalker_novice_bio</bio>
+
+		<class>sim_stalker_hunter</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>176</rank>
+		<reputation>-12</reputation>
+		
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\novice\rain_stalker_4</visual>
+		<supplies>
+			[spawn] \n
+			wpn_ak74u \n
+			ammo_5.45x39_ap = 1 \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_3.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 
 <!--------------------------- DOLG ------------------------------->
 
 <!---------------------------DOLG REGULAR----------------------->
 	<specific_character id="sim_dolg_regular_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -3275,8 +3513,8 @@
 		<crouch_type>0</crouch_type>
 		<supplies>
 			[spawn] \n
-			wpn_walther \n
-			ammo_9x19_fmj \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
 			wpn_abakan \n
 			ammo_5.45x39_fmj \n
 			device_torch \n
@@ -3290,7 +3528,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_regular_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_balon_8</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -3306,8 +3544,8 @@
 		<crouch_type>0</crouch_type>
 		<supplies>
 			[spawn] \n
-			wpn_walther \n
-			ammo_9x19_fmj \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
 			wpn_abakan \n
 			ammo_5.45x39_fmj \n
 			device_torch \n
@@ -3321,7 +3559,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_regular_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask_1</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -3333,12 +3571,12 @@
 		<reputation>73</reputation>
 
 		<visual>actors\dolg\stalker_do_mask_1</visual>
-		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<snd_config>characters_voice\human_01\dolg\</snd_config>
 		<crouch_type>0</crouch_type>
 		<supplies>
 			[spawn] \n
-			wpn_walther \n
-			ammo_9x19_fmj \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
 			wpn_abakan \n
 			ammo_5.45x39_fmj \n
 			device_torch \n
@@ -3349,11 +3587,135 @@
 
 #include "gameplay\character_criticals_6.xml"
 #include "gameplay\character_dialogs.xml"
-	</specific_character>	
+	</specific_character>
+	
+	<specific_character id="sim_dolg_regular_default4" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_mask_1</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_regular_bio</bio>
+		
+		<class>sim_Dolg_regular</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>371</rank>
+		<reputation>71</reputation>
+
+		<visual>actors\dolg\stalker_do_mask_1</visual>
+		<snd_config>characters_voice\human_01\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n			
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_regular_default5" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_mask</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_regular_bio</bio>
+		
+		<class>sim_Dolg_regular</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>361</rank>
+		<reputation>68</reputation>
+
+		<visual>actors\dolg\stalker_do_mask</visual>
+		<snd_config>characters_voice\human_01\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n			
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_regular_default6" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_balon_8</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_regular_bio</bio>
+		
+		<class>sim_Dolg_regular</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>380</rank>
+		<reputation>76</reputation>
+
+		<visual>actors\dolg\stalker_do_balon_8</visual>
+		<snd_config>characters_voice\human_01\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n			
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_regular_default7" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_antigas</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_regular_bio</bio>
+		
+		<class>sim_Dolg_regular</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>451</rank>
+		<reputation>80</reputation>
+
+		<visual>actors\dolg\stalker_do_antigas</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_abakan \n
+			ammo_5.45x39_fmj \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n			
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 <!---------------------------DOLG SPECNAZ---------------------->
 	<specific_character id="sim_dolg_veteran_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_lieutenant</name>
 		<icon>ui_npc_u_stalker_do_nauchniy</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -3383,7 +3745,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_veteran_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_lieutenant</name>
 		<icon>ui_npc_u_stalker_do_antigas</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -3413,7 +3775,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_veteran_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_lieutenant</name>
 		<icon>ui_npc_u_stalker_do_nauchniy</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -3445,7 +3807,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_veteran_default4" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_lieutenant</name>
 		<icon>ui_npc_u_stalker_do_antigas</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -3473,11 +3835,101 @@
 #include "gameplay\character_criticals_6.xml"
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
+	
+	<specific_character id="sim_dolg_veteran_default5" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_stalker_do_nauchniy</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_veteran_bio</bio>
+
+		<class>sim_Dolg_specnaz</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+
+		<rank>651</rank>
+		<reputation>105</reputation>
+
+		<visual>actors\dolg\stalker_do_nauchniy</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp = 1 \n
+			wpn_abakan \n
+			ammo_5.45x39_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_veteran_default6" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_nauchniy</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_veteran_bio</bio>
+
+		<class>sim_Dolg_specnaz</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+
+		<rank>612</rank>
+		<reputation>101</reputation>
+
+		<visual>actors\dolg\stalker_do_nauchniy</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_veteran_default7" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_antigas</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_veteran_bio</bio>
+
+		<class>sim_Dolg_specnaz</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+
+		<rank>587</rank>
+		<reputation>95</reputation>
+
+		<visual>actors\dolg\stalker_do_antigas</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_pmm = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 
 <!---------------------------DOLG MASTER----------------------->
 	<specific_character id="sim_dolg_master_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_captain</name>
 		<icon>ui_npc_u_stalker_do_exoskeleton</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_master_bio</bio>
@@ -3507,7 +3959,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_master_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_captain</name>
 		<icon>ui_npc_u_stalker_do_nauchniy</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_master_bio</bio>
@@ -3536,10 +3988,100 @@
 #include "gameplay\character_criticals_6.xml"
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
+	
+	<specific_character id="sim_dolg_master_default3" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_do_nauchniy</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_master_bio</bio>
+		
+		<class>sim_dolg_master</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>865</rank>
+		<reputation>136</reputation>
+
+		<visual>actors\dolg\stalker_do_nauchniy</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_pmm = 1 \n
+			wpn_val \n
+			ammo_9x39_pab9 = 2 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_master_default4" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_do_exoskeleton</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_master_bio</bio>
+
+		<class>sim_dolg_master</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>921</rank>
+		<reputation>139</reputation>
+
+		<visual>actors\dolg\stalker_do_exoskeleton</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_fmj \n		
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_dolg_master_default5" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_do_exoskeleton</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_master_bio</bio>
+
+		<class>sim_dolg_master</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>935</rank>
+		<reputation>158</reputation>
+
+		<visual>actors\dolg\stalker_do_exoskeleton</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_sig220 \n
+			ammo_11.43x23_hydro \n		
+			wpn_vintorez \n
+			ammo_9x39_pab9 = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 <!---------------------------DOLG SNIPER---------------------->
 	<specific_character id="sim_dolg_sniper_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_balon_8</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_sniper_bio</bio>
@@ -3570,7 +4112,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_sniper_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask_1</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_sniper_bio</bio>
@@ -3601,7 +4143,7 @@
 	</specific_character>
 
 	<specific_character id="sim_dolg_sniper_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_sniper_bio</bio>
@@ -3636,7 +4178,7 @@
   <!--------------------------FREEDOM STALKERS------------------------>
 
 <!---------------------------SVOBODA REGULAR----------------------->
-	<specific_character id="sim_Svoboda_regular" team_default = "1">
+	<specific_character id="sim_Svoboda_regular_default1" team_default = "1">
 		<name>GENERATE_NAME_stalker</name>
 		<icon>ui_npc_u_stalker_sv_rukzak_1_1</icon>
 		<map_icon x="5" y="0"></map_icon>
@@ -3656,7 +4198,7 @@
 		<crouch_type>-1</crouch_type>
 		<supplies>
 			[spawn] \n
-			wpn_walther \n
+			wpn_hpsa \n
 			ammo_9x19_fmj \n
 			wpn_l85 \n
 			ammo_5.56x45_ss190 = 1 \n
@@ -3669,9 +4211,179 @@
 #include "gameplay\character_criticals_5.xml"
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
+	
+	<specific_character id="sim_Svoboda_regular_default2" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_rukzak_1_1</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_regular_bio</bio>
+
+		<team>Svoboda_regular</team>
+
+        <snd_config>characters_voice\human_01\freedom\</snd_config>
+		
+		<class>sim_Svoboda_regular</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+		
+		<rank>315</rank>
+		<reputation>64</reputation>
+
+		<visual>actors\svoboda\stalker_sv_rukzak_1_1</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj \n
+			wpn_wincheaster1300 \n
+			ammo_12x70_buck = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"		
+		</supplies>
+
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_regular_default3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_rukzak_1_1</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_regular_bio</bio>
+
+		<team>Svoboda_regular</team>
+
+        <snd_config>characters_voice\human_01\freedom\</snd_config>
+		
+		<class>sim_Svoboda_regular</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+		
+		<rank>317</rank>
+		<reputation>71</reputation>
+
+		<visual>actors\svoboda\stalker_sv_rukzak_1_1</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"		
+		</supplies>
+
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_regular_default4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_hood_91</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_regular_bio</bio>
+
+		<team>Svoboda_regular</team>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<class>sim_Svoboda_regular</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+		
+		<rank>341</rank>
+		<reputation>75</reputation>
+
+		<visual>actors\svoboda\stalker_sv_hood_91</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj \n
+			wpn_l85 \n
+			ammo_5.56x45_ss190 = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"		
+		</supplies>
+
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_regular_default5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_hood_91</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_regular_bio</bio>
+
+		<team>Svoboda_regular</team>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<class>sim_Svoboda_regular</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+		
+		<rank>343</rank>
+		<reputation>78</reputation>
+
+		<visual>actors\svoboda\stalker_sv_hood_91</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj \n
+			wpn_wincheaster1300 \n
+			ammo_12x76_zhekan = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"		
+		</supplies>
+
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_regular_default6" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_rukzak_1_1</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_regular_bio</bio>
+
+		<team>Svoboda_regular</team>
+
+        <snd_config>characters_voice\human_01\freedom\</snd_config>
+		
+		<class>sim_Svoboda_regular</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+		
+		<rank>276</rank>
+		<reputation>58</reputation>
+
+		<visual>actors\svoboda\stalker_sv_rukzak_1_1</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_mp5 \n
+			ammo_9x19_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"		
+		</supplies>
+
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 <!---------------------------SVOBODA SPECNAZ----------------------->
-	<specific_character id="sim_Svoboda_specnaz" team_default = "1">
+	<specific_character id="sim_Svoboda_specnaz_default1" team_default = "1">
 		<name>GENERATE_NAME_stalker</name>
 		<icon>ui_npc_u_stalker_sv_hood_9</icon>
 		<map_icon x="5" y="0"></map_icon>
@@ -3691,8 +4403,8 @@
 		<crouch_type>-1</crouch_type>
 		<supplies>
 			[spawn] \n
-			wpn_usp  \n
-			ammo_11.43x23_hydro = 1 \n
+			wpn_walther  \n
+			ammo_9x19_fmj = 1 \n
 			wpn_lr300 \n
 			ammo_5.56x45_ap = 1 \n
 #include "gameplay\character_items.xml"	\n
@@ -3703,9 +4415,174 @@
 #include "gameplay\character_criticals_5.xml"
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
+	
+	<specific_character id="sim_Svoboda_specnaz_default2" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_hood_9</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_specnaz_bio</bio>
+
+		<team>Svoboda_specnaz</team>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<class>sim_Svoboda_specnaz</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+		<rank>569</rank>
+		<reputation>109</reputation>
+
+		<visual>actors\svoboda\stalker_sv_hood_9</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_colt1911 \n
+			ammo_11.43x23_hydro = 1 \n
+			wpn_l85 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_specnaz_default3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_hood_9</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_specnaz_bio</bio>
+
+		<team>Svoboda_specnaz</team>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<class>sim_Svoboda_specnaz</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+		<rank>712</rank>
+		<reputation>119</reputation>
+
+		<visual>actors\svoboda\stalker_sv_hood_9</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_specnaz_default4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_rukzak_2</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_specnaz_bio</bio>
+
+		<team>Svoboda_specnaz</team>
+
+        <snd_config>characters_voice\human_02\freedom\</snd_config>
+		
+		<class>sim_Svoboda_specnaz</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+		<rank>641</rank>
+		<reputation>109</reputation>
+
+		<visual>actors\svoboda\stalker_sv_rukzak_2</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_beretta \n
+			ammo_9x19_fmj = 1 \n
+			wpn_lr300 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_specnaz_default5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_rukzak_2</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_specnaz_bio</bio>
+
+		<team>Svoboda_specnaz</team>
+
+        <snd_config>characters_voice\human_02\freedom\</snd_config>
+		
+		<class>sim_Svoboda_specnaz</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+		<rank>576</rank>
+		<reputation>112</reputation>
+
+		<visual>actors\svoboda\stalker_sv_rukzak_2</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj = 1 \n
+			wpn_ak74 \n
+			ammo_5.45x39_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_specnaz_default6" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_rukzak_3_1</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_specnaz_bio</bio>
+
+		<team>Svoboda_specnaz</team>
+
+        <snd_config>characters_voice\human_02\freedom\</snd_config>
+		
+		<class>sim_Svoboda_specnaz</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+		<rank>544</rank>
+		<reputation>101</reputation>
+
+		<visual>actors\svoboda\stalker_sv_rukzak_3_1</visual>
+		<crouch_type>-1</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj = 1 \n
+			wpn_ak74 \n
+			ammo_5.45x39_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 <!---------------------------SVOBODA MASTER----------------------->
-	<specific_character id="sim_Svoboda_master" team_default = "1">
+	<specific_character id="sim_Svoboda_master_default1" team_default = "1">
 		<name>GENERATE_NAME_stalker</name>
 		<icon>ui_npc_u_stalker_sv_exoskeleton</icon>
 		<map_icon x="5" y="0"></map_icon>
@@ -3728,6 +4605,171 @@
 			wpn_sig220 \n
 			ammo_11.43x23_hydro = 1 \n
 			wpn_sig550 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"			
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_master_default2" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_exoskeleton</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_master_bio</bio>
+
+		<team>Svoboda_master</team>
+		
+		<class>sim_Svoboda_master</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<rank>914</rank>
+		<reputation>145</reputation>
+
+		<visual>actors\svoboda\stalker_sv_exoskeleton</visual>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"			
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_master_default3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_nauchniy</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_master_bio</bio>
+
+		<team>Svoboda_master</team>
+		
+		<class>sim_Svoboda_master</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<rank>921</rank>
+		<reputation>140</reputation>
+
+		<visual>actors\svoboda\stalker_sv_nauchniy</visual>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_sig220 \n
+			ammo_11.43x23_hydro = 1 \n
+			wpn_sig550 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"			
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_master_default4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_nauchniy</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_master_bio</bio>
+
+		<team>Svoboda_master</team>
+		
+		<class>sim_Svoboda_master</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<rank>911</rank>
+		<reputation>136</reputation>
+
+		<visual>actors\svoboda\stalker_sv_nauchniy</visual>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp = 1 \n
+			wpn_spas12 \n
+			ammo_12x76_dart = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"			
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_master_default5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_exoskeleton</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_master_bio</bio>
+
+		<team>Svoboda_master</team>
+		
+		<class>sim_Svoboda_master</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<rank>925</rank>
+		<reputation>147</reputation>
+
+		<visual>actors\svoboda\stalker_sv_exoskeleton</visual>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_usp \n
+			ammo_11.43x23_fmj = 1 \n
+			wpn_spas12 \n
+			ammo_12x76_dart = 1 \n
+#include "gameplay\character_items.xml"	\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"			
+		</supplies>
+
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"			
+	</specific_character>
+	
+	<specific_character id="sim_Svoboda_master_default6" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_sv_exoskeleton</icon>
+		<map_icon x="5" y="0"></map_icon>
+		<bio>sim_Svoboda_master_bio</bio>
+
+		<team>Svoboda_master</team>
+		
+		<class>sim_Svoboda_master</class>
+		<community>freedom</community> <terrain_sect>stalker_freedom_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\freedom\</snd_config>
+		
+		<rank>930</rank>
+		<reputation>151</reputation>
+
+		<visual>actors\svoboda\stalker_sv_exoskeleton</visual>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_usp \n
+			ammo_11.43x23_fmj = 1 \n
+			wpn_g36 \n
 			ammo_5.56x45_ap = 1 \n
 #include "gameplay\character_items.xml"	\n
 #include "gameplay\character_food.xml" \n
@@ -3835,6 +4877,186 @@
 #include "gameplay\character_criticals_4.xml"
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
+	
+	<specific_character id="sim_killer_general3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_mask</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_general_bio</bio>
+
+		<class>sim_killer_general</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>345</rank>
+		<reputation>-71</reputation>
+		
+		<snd_config>characters_voice\human_01\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_mask</visual>
+		<supplies>
+			[spawn] \n
+			wpn_beretta \n
+			ammo_9x19_fmj \n
+			wpn_l85 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_general4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_antigas</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_general_bio</bio>
+
+		<class>sim_killer_general</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>371</rank>
+		<reputation>-81</reputation>
+		
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_antigas</visual>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_fmj \n
+			wpn_lr300 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_general5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_antigas</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_general_bio</bio>
+
+		<class>sim_killer_general</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>331</rank>
+		<reputation>-72</reputation>
+		
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_antigas</visual>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj \n
+			wpn_l85 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_general6" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_head_1</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_general_bio</bio>
+
+		<class>sim_killer_general</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>355</rank>
+		<reputation>-75</reputation>
+		
+		<snd_config>characters_voice\human_02\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_head_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_hpsa \n
+			ammo_9x19_fmj \n
+			wpn_wincheaster1300 \n
+			ammo_12x76_dart = 1 \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_general7" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_head_1</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_general_bio</bio>
+
+		<class>sim_killer_general</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>361</rank>
+		<reputation>-74</reputation>
+		
+		<snd_config>characters_voice\human_02\killer\</snd_config>
+		<crouch_type>-1</crouch_type>
+		<visual>actors\killer\stalker_ki_head_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_general8" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_mask</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_general_bio</bio>
+
+		<class>sim_killer_general</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>357</rank>
+		<reputation>-73</reputation>
+		
+		<snd_config>characters_voice\human_01\killer\</snd_config>
+		<crouch_type>-1</crouch_type>
+		<visual>actors\killer\stalker_ki_mask</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 <!-----------------------------KILLER VETERAN ------------------------->
 	<specific_character id="sim_killer_veteran1" team_default = "1">
@@ -3889,6 +5111,154 @@
 			wpn_sig550 \n
 			ammo_5.56x45_ss190 = 1 \n
 			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_veteran3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_antigas</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_veteran_bio</bio>
+
+		<class>sim_killer_veteran</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>809</rank>
+		<reputation>-115</reputation>
+		
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_antigas</visual>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_fmj = 1 \n
+			wpn_sig550 \n
+			ammo_5.56x45_ss190 = 1 \n
+			ammo_5.56x45_ap = 1 \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_veteran4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_head_1</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_veteran_bio</bio>
+
+		<class>sim_killer_veteran</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>678</rank>
+		<reputation>-109</reputation>
+		
+		<snd_config>characters_voice\human_02\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_head_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_beretta \n
+			ammo_9x19_pbp \n
+			wpn_abakan \n
+			ammo_5.45x39_ap = 1 \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_veteran5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_head_1</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_veteran_bio</bio>
+
+		<class>sim_killer_veteran</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>701</rank>
+		<reputation>-112</reputation>
+		
+		<snd_config>characters_voice\human_02\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_head_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_colt1911 \n
+			ammo_11.43x23_hydro \n
+			wpn_spas12 \n
+			ammo_12x76_dart = 1 \n
+#include "gameplay\character_items.xml"
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_veteran6" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_antigas</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_veteran_bio</bio>
+
+		<class>sim_killer_veteran</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>744</rank>
+		<reputation>-118</reputation>
+		
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_antigas</visual>
+		<supplies>
+			[spawn] \n
+			wpn_beretta \n
+			ammo_9x19_fmj = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_veteran7" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_mask</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_veteran_bio</bio>
+
+		<class>sim_killer_veteran</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>805</rank>
+		<reputation>-121</reputation>
+		
+		<snd_config>characters_voice\human_01\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_mask</visual>
+		<supplies>
+			[spawn] \n
+			wpn_colt1911 \n
+			ammo_11.43x23_fmj = 1 \n
+			wpn_lr300 = 1, scope \n
+			ammo_5.56x45_ss190 = 1 \n
 #include "gameplay\character_food.xml"
 #include "gameplay\character_drugs.xml"
 		</supplies>
@@ -3958,10 +5328,101 @@
 #include "gameplay\character_criticals_2.xml"
 #include "gameplay\character_dialogs.xml"
 	</specific_character>
+	
+	<specific_character id="sim_killer_master3" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_exoskeleton</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_master_bio</bio>
+
+		<class>sim_killer_master</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+		
+		<rank>926</rank>
+		<reputation>-158</reputation>
+	
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<visual>actors\killer\stalker_ki_exoskeleton</visual>
+		<supplies>
+			[spawn] \n
+			wpn_usp \n
+			ammo_11.43x23_hydro \n
+			wpn_g36 \n
+			ammo_5.56x45_ss190 = 2 \n
+			ammo_5.56x45_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_master4" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_exoskeleton</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_master_bio</bio>
+
+		<class>sim_killer_master</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+		
+		<rank>906</rank>
+		<reputation>-141</reputation>
+	
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<visual>actors\killer\stalker_ki_exoskeleton</visual>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 2 \n
+			device_torch \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_master5" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_nauchniy</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_master_bio</bio>
+
+		<class>sim_killer_master</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+		
+		<rank>902</rank>
+		<reputation>-129</reputation>
+	
+		<snd_config>characters_voice\human_03\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_nauchniy</visual>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp = 2 \n
+			wpn_lr300 = 1, scope \n
+			ammo_5.56x45_ss190 = 1 \n
+			device_torch \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
 
 <!-----------------------KILLER SNIPER------------------------->
 
-	<specific_character id="sim_killer_sniper" team_default = "1">
+	<specific_character id="sim_killer_sniper_default1" team_default = "1">
 		<name>GENERATE_NAME_stalker</name>
 		<icon>ui_npc_u_stalker_ki_mask</icon>
 		<map_icon x="2" y="0"></map_icon>
@@ -3982,6 +5443,35 @@
 			ammo_9x19_fmj = 1 \n
 			wpn_lr300 = 1,scope\n
 			ammo_5.56x45_ss190 = 1 \n
+#include "gameplay\character_food.xml"
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_4.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<specific_character id="sim_killer_sniper_default2" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_ki_head_1</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_killer_sniper_bio</bio>
+
+		<class>sim_killer_sniper</class>
+		<community>killer</community> <terrain_sect>stalker_killer_terrain</terrain_sect>
+
+		<rank>632</rank>
+		<reputation>-81</reputation>
+		
+		<snd_config>characters_voice\human_02\killer\</snd_config>
+		<crouch_type>-1</crouch_type>		
+		<visual>actors\killer\stalker_ki_head_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74=1,scope\n
+			ammo_5.45x39_fmj = 1 \n
 #include "gameplay\character_food.xml"
 #include "gameplay\character_drugs.xml"
 		</supplies>
@@ -4905,6 +6395,742 @@
 		<start_dialog>hello_dialog</start_dialog>
 		
 	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default6" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>124</rank>
+		<reputation>12</reputation>
+
+		<visual>actors\soldier\soldier_bandana_1</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default7" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>154</rank>
+		<reputation>8</reputation>
+
+		<visual>actors\soldier\soldier_bandana_1</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default8" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>138</rank>
+		<reputation>13</reputation>
+
+		<visual>actors\soldier\soldier_bandana_1</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default9" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>138</rank>
+		<reputation>13</reputation>
+
+		<visual>actors\soldier\soldier_bandana_1</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default10" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_3</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>127</rank>
+		<reputation>16</reputation>
+
+		<visual>actors\soldier\soldier_bandana_3</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default11" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_3</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>135</rank>
+		<reputation>10</reputation>
+
+		<visual>actors\soldier\soldier_bandana_3</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default12" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_4</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>147</rank>
+		<reputation>6</reputation>
+
+		<visual>actors\soldier\soldier_bandana_4</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default13" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>115</rank>
+		<reputation>11</reputation>
+
+		<visual>actors\soldier\soldier_bandana_7</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default14" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>115</rank>
+		<reputation>11</reputation>
+
+		<visual>actors\soldier\soldier_bandana_7</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default15" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>121</rank>
+		<reputation>12</reputation>
+
+		<visual>actors\soldier\soldier_bandana_8</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default16" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>127</rank>
+		<reputation>13</reputation>
+
+		<visual>actors\soldier\soldier_bandana_8</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default17" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>129</rank>
+		<reputation>4</reputation>
+
+		<visual>actors\soldier\soldier_bandana_9</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default18" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>143</rank>
+		<reputation>7</reputation>
+
+		<visual>actors\soldier\soldier_bandana_9</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default19" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_2</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>118</rank>
+		<reputation>21</reputation>
+
+		<visual>actors\soldier\soldier_bandana_10</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default20" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_3</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>135</rank>
+		<reputation>4</reputation>
+
+		<visual>actors\soldier\soldier_bandana_11</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default21" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_3</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>155</rank>
+		<reputation>15</reputation>
+
+		<visual>actors\soldier\soldier_bandana_11</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default22" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_4</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>131</rank>
+		<reputation>8</reputation>
+
+		<visual>actors\soldier\soldier_bandana_12</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default23" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_5</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>117</rank>
+		<reputation>12</reputation>
+
+		<visual>actors\soldier\soldier_bandana_uzor</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default24" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>140</rank>
+		<reputation>-15</reputation>
+
+		<visual>actors\soldier\soldier_bandana_black</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default25" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_obichniy</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>151</rank>
+		<reputation>-18</reputation>
+
+		<visual>actors\soldier\soldier_obichniy_2</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default26" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_obichniy</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>170</rank>
+		<reputation>-25</reputation>
+
+		<visual>actors\soldier\soldier_obichniy_2</visual>		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default27" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_mask</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>152</rank>
+		<reputation>21</reputation>
+
+		<visual>actors\soldier\soldier_bandana_mask</visual>		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_regular_default28" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_mask</icon>
+		<map_icon x="1" y="2"></map_icon>
+		<bio>sim_soldier_regular_bio</bio>
+
+		<class>sim_Soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>171</rank>
+		<reputation>28</reputation>
+
+		<visual>actors\soldier\soldier_obichniy_mask</visual>		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
 
 
 	<!---------------------------SOLDIER SPECNAZ---------------------->
@@ -4973,6 +7199,104 @@
 		
 		<start_dialog>hello_dialog</start_dialog>		
 	</specific_character>
+	
+	<specific_character id="sim_soldier_specnaz_default3" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_mask</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_soldier_specnaz_bio</bio>
+
+		<class>sim_Soldier_specnaz</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>565</rank>
+		<reputation>11</reputation>
+
+		<visual>actors\soldier\soldier_mask</visual>		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_specnaz_default4" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_soldier_antigas</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_soldier_specnaz_bio</bio>
+
+		<class>sim_Soldier_specnaz</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>798</rank>
+		<reputation>27</reputation>
+
+		<critical_wound_weights>75,25,25</critical_wound_weights>
+
+		<visual>actors\soldier\soldier_antigas</visual>		
+		<snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n	
+			wpn_abakan \n
+			ammo_5.45x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+		
+		<start_dialog>hello_dialog</start_dialog>		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_specnaz_default5" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_antigas</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_soldier_specnaz_bio</bio>
+
+		<class>sim_Soldier_specnaz</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>645</rank>
+		<reputation>16</reputation>
+
+		<critical_wound_weights>75,25,25</critical_wound_weights>
+
+		<visual>actors\soldier\soldier_antigas</visual>		
+		<snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n	
+			wpn_ak74 \n
+			ammo_5.45x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+		
+		<start_dialog>hello_dialog</start_dialog>		
+	</specific_character>
 
 	<!--------------------------- SOLDIER COMMANDERS ----------------------->
 	
@@ -5017,7 +7341,7 @@
 		<class>sim_Soldier_commander</class>
 		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
 		
-		<rank>910</rank>
+		<rank>653</rank>
 		<reputation>-23</reputation>
 
 		<visual>actors\soldier\soldier_beret_3</visual>		
@@ -5028,6 +7352,99 @@
 			wpn_pm \n
 			ammo_9x18_fmj \n
 			wpn_ak74u \n
+			ammo_5.45x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_commander3" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_soldier_beret_2</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_soldier_commander_bio</bio>
+
+		<class>sim_Soldier_commander</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>665</rank>
+		<reputation>-14</reputation>
+
+		<visual>actors\soldier\soldier_beret_2</visual>		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_commander4" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_soldier_beret_2</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_soldier_commander_bio</bio>
+
+		<class>sim_Soldier_commander</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>812</rank>
+		<reputation>-54</reputation>
+
+		<visual>actors\soldier\soldier_beret_2</visual>		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_groza \n
+			ammo_9x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+#include "gameplay\character_food.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>		
+	</specific_character>
+	
+	<specific_character id="sim_soldier_commander5" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_soldier_beret_5</icon>
+		<map_icon x="2" y="0"></map_icon>
+		<bio>sim_soldier_commander_bio</bio>
+
+		<class>sim_Soldier_commander</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>741</rank>
+		<reputation>13</reputation>
+
+		<visual>actors\soldier\soldier_beret_5</visual>		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_abakan \n
 			ammo_5.45x39_ap = 1 \n
 			device_torch \n
 #include "gameplay\character_drugs.xml"
@@ -5137,7 +7554,7 @@
 	</specific_character>
 
 <!---------------------------SOLDIER MASTER----------------------->
-	<specific_character id="sim_Soldier_master" team_default = "1">
+	<specific_character id="sim_Soldier_master_default1" team_default = "1">
 		<name>GENERATE_NAME_captain</name>
 		<icon>ui_npc_u_stalker_militari_antigas_2</icon>
 		<map_icon x="2" y="2"></map_icon>
@@ -5168,12 +7585,403 @@
 #include "gameplay\character_criticals_5.xml"	
 					
 		<start_dialog>hello_dialog</start_dialog>
-		<actor_dialog>esc_stalker_talk_level</actor_dialog>
 	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default2" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_militari_antigas_2</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
 
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
 
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
 
+		<rank>821</rank>
+		<reputation>12</reputation>
 
+		<visual>actors\militari\stalker_militari_antigas_2</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_pmm = 1 \n
+			wpn_abakan \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default3" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_militari_antigas_1</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>835</rank>
+		<reputation>5</reputation>
+
+		<visual>actors\militari\stalker_militari_antigas_1</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_pmm = 1 \n
+			wpn_abakan = 1, scope \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default4" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_militari_antigas_1</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>905</rank>
+		<reputation>3</reputation>
+
+		<visual>actors\militari\stalker_militari_antigas_1</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_pmm = 1 \n
+			wpn_groza \n
+			ammo_9x39_pab9 = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default5" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_stalker_militari_antigas_2</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>891</rank>
+		<reputation>6</reputation>
+
+		<visual>actors\militari\stalker_militari_antigas_2</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_walther  \n
+			ammo_9x19_fmj = 1 \n
+			wpn_groza \n
+			ammo_9x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default6" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_stalker_militari_antigas_1</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>845</rank>
+		<reputation>7</reputation>
+
+		<visual>actors\militari\stalker_militari_antigas_1</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_fmj = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default7" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_militari_1</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>912</rank>
+		<reputation>3</reputation>
+
+		<visual>actors\militari\stalker_militari_1</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_walther  \n
+			ammo_9x19_fmj = 1 \n
+			wpn_val \n
+			ammo_9x39_sp5 = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default8" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_stalker_militari_1</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>900</rank>
+		<reputation>5</reputation>
+
+		<visual>actors\militari\stalker_militari_1</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_fmj = 1 \n
+			wpn_groza \n
+			ammo_9x39_pab9 = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default9" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_militari_2</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>911</rank>
+		<reputation>0</reputation>
+
+		<visual>actors\militari\stalker_militari_2</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_usp  \n
+			ammo_11.43x23_hydro = 1 \n
+			wpn_val \n
+			ammo_9x39_sp5 = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default10" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_militari_2</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>905</rank>
+		<reputation>7</reputation>
+
+		<visual>actors\militari\stalker_militari_2</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_fmj = 1 \n
+			wpn_abakan \n
+			ammo_5.45x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default11" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_stalker_militari_2</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>862</rank>
+		<reputation>1</reputation>
+
+		<visual>actors\militari\stalker_militari_2</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort  \n
+			ammo_9x18_fmj = 1 \n
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default12" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_soldier_antigas</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>908</rank>
+		<reputation>11</reputation>
+
+		<visual>actors\militari\soldier\soldier_antigas</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_fmj = 1 \n
+			wpn_val \n
+			ammo_9x39_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="sim_Soldier_master_default13" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_soldier_spetsnaz</icon>
+		<map_icon x="2" y="2"></map_icon>
+		<bio>sim_Soldier_master_bio</bio>
+
+		<team>Soldier_military</team>
+		
+		<class>sim_Soldier_master</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+
+        <snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<rank>893</rank>
+		<reputation>13</reputation>
+
+		<visual>actors\militari\soldier\soldier_spetsnaz</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			wpn_groza \n
+			ammo_9x39_pab9 = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_5.xml"	
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
 ;----------------------Stalkers Quest Profiles-----------------------
 <!---------------------------Oleg Gusarov---------------------->
 	<specific_character id="sim_stalker_veteran_gusarov" team_default = "1">

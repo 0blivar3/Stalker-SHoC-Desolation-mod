@@ -920,6 +920,7 @@
 		<text>Прут</text>
 	</string>
 	<!-------------------------------------Desolation----------------------------------------------------->
+	<!-------------------------------------Кордон----------------------------------------------------->
 	<string id="esc_ruzhye_name">
 		<text>Ружьё</text>
 	</string>
@@ -928,4 +929,14 @@
 	</string>
 	<string id="esc_vasya_zabor_name">
 		<text>Вася Забор</text>
+	</string>
+	<string id="esc_brigadir_name">
+		<text>Бригадир</text>
+	</string>
+	<string id="esc_puteshestvennik_name">
+		<text>Путешественник</text>
+	</string>
+	<!-------------------------------------Свалка----------------------------------------------------->
+	<string id="gar_kochegar_name">
+		<text>Кочегар</text>
 	</string>

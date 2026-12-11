@@ -21,8 +21,10 @@
 		<visual>actors\neytral\stalker_neytral_hood_4</visual>
 		<supplies>
 			[spawn] \n
-			wpn_ak74u \n
+			wpn_ak74 \n
 			ammo_5.45x39_fmj \n
+			wpn_fort \n
+			ammo_9x18_fmj
 			device_torch \n
 			medkit = 1 \n
 		</supplies>
@@ -557,7 +559,7 @@
 	
 	<!---------------------------DOLG BLOKPOST----------------------->
 	<specific_character id="gar_dolg_blokpost_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_private</name>
 		<icon>ui_npc_u_stalker_do_mask_1</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>gar_dolg_blokpost_bio</bio>
@@ -591,7 +593,7 @@
 	</specific_character>
 
 	<specific_character id="gar_dolg_blokpost_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_private</name>
 		<icon>ui_npc_u_stalker_do_balon_8</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>gar_dolg_blokpost_bio</bio>
@@ -625,7 +627,7 @@
 	</specific_character>
 
 	<specific_character id="gar_dolg_blokpost_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_private</name>
 		<icon>ui_npc_u_stalker_do_balon_8</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>gar_dolg_blokpost_bio</bio>
@@ -657,6 +659,74 @@
 #include "gameplay\character_dialogs.xml"
 		<start_dialog>hello_dialog</start_dialog>
 	</specific_character>
+	
+	<specific_character id="gar_dolg_blokpost_default4" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_neytral_hood_9</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>gar_dolg_blokpost_bio</bio>
+		
+		<class>gar_dolg_blokpost</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>541</rank>
+		<reputation>125</reputation>
+		<money min="600" max="2000" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\dolg\stalker_do_hood_9</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+            wpn_ak74 \n
+			ammo_5.45x39_ap \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"			
+		</supplies>
+		
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+	
+	<specific_character id="gar_dolg_blokpost_default5" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_stalker_do_balon_8</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>gar_dolg_blokpost_bio</bio>
+
+		<class>gar_dolg_blokpost</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		
+		<rank>535</rank>
+		<reputation>89</reputation>
+		<money min="600" max="2000" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_02\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\dolg\stalker_do_balon_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_ap \n
+			device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"			
+		</supplies>
+
+#include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
 
 	<specific_character id="gar_dolg_blokpost_commander" team_default = "1">
 		<name>gar_dolg_blokpost_leader_name</name>
@@ -677,9 +747,9 @@
 		<visual>actors\dolg\stalker_do_balon_4</visual>
 		<supplies>
 			[spawn] \n
-			wpn_pm \n
+			wpn_fort \n
 			ammo_9x18_fmj \n
-			wpn_bm16 \n
+			wpn_toz34 \n
 			ammo_12x76_dart \n
 			device_torch \n
 #include "gameplay\character_drugs.xml" \n
@@ -752,6 +822,43 @@
 
 		<start_dialog>hello_dialog</start_dialog>
 #include "gameplay\character_dialogs.xml"	
+	</specific_character>
+	
+		<!-------------------------------------Desolation----------------------------------------------------->
+	
+	<!-------------------------------------Кочегар----------------------------------------------------->
+	<specific_character id="gar_kochegar" team_default = "1">
+		<name>gar_kochegar_name</name>
+		<icon>ui_npc_u_stalker_neytral_hood_9</icon>
+		<map_icon x="0" y="0"></map_icon>
+		<bio>gar_hellcar_bio</bio>
+
+		<class>gar_kochegar</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+
+		<rank>325</rank>
+		<reputation>121</reputation>
+		<money min="600" max="2000" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_03\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+		
+		<panic_treshold>0</panic_treshold>
+
+		<visual>actors\neytral\stalker_neytral_hood_9</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			wpn_mp5 \n
+			ammo_9x19_pbp \n
+			device_torch \n
+		</supplies>
+
+#include "gameplay\character_criticals_4.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
 	</specific_character>
 	
 </xml>

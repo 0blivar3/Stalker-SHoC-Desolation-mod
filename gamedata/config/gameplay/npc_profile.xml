@@ -1811,7 +1811,10 @@
 	<character id="sim_test_114">
 		<class>sim_test_114</class>
 	</character>
-	
+	<!-------------------------------------Desolation (General NPC)----------------------------------------------------->
+	<character id="sim_stalker_hunter">
+		<class>sim_stalker_hunter</class>
+	</character>
 	<!-------------------------------------Desolation----------------------------------------------------->
     <character id="esc_ruzhye">
 		<class>esc_ruzhye</class>
@@ -1831,5 +1834,17 @@
 	
 	<character id="esc_vasya_zabor">
 		<class>esc_vasya_zabor</class>
+	</character>
+	
+	<character id="esc_brigadir">
+		<class>esc_brigadir</class>
+	</character>
+	
+	<character id="esc_puteshestvennik">
+		<class>esc_puteshestvennik</class>
+	</character>
+	
+	<character id="gar_kochegar">
+		<class>gar_kochegar</class>
 	</character>
 </xml>

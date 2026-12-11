@@ -17,9 +17,14 @@ end
 ----------------------------------------------------------------------
 
 function printf(fmt,...)
---	log(string.format(fmt,...))
+	log(string.format(fmt,...))
 end
 
+function dbglog(fmt,...)
+	local msg = string.format(fmt, ...)
+	local msg_no_ws = string.gsub(msg, "%s", "_")
+	get_console():execute("dbg:" .. msg_no_ws)
+end
 ----------------------------------------------------------------------
 if nil == time_global then
 	time_global = function () return device():time_global() end
@@ -1113,6 +1118,7 @@ function abort(fmt, ...)
 	local reason = string.format(fmt, ...)
 	assert("ERROR: " .. reason)
 	printf("ERROR: " .. reason)
+	dbglog("%s", reason)
 	printf("%s")
 end
 

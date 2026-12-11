@@ -1,0 +1,138 @@
+-- -----------------------------
+--  DreamMod v0.1 by Ab@dDon ---
+-- -----------------------------
+
+function sleep1()
+	sleep_manager.main (1)
+end
+function sleep2()
+	sleep_manager.main (2)
+end
+function sleep3()
+	sleep_manager.main (3)
+end
+function sleep4()
+	sleep_manager.main (4)
+end
+function sleep5()
+	sleep_manager.main (5)
+end
+function sleep6()
+	sleep_manager.main (6)
+end
+function sleep7()
+	sleep_manager.main (7)
+end
+function sleep8()
+	sleep_manager.main (8)
+end
+function sleep9()
+	sleep_manager.main (9)
+end
+function sleep10()
+	sleep_manager.main (10)
+end
+function sleep11()
+	sleep_manager.main (11)
+end
+function sleep12()
+	sleep_manager.main (12)
+end
+function sleep13()
+	sleep_manager.main (13)
+end
+function sleep14()
+	sleep_manager.main (14)
+end
+function sleep15()
+	sleep_manager.main (15)
+end
+function sleep16()
+	sleep_manager.main (16)
+end
+function sleep17()
+	sleep_manager.main (17)
+end
+function sleep18()
+	sleep_manager.main (18)
+end
+function sleep19()
+	sleep_manager.main (19)
+end
+function sleep20()
+	sleep_manager.main (20)
+end
+function sleep21()
+	sleep_manager.main (21)
+end
+function sleep22()
+	sleep_manager.main (22)
+end
+function sleep23()
+	sleep_manager.main (23)
+end
+function sleep24()
+	sleep_manager.main (24)
+end
+
+function main(scale)
+	basic_time_factor = level.get_time_factor ()
+	db.actor:stop_talk()
+	db.actor:hide_weapon()
+	level.disable_input()
+	-- wt = coroutine.create(function (time_to_wait)
+		-- verify_if_thread_is_running()
+		-- if (time_to_wait == nil) then
+		--	coroutine.yield()
+		-- else
+		--	local time_to_stop = game.time() + time_to_wait
+		--	while game.time() <= time_to_stop do
+		--		coroutine.yield(time_to_stop - game.time())
+		--	end
+		-- end
+		-- return time_to_stop - game.time()
+	-- end)
+	-- while (b ~= 0) do local a, b = coroutine.resume(wt, 1) end
+	-- local a, b = coroutine.resume(wt, 10000)
+--	get_console():execute(basic_time_factor)
+--	sleep_manager.hp_corrector(scale)	
+	sleep_manager.starter (scale)
+end
+
+function starter(scale)
+	local factor = scale * 2650
+	game.start_tutorial("time_scaling")
+	level.set_time_factor(factor)
+end
+
+function dreamer()
+	level.set_time_factor(basic_time_factor)
+--	sleep_manager.hp_corrector(0)
+	local dream = dream.sleep_video_name_callback ()
+--	get_console():execute(dream)
+	if dream ~= "" then game.start_tutorial(dream)
+	else game.start_tutorial("without_dream") end
+end
+
+function stopper()
+   if db.actor:alive() then
+	level.add_cam_effector("camera_effects\\dream.anm", 1, false, "")
+	db.actor:restore_weapon()
+--	xr_effects.play_snd (db.actor, nil, [["characters_voice\\human_01\\stalker\\state\\breath_2", 1]])
+    level.add_cam_effector("camera_effects\\hit_back_left.anm", 10, false, "")
+   end
+   level.enable_input()
+end
+
+function hp_corrector(fr)
+	if fr ~= 0 then
+		hp = fr/6 + db.actor.health
+		if hp > 1 then hp = 1 end
+		return
+	elseif db.actor.health > hp then 
+		db.actor.health = hp - db.actor.health
+	end
+end
+
+function verifyier()	
+end

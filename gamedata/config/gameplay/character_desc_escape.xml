@@ -1264,6 +1264,68 @@
 		
 		<start_dialog>hello_dialog</start_dialog>
 	</specific_character>
+<!-------------------------------------soldier_regular----------------------------------------------------->
+	<specific_character id="esc_soldier_regular_default6" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_mask</icon>
+		<bio>esc_sergant_regular_bio</bio>
+
+		<class>esc_soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>498</rank>
+		<reputation>16</reputation>
+		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_obichniy_mask</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>		
+		
+#include "gameplay\character_criticals_5.xml"
+		
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+<!-------------------------------------soldier_regular----------------------------------------------------->
+	<specific_character id="esc_soldier_regular_default7" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<bio>esc_sergant_regular_bio</bio>
+
+		<class>esc_soldier_regular</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>435</rank>
+		<reputation>17</reputation>
+		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_bandana_9</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+		</supplies>		
+		
+#include "gameplay\character_criticals_5.xml"
+		
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
 <!-------------------------------------blockpost_commander----------------------------------------------------->	
 	<specific_character id="esc_soldier_blockpost_commander" team_default = "1">
 		<name>GENERATE_NAME_captain</name>
@@ -1384,6 +1446,126 @@
 					
 		<start_dialog>hello_dialog</start_dialog>
 	</specific_character>
+<!-------------------------------------soldier_blokpost----------------------------------------------------->	
+	<specific_character id="esc_soldier_blokpost_default4" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_bandana_1</icon>
+		<bio>esc_soldier_regular_bio</bio>
+
+		<class>esc_soldier_blokpost</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>265</rank>
+		<reputation>10</reputation>
+		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_bandana_1</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>	
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+<!-------------------------------------soldier_blokpost----------------------------------------------------->	
+	<specific_character id="esc_soldier_blokpost_default5" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_2</icon>
+		<bio>esc_soldier_regular_bio</bio>
+
+		<class>esc_soldier_blokpost</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>371</rank>
+		<reputation>15</reputation>
+		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_bandana_2</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>	
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+<!-------------------------------------soldier_blokpost----------------------------------------------------->	
+	<specific_character id="esc_soldier_blokpost_default6" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_bandana_4</icon>
+		<bio>esc_soldier_regular_bio</bio>
+
+		<class>esc_soldier_blokpost</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>381</rank>
+		<reputation>15</reputation>
+		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_bandana_4</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>	
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+<!-------------------------------------soldier_blokpost----------------------------------------------------->	
+	<specific_character id="esc_soldier_blokpost_default7" team_default = "1">
+		<name>GENERATE_NAME_private</name>
+		<icon>ui_npc_u_soldier_mask</icon>
+		<bio>esc_soldier_regular_bio</bio>
+
+		<class>esc_soldier_blokpost</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>271</rank>
+		<reputation>13</reputation>
+		
+		<snd_config>characters_voice\human_01\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_bandana_mask</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>	
+		
+#include "gameplay\character_criticals_5.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
 <!-------------------------------------soldier_specnaz----------------------------------------------------->	
 	<specific_character id="esc_soldier_specnaz_default1" team_default = "1">
 		<name>GENERATE_NAME_lieutenant</name>
@@ -1444,6 +1626,66 @@
 					
 		<start_dialog>hello_dialog</start_dialog>
 	</specific_character>
+<!-------------------------------------soldier_specnaz----------------------------------------------------->
+		<specific_character id="esc_soldier_specnaz_default3" team_default = "1">
+		<name>GENERATE_NAME_sergeant</name>
+		<icon>ui_npc_u_soldier_mask</icon>
+		<bio>esc_specnaz_bio</bio>
+		
+		<class>esc_soldier_specnaz</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>765</rank>
+		<reputation>-15</reputation>
+		
+		<snd_config>characters_voice\human_02\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_mask</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u = 1 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+		</supplies>		
+		
+#include "gameplay\character_criticals_6.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
+<!-------------------------------------soldier_specnaz----------------------------------------------------->
+		<specific_character id="esc_soldier_specnaz_default4" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_soldier_antigas</icon>
+		<bio>esc_specnaz_bio</bio>
+		
+		<class>esc_soldier_specnaz</class>
+		<community>military</community> <terrain_sect>stalker_military_terrain</terrain_sect>
+		
+		<rank>885</rank>
+		<reputation>4</reputation>
+		
+		<snd_config>characters_voice\human_03\military\</snd_config>
+		<crouch_type>0</crouch_type>
+
+		<visual>actors\soldier\soldier_mask</visual>		
+		<supplies>
+			[spawn] \n
+			wpn_pm \n
+			ammo_9x18_fmj = 1 \n
+			wpn_ak74u = 1 \n
+			ammo_5.45x39_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_drugs.xml"
+		</supplies>		
+		
+#include "gameplay\character_criticals_6.xml"
+					
+		<start_dialog>hello_dialog</start_dialog>
+	</specific_character>
 	
 	<!-------------------------------------Desolation----------------------------------------------------->
 	
@@ -1451,9 +1693,9 @@
 	<specific_character id="esc_ruzhye" team_default = "1">
 		<name>esc_ruzhye_name</name>
 		<icon>ui_npc_u_stalker_neytral_balon_8</icon>
-		<bio>esc_petruha_bio</bio>
+		<bio>esc_stalker_novice_bio</bio>
 
-		<class>esc_stalker_novice_bio</class>
+		<class>esc_ruzhye</class>
 		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
 		
 		<rank>379</rank>
@@ -1480,7 +1722,7 @@
 	</specific_character>
 	<!-------------------------------------Зелёный----------------------------------------------------->
 	<specific_character id="esc_zeleniy" team_default = "1">
-		<name>esc_tolik_name</name>
+		<name>esc_zeleniy_name</name>
 		<icon>ui_npc_u_stalker_neytral_rukzak_2</icon>
 		<bio>esc_stalker_novice_bio</bio>
 
@@ -1586,6 +1828,64 @@
 			[spawn] \n
 			wpn_fort \n
 			ammo_9x18_fmj = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_5.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>		
+	</specific_character>
+		<!-------------------------------------Бригадир----------------------------------------------------->
+	<specific_character id="esc_brigadir" team_default = "1">
+		<name>esc_brigadir_name</name>
+		<icon>ui_npc_u_stalker_do_antigas</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_brigadir</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>511</rank>
+		<reputation>41</reputation>
+		<money min="400" max="900" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_03\stalker\</snd_config>
+		<crouch_type>-1</crouch_type>
+
+		<visual>actors\neytral\stalker_neytral_antigasa</visual>
+		<supplies>
+			[spawn] \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			wpn_fort_m1 \n
+			ammo_9x18_fmj = 1 \n
+		</supplies>
+#include "gameplay\character_criticals_5.xml"
+		<start_dialog>dm_hello_dialog</start_dialog>
+		<actor_dialog>dm_cool_info_dialog</actor_dialog>
+		<actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>		
+	</specific_character>
+	<!-------------------------------------Путешественник----------------------------------------------------->
+	<specific_character id="esc_puteshestvennik" team_default = "1">
+		<name>esc_puteshestvennik_name</name>
+		<icon>ui_npc_u_green_stalker_10</icon>
+		<bio>esc_stalker_novice_bio</bio>
+
+		<class>esc_puteshestvennik</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+		
+		<rank>125</rank>
+		<reputation>13</reputation>
+		<money min="400" max="900" infinitive="0"/>
+		
+		<snd_config>characters_voice\human_01\newbie\</snd_config>
+		<crouch_type>-1</crouch_type>
+
+		<visual>actors\novice\green_stalker_2b_2</visual>
+		<supplies>
+			[spawn] \n
+			wpn_mp5 \n
+			ammo_9x19_fmj = 1 \n
+			wpn_pm \n
+			ammo_9x18_pmm = 1 \n
 		</supplies>
 #include "gameplay\character_criticals_5.xml"
 		<start_dialog>dm_hello_dialog</start_dialog>

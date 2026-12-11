@@ -1,0 +1,1913 @@
+ level_name = {}
+ community_name = {}
+ rate_name = {}
+ monster_classes = {}
+ anomaly_classes = {}
+ rate_prefix = {}
+ rate_postfix = {}
+ monster_prefix = {}
+ monster_suffix = {}
+ weapon_classes = {}
+ common = {}
+ seen_prefix = {}
+ spawn_prefix = {}
+ anomaly_prefix = {}
+ anomaly_postfix = {}
+
+function Init()
+--
+end
+
+-- Добавить список вариантов для text, text0
+-- Добавить радиус для text0
+base_points = {
+     ["l01_escape"] = {
+          [1] = { name = "заброшенная фабрика", text = "заброшенной фабрики", text0 = "на заброшенной фабрике", p = {-6.99, 5.19, 86.94 } },
+          [2] = { name = "заброшенная Ферма", text = "заброшенной Фермы", text0 = "на заброшенной Ферме", p = {5.17, 2.31, 274.39 } },
+          [3] = { name = "АТП", text = "АТП", text0 = "на АТП", p = {112.56, -5.81, -16.56} },
+          [4] = { name = "железнодорожная насыпь", text = "железнодорожной насыпи", text0 = "на железнодорожной насыпи", p = {56.13, 3.29, 157.36} },
+          [5] = { name = "военный блокпост", text = "военного блокпоста", text0 = "на военном блокпосту", p = {-155.74, -28.49, -352.21} },
+          [6] = { name = "Блокпост перед Свалкой", text = "блокпоста перед Свалкой", text0 = "на блокпосту перед Свалкой", p = {14.08, 17.45, 669.28} },
+          [7] = { name = "лагерь новичков", text = "лагеря новичков", text0 = "в лагере новичков", p = {-193.57, -18.49, -145.71} }
+     },
+     ["l02_garbage"] = {
+          [1] = { name = "ангар", text = "ангара", text0 = "в ангаре", p = {-89.43, 1.78, 9.83} },
+          [2] = { name = "кладбище брошенной техники", text = "кладбища брошенной техники", text0 = "на кладбище брошенной техники", p = {-99.32, -1.21, -205.70} },
+          [3] = { name = "лес", text = "леса", text0 = "в лесу", p = {186.81, 1.74, -135.74} },
+          [4] = { name = "лагерь за кладбищем техники", text = "лагеря, что за кладбищем техники", text0 = "в лагере, что за кладбищем техники", p = {-203.86, -4.75, -153.29} },
+          [5] = { name = "блокпост Долга", text = "блокпоста Долга", text0 = "на блокпосту Долга", p = {39.58, 1.84, 222.29} },
+          [6] = { name = "болото", text = "болота", text0 = "на болоте", p = {168.68, -3.29, 95.92 } }
+     },
+     ["l03_agroprom"] = {
+          [1] = { name = "центральный комплекс", text = "центрального комплекса", text0 = "в центральном комплексе", p = {5.16, 0.00, 9.80} },
+          [2] = { name = "болото", text = "болота", text0 = "на болоте", p = {-181.84, 2.99, 70.09} },
+          [3] = { name = "западный комплекс", text = "западного комплекса", text0 = "в западном комплексе", p = {-138.95, -0.21, -182.71} },
+          [4] = { name = "выход к Свалке", text = "выхода к Свалке", text0 = "у выхода к Свалке", p = {183.79, 0.26, -236.51} },
+          [5] = { name = "Тоннель", text = "тоннеля", text0 = "в тоннеле", p = {187.12, -0.20, 45.23} }     
+     },
+     ["l04_darkvalley"] = {
+          [1] = { name = "лаборатория", text = "лаборатории", text0 = "у лаборатории", p = {116.69, 2.80, -259.05} },
+          [2] = { name = "завод на севере", text = "завода на севере", text0 = "на заводе, что на севере", p = {34.09, 17.05, -45.35} },
+          [3] = { name = "болото", text = "болота", text0 = "на болоте", p = {18.19, 4.41, -332.89} },
+          [4] = { name = "ферма", text = "фермы", text0 = "на ферме", p = {-118.22, 3.61, -506.06} },
+          [5] = { name = "проход на Свалку", text = "прохода на Свалку", text0 = "у прохода на Свалку", p = {-136.91, 2.34, -188.37} },
+          [6] = { name = "холм", text = "холма", text0 = "на холме", p = {135.87, 16.94, -394.07} },
+     },                
+     ["l05_bar"] = {
+          [1] = { name = "южный блокпост", text = "южного блокпоста", text0 = "на южном блокпосту", p = {223.99, 1.32, -2.64} },
+          [2] = { name = "северный блокпост", text = "северного блокпоста", text0 = "на северном блокпосту", p = {84.84, 1.94, 140.97} },
+          [3] = { name = "база", text = "базы", text0 = "на базе", p = {203.36, 1.76, 98.96} },
+          [4] = { name = "Арена", text = "Арены", text0 = "на Арене", p = {157.53, 1.88, 84.77} },
+          [5] = { name = "Бар", text = "Бара", text0 = "в Баре", p = {129.90, 1.29, 49.26} }
+     },
+     ["l06_rostok"] = {
+          [1] = { name = "сбитый вертолет", text = "сбитого вертолета", text0 = "у сбитого вертолета", p = {-256.68, -0.00, 157.16} },
+          [2] = { name = "проход к Бару", text = "прохода к Бару", text0 = "у прохода к Бару", p = {-14.60, 0.94, 140.47} },
+          [3] = { name = "стоянка наемников", text = "стоянки наемников", text0 = "на стоянке наемников", p = {-233.71, 10.61, 50.33} },
+          [4] = { name = "тоннель с жарками", text = "тоннеля с жарками", text0 = "в тоннеле с жарками", p = {-167.79, -5.80, -86.10} }
+     },
+     ["l07_military"] = {         
+          [1] = { name = "хутор", text = "хутора", text0 = "на хуторе", p = {-235.53, -11.48, 44.28} },
+          [2] = { name = "база Свободы", text = "базы Свободы", text0 = "на базе Свободы", p = {-7.72, -6.94, 2.05} },
+          [3] = { name = "деревня 'Кровососовка'", text = "деревни с кровососами", text0 = "в деревне с кровососами", p = {-287.41, -21.61, 238.97} },
+          [4] = { name = "блокпост за деревней", text = "блокпоста за деревней", text0 = "на блокпосту, что за деревней", p = {-344.72, -11.02, 389.12} },
+          [5] = { name = "Барьер", text = "Барьера", text0 = "у Барьера", p = {53.84, -16.50, 365.99} },
+          [6] = { name = "болото", text = "болота", text0 = "на болоте", p = {102.94, -10.33, 165.34} },
+          [7] = { name = "стоянка сталкеров", text = "стоянки сталкеров", text0 = "на стоянке сталкеров", p = {-93.25, -19.23, 221.38} }
+     },
+     ["l08_yantar"] = {
+          [1] = { name = "бункер ученых", text = "бункера ученых", text0 = "у бункера ученых", p = {30.01, -4.18, -272.08} },
+          [2] = { name = "болото", text = "болота", text0 = "на болоте", p = {-54.12, -10.45, -257.11} },
+          [3] = { name = "завод Янтарь", text = "завода Янтарь", text0 = "на территории завода Янтарь", p = {20.80, 0.86, -11.20} }
+     }
+}
+
+levels = {	"l01_escape", "l02_garbage", "l03_agroprom", "l03u_agr_underground", "l04_darkvalley", "l04u_labx18", "l05_bar", "l06_rostok", "l07_military", "l08_yantar", "l08u_brainlab", "l10_radar", "l10u_bunker", "l11_pripyat", "l12_stancia", "l12_stancia_2", "l12u_control_monolith", "l12u_sarcofag" }
+levels_types={
+	l01_escape=0,
+	l02_garbage=0,
+	l03_agroprom=0,
+	l03u_agr_underground=1,
+	l04_darkvalley=0,
+	l04u_labx18=1,
+	l05_bar=0,
+	l06_rostok=0,
+	l07_military=0,
+	l08_yantar=0,
+	l08u_brainlab=1,
+	l10_radar=0,
+	l10u_bunker=1,
+	l11_pripyat=0,
+	l12_stancia=0,
+	l12_stancia_2=0,
+	l12u_control_monolith=1,
+	l12u_sarcofag=1
+}
+
+level_name = {
+	["l01_escape"] = {"Кордон", "На Кордоне"},
+	["l02_garbage"] = {"Свалка", "На Свалке"},
+	["l03_agroprom"] = {"НИИ Агропром", "На Агропроме"},
+	["l03u_agr_underground"] = {"Подвалы Агропрома", "В подвалах Агропрома"},
+	["l04_darkvalley"] = {"Темная Долина", "В Темной Долине"},
+	["l04u_labx18"] = {"Лаборатория x18", "В лаборатории x18"},
+	--["l05_bar"] = {"Завод 'Росток'", "На заводе 'Росток'"},
+	["l05_bar"] = {"Территория Долга", "На территории Долга"},
+	["l06_rostok"] = {"Дикая территория", "На Дикой территории"},
+	["l07_military"] = {"Армейские склады", "На Армейских складах"},
+	["l08_yantar"] = {"Янтарь", "На Янтаре"},
+	["l08u_brainlab"] = {"Лаборатория x16", "В лаборатории х16"},
+	["l10_radar"] = {"Радар", "На Радаре"},
+	["l10u_bunker"] = {"Лаборатория X10", "В лаборатории X10"},
+	["l11_pripyat"] = {"Припять", "В Припяти"},
+	["l12_stancia"] = {"ЧАЭС", "На ЧАЭС"},
+	["l12_stancia_2"] = {"ЧАЭС", "На ЧАЭС"},
+	["l12u_control_monolith"] = {"ЧАЭС", "На ЧАЭС"},
+	["l12u_sarcofag"] = {"Саркофаг", "В Саркофаге"}
+}
+
+community_name["stalker"] 	= {"Одиночка","сталкер","сталкера", "сталкеров"}
+community_name["monolith"] 	= {"Монолит","монолитовец","монолитовца", "монолитовцев"}
+community_name["military"] 	= {"Военный","военный","военного", "военных"}
+community_name["killer"] 	= {"Наемник","наемник","наемника", "наемников"}
+community_name["ecolog"] 	= {"Эколог","эколог","эколога", "экологов"}
+community_name["dolg"] 		= {"Долг","долговец","долговца", "долговцев"}
+community_name["freedom"] 	= {"Свобода","свободовец","свободовца", "свободовцев"}
+community_name["bandit"] 	= {"Бандит","бандит","бандита", "бандитов"}
+community_name["zombied"] 	= {"Зомби","зомби","зомби", "зомби"}
+
+
+rate_name["novice"] 		= {"новичок", "совсем неопытный был", "совсем новичок был", "только недавно в зоне появился", "ничего еще толком не знал"}
+rate_name["experienced"] 	= {"опытный", "и не новичок", "серьезный мужик был", "уже повидал Зону"}
+rate_name["veteran"] 		= {"ветеран", "не первый раз в Зоне", "опытный был"}
+rate_name["master"] 		= {"мастер", "профи был", "в Зоне был одним из лучших", "эксперт был в своем деле"}
+rate_prefix 				= {"Представляете, ", "Эх, ","Блин, ", "Елки, ", "Трындец, ", "Кажется, ", "Вот ведь, "}
+rate_postfix 				= {"", "..", " Странные дела творятся...", " Жуть.", " Не повезло..."}
+
+common["sad_a"] 			= {"Эх,", "Елки,", "Блин,", "Трындец,", "Ужас,", "Вот ведь,", "Ну дела,", "Ну и ну,", "Странные дела творятся,", "Жуть,"}
+common["sad_z"] 			= {"эх.", "елки.", "блин.", "трындец.", "ужас.", "вот ведь.", "ну дела.", "ну и ну.", "странные дела творятся.", "жуть."}
+common["fun_a"] 			= {"Прикольно", "Хех", "Здорово", "Весело"}
+common["fun_z"] 			= {"вот так", "прикольно", "хех", "здорово", "весело"}
+common["prob_a"] 			= {"Наверное", "Похоже", "Явно", "Скорее всего", "Думаю", "Наверное,", "Похоже,", "Думаю,", "Точно,"}
+common["prob_z"] 			= {"похоже", "скорее всего", "точно"}
+common["kill_a"] 			= {"Убили", "Грохнули", "Замочили", "Шлепнули", "Пришлепнули", "Завалили"}
+common["kill_z"] 			= {"убили", "грохнули", "замочили", "шлепнули", "пришлепнули", "завалили"}
+common["spawn_seen_a"] 		= {"Видел", "Обнаружил", "Наткнулся на", "Заметил", "Засек", "Увидел", "Наблюдал", "Приметил"}
+common["spawn_seen_z"] 		= {"видел", "обнаружил", "наткнулся на", "заметил", "засек", "увидел", "наблюдал", "приметил"}
+common["seen_a"] 			= {"Нашел", "Видел", "Обнаружил", "Наткнулся на", "Заметил"}
+common["seen_z"] 			= {"нашел", "видел", "обнаружил", "наткнулся на", "заметил"}
+common["corpse_a"] 			= {"Труп", "Останки", "Все, что осталось от", "Части"}
+common["corpse_z"] 			= {"труп", "останки", "все, что осталось от", "части"}
+common["corpse_name_a"] 	= {"По документам -", "Судя по жетону -", "Судя по экиперовке -"}
+common["corpse_name_z"] 	= {"по документам", "судя по жетону", "судя по экиперовке"}
+common["carefull_a"] 		= {"Осторожнее", "Будьте внимательны", "Внимание всем", "Аларм", "Всем внимание"}
+common["carefull_z"] 		= {"осторожнее там", "внимательнее там", "хз что творится", "не нарвитесь", "будьте внимательны"}
+common["when_a"] 			= {"Только что", "Сегодня", "Недавно", "Час назад", "Пару минут назад", "Полчаса назад"}
+common["when_z"] 			= {"только что", "сегодня", "недавно", "час назад", "пару минут назад", "полчаса назад"}
+common["kill_seen_a"] 		= {"Видел", "Заметил", "Засек", "Увидел", "Наблюдал", "Приметил"}
+common["kill_seen_z"] 		= {"видел", "заметил", "засек", "увидел", "наблюдал", "приметил"}
+common["killed_a"] 			= {"Убил", "Грохнул", "Замочил", "Шлепнул", "Пришлепнул", "Завалил"}
+common["killed_z"] 			= {"убил", "грохнул", "замочил", "шлепнул", "пришлепнул", "завалил"}
+common["cool_a"] 			= {"Круто", "Супер", "Просто офигеть", "Прикольно"}
+common["cool_z"] 			= {"круто", "супер", "просто офигеть", "прикольно"}
+common["meet_a"] 			= {"Наткнулся на", "Нарвался на", "Напоролся на", "Повстечал", "Встертил"}
+common["meet_z"] 			= {"наткнулся на", "нарвался на", "напоролся на", "повстечал", "встертил"}
+common["hard_a"] 			= {"С трудом", "Еле-еле", "Чудом", "Не знаю как, но", "Повезло -", "Хорошо не растерялся -", "Повезло, что близко не подпускал, так и", "Думал сбежать - да некуда. Ну, и", "Успел выстрелить, вот и"}
+common["hard_z"] 			= {"с трудом", "еле-еле", "чудом", "не знаю как, но", "повезло -", "хорошо не растерялся -", "повезло, что близко не подпускал, так и", "думал сбежать - да некуда. Ну, и", "успел выстрелить, вот и"}
+
+monsters = { "псевдогигант", "снорк", "кровосос", "полтергейст", "бюрер", "химера", "зомби", "контролер", "псевдособака", "пси-собака", "собака", "плоть", "тушкан", "кабан"}
+
+monster_classes[clsid.controller_s] 	= {"controller", "контролер", "контролера", "контролера", "контролеру", "контролеров"}
+monster_classes[clsid.chimera_s] 		= {"chimera", "химера", "химеры", "химеру", "химере", "химер"}
+monster_classes[clsid.poltergeist_s] 	= {"poltergeist", "полтергейст", "полтергейста", "полтергейста", "полтергейсту", "полтергейстов"}
+monster_classes[clsid.snork_s] 			= {"snork", "снорк", "снорка", "снорка", "снорку", "снорков"}
+monster_classes[clsid.gigant_s] 		= {"pseudo_gigant", "псевдогигант", "псевдогиганта", "псевдогиганта", "псевдогиганту", "псевдогигантов"}
+monster_classes[clsid.burer_s] 			= {"burer", "бюрер", "бюрера", "бюрера", "бюреру", "бюреров"}
+monster_classes[clsid.bloodsucker_s] 	= {"bloodsucker", "кровосос", "кровососа", "кровососа", "кровососу", "кровососов"}
+monster_classes[clsid.zombie_s] 		= {"zombie", "зомби", "зомби", "зомби", "зомби", "зомби"}
+monster_classes[clsid.boar_s] 			= {"boar", "кабан", "кабана", "кабана", "кабану", "кабанов"}
+monster_classes[clsid.cat_s] 			= {"cat", "кот", "кота", "кота", "коту", "котов"}
+monster_classes[clsid.pseudodog_s] 		= {"pseudodog", "псевдособака", "псевдособаки", "псевдособаку", "псевдособакам", "псевдособак"}
+monster_classes[clsid.psy_dog_s] 		= {"psy_dog", "пси-собака", "пси-собаки", "пси-собаку", "пси-собакам", "пси-собак"}
+monster_classes[clsid.dog_s] 			= {"dog", "собака", "собаки", "собаку", "собакам", "собак"}
+monster_classes[clsid.flesh_s] 			= {"flesh", "плоть", "плоти", "плоть", "плоти", "плотей"}
+monster_classes[clsid.tushkano_s] 		= {"tushkano", "тушкан", "тушкана", "тушканов", "тушканам", "тушканов"}
+monster_classes[clsid.fracture_s] 		= {"fracture", "излом", "излома", "излома", "излому", "изломов"}
+
+monster_prefix 		= {"","Всего исполосовали.","Тело основательно поели.", "Обглодали до костей.", "Хорошо погрызли."}
+monster_suffix[1] 	= {"Похоже, ", "Явно ", "Наверное ", "Видимо ", "По всей видимости "}
+monster_suffix[2] 	= {"Смахивает на работу ", "Видимо, не убежал от "}
+monster_suffix[3] 	= {"Напоролся на ", "Встретил "}
+monster_suffix[4] 	= {"Попался ", "Попал на обед к "}
+
+anomalies = { "Студень", "Воронка", "Карусель", "Карусель", "Трамплин", "Электра", "Жарка" }
+
+--[[
+--anomaly_classes[clsid.zone_bfuzz_s] 		= {"Студень", "студень", "Вместо ног - жуткое месиво", "Мало что осталось"}
+anomaly_classes[clsid.zone_bfuzz] 			= {"Студень", "студень", "Вместо ног - жуткое месиво", "Мало что осталось", "Разьело до костей"}
+anomaly_classes[clsid.zone_galant_s] 		= {"Воронка", "воронку", "Попросту порвало", "Погиб на месте", "Разорвало на части"}
+anomaly_classes[clsid.zone_mincer] 			= {"Карусель", "карусель", "Попросту разорвало", "Поотрывало руки-ноги", "Порвало на куски"}
+anomaly_classes[clsid.zone_mincer_s] 		= {"Карусель", "карусель", "Только ошметки остались", "Почти ничего не осталось", "Море крови"}
+anomaly_classes[clsid.zone_galantine] 		= {"Электра", "электру", "Неслабо поджарило", "До сих пор искрит", "Аж кожа обуглилась"}
+anomaly_classes[clsid.zone_mosquito_bald] 	= {"Трамплин", "трамплин", "Все кости переломало", "Приложило об землю", "Просто расплющило"}
+--anomaly_classes[clsid.zone_zharka_s] 		= {"Жарка", "жарку", "Сгорел на месте", "Только угольки остались"}
+--anomaly_classes[clsid.zone_rusty_hair] 	= {"Ржавые волосы", "ржавые волосы", "Очень странная смерть", "На теле ран нет"}
+--anomaly_classes[clsid.zone_acid_fog] 		= {"Acid fog", "Acid fog", "Что тут вообще творилось, не представляю..", "Что тут вообще творилось, не представляю.."}
+anomaly_classes[clsid.zone_mbald_s] 		= {"Трамплин", "трамплин", "Все кости переломало", "Приложило об землю", "Просто расплющило"}
+--anomaly_classes[clsid.zone_radioactive] 	= {"Радиация", "сильную радиацию", "Из носа и ушей идет кровь.", "Из носа и ушей идет кровь."}
+--anomaly_classes[clsid.zone_electra_s] 	= {"zone_electra_s", "zone_electra_s", "zone_electra_s", "zone_electra_s"}
+anomaly_classes[clsid.ameba_zone] 			= {"ameba_zone", "ameba_zone", "ameba_zone", "ameba_zone"}
+]]
+
+anomaly_classes["burning_fuzz"] 			= {"Жгучий пух", "жгучий пух", "Очень странная смерть", "На теле ран нет"}
+anomaly_classes["buzz"] 					= {"Студень", "студень", "Вместо ног - жуткое месиво", "Мало что осталось", "Разьело до костей"}
+anomaly_classes["gravi"] 					= {"Воронка", "воронку", "Попросту порвало", "Погиб на месте", "Разорвало на части"}
+anomaly_classes["mincer"] 					= {"Карусель", "карусель", "Попросту разорвало", "Поотрывало руки-ноги", "Порвало на куски"}
+anomaly_classes["witches"] 					= {"Электра", "электру", "Неслабо поджарило", "До сих пор искрит", "Аж кожа обуглилась"}
+anomaly_classes["mosquito"] 				= {"Трамплин", "трамплин", "Все кости переломало", "Приложило об землю", "Просто расплющило"}
+anomaly_classes["zharka"] 					= {"Жарка", "жарку", "Сгорел на месте", "Только угольки остались"}
+anomaly_classes["radioactive"] 				= {"Радиация", "сильную радиацию", "Из носа и ушей идет кровь", "Из носа и ушей идет кровь"}
+anomaly_classes["ice"] 						= {"Морозилка", "морозилку", "Моментально замерз", "Превратился в ледышку", "Замерз, ясное дело"}
+
+
+anomaly_prefix						= {"Кажется, попал в ", "Влетел в ", "Попал в ", "Не заметил "}
+anomaly_postfix						= {"", "Незадолго до этого выронил PDA, иначе я не смог бы его опознать.", "Подходить побоялся.", "Опознал по PDA побитому.", "Рядом нашел PDA."}
+
+spawn_prefix = {"Грохнуть эту скотину не удалось, так что, мужики, осторожней.", "опять завелись"}
+
+weapon_classes = {
+--[[
+	[0] = {
+			["name"]   = {"0", "0", "0"},
+			["hit_a"]  = {"0", "0"},
+			["hit_z"]  = {"0", "0"},
+			["hear_a"] = {"0", "0", "0"},
+			["hear_z"] = {"0", "0", "0"},
+			["hear_p"] = 1
+	}, 
+]]
+	[1] = {
+			["name"]   = {"пистолет", "из пистолета", "Из пистолета"},
+			["hit_a"]  = {"Высадили всю обойму", "Стреляли в упор", "Задели шею", "Прямо в лоб", "Стреляли в спину", "Прострелили обе ноги"},
+			["hit_z"]  = {"высадили всю обойму", "стреляли в упор", "задели шею", "прямо в лоб", "стреляли в спину", "прострелили обе ноги"},
+			["hear_a"] = {"Слышал стрельбу из пистолета", "Слышал выстрелы из пистолета", "Из пистолета похоже стреляли"},
+			["hear_z"] = {"слышал стрельбу из пистолета", "слышал выстрелы из пистолета", "из пистолета похоже стреляли"},
+			["hear_p"] = 0.4
+	},
+	[2] = {
+			["name"]   = {"винтовка", "из винтовки", "Из винтовки"},
+			["hit_a"]  = {"Наверное, снайпер", "Точно в голову", "Прямо в голову", "Пуля прошла насквозь"},
+			["hit_z"]  = {"наверное, снайпер", "точно в голову", "прямо в голову", "пуля прошла насквозь"},
+			["hear_a"] = {"Слышал выстрелы из винтовки", "Слышал стрельбу из винтовки", "Похоже, из винтовки стреляли"},
+			["hear_z"] = {"слышал выстрелы из винтовки", "слышал стрельбу из винтовки", "похоже, из винтовки стреляли"},
+			["hear_p"] = 0.3
+	},
+	[3] = {
+			["name"]   = {"автомат", "из автомата", "Из автомата"},
+			["hit_a"]  = {"Наделали кучу дырок", "Полную обойму расстреляли", "Набили свинцом, как индейку", "Сделали из бедняги решето", "Живого места на осталось"},
+			["hit_z"]  = {"наделали кучу дырок", "полную обойму расстреляли", "набили свинцом, как индейку", "сделали из бедняги решето", "живого места на осталось"},
+			["hear_a"] = {"Слышал автоматные очереди", "Из автомата похоже стреляли", "Услышал автоматные очереди"},
+			["hear_z"] = {"слышал автоматные очереди", "из автомата похоже стреляли", "услышал автоматные очереди"},
+			["hear_p"] = 0.6
+	},
+	[4] = {
+			["name"]   = {"обрез", "из обреза", "Из обреза"},
+			["hit_a"]  = {"Почти в упор", "Дробью. Мало что осталось", "В упор"},
+			["hit_z"]  = {"почти в упор", "дробью - мало что осталось", "в упор"},
+			["hear_a"] = {"Слышал выстрел из обреза", "Из обреза стреляли"},
+			["hear_z"] = {"слышал выстрел из обреза", "из обреза стреляли"},
+			["hear_p"] = 0.8
+	},
+	[5] = {
+			["name"]   = {"гранатомет", "из гранатомета", "Из гранатомета"},
+			["hit_a"]  = {"Только ошметки остались", "Ничего не осталось почти", "Разорвало на куски"},
+			["hit_z"]  = {"только ошметки остались", "ничего не осталось почти", "разорвало на куски"},
+			["hear_a"] = {"Слышал выстрел гранатомета", "Лупили из гранатомета", "Похоже гранатомет бахнул"},
+			["hear_z"] = {"слышал выстрел гранатомета", "лупили из гранатомета", "похоже гранатомет бахнул"},
+			["hear_p"] = 0.9
+	},
+	[6] = {
+			["name"]   = {"нож", "ножем", "Ножем"},
+			["hit_a"]  = {"Аккуратно перерезали горло", "Сзади", "Вылилось много крови", "Несколько глубоких ранений"},
+			["hit_z"]  = {"аккуратно перерезали горло", "сзади.", "вылилось много крови", "несколько глубоких ранений"},
+			["hear_a"] = {""}, -- Ну не слышали мы ножик :)
+			["hear_z"] = {""}, -- Ну не слышали мы ножик :)
+			["hear_p"] = 0.0
+	},
+	[7] = {
+			["name"]   = {"граната", "гранатой", "Гранатой"},
+			["hit_a"]  = {"Осколками посекло сильно", "Взрывом перекрутило страшно", "Оторвало голову", "Оторвало ногу"},
+			["hit_z"]  = {"осколками посекло сильно", "взрывом перекрутило страшно", "оторвало голову", "оторвало ногу"},
+			["hear_a"] = {"Бабахнула граната", "Слышал взрыв", "Рвануло"},
+			["hear_z"] = {"бабахнула граната", "слышал взрыв", "рвануло"},
+			["hear_p"] = 0.9
+	},
+	[8] = {
+			["name"]   = {"огнемет", "из огнемета", "Из огнемета"},
+			["hit_a"]  = {"Пожгли сильно", "Угольки остались", "Запекли просто"},
+			["hit_z"]  = {"пожгли сильно", "цгольки остались", "запекли просто"},
+			["hear_a"] = {""},
+			["hear_z"] = {""},
+			["hear_p"] = 0.0
+	}
+}
+
+ weapon_templates = {
+"$weapon_name_3 $kill_z.",
+"$weapon_name_3 $kill_z, $prob_z.",
+"$weapon_name_3 $kill_z, $sad_z.",
+"$weapon_name_3 $kill_z, $weapon_hit_z.",
+"$weapon_name_3 $kill_z. $weapon_hit_a.",
+"$kill_a $weapon_name_2.",
+"$kill_a $weapon_name_2, $prob_z.",
+"$kill_a $weapon_name_2, $sad_z.",
+"$kill_a $weapon_name_2, $weapon_hit_z.",
+"$kill_a $weapon_name_2. $weapon_hit_a.",
+"$prob_a $weapon_name_2 $kill_z.",
+"$prob_a $weapon_name_2 $kill_z, $weapon_hit_z.",
+"$prob_a $weapon_name_2 $kill_z. $weapon_hit_a.",
+"$prob_a $weapon_name_2 $kill_z.",
+"$prob_a $kill_z $weapon_name_2, $weapon_hit_z.",
+"$prob_a $kill_z $weapon_name_2. $weapon_hit_a."
+--"$sad_a $weapon_name_2 $kill_z.",
+--"$sad_a $weapon_name_2 $kill_z, $weapon_hit_z.",
+--"$sad_a $weapon_name_2 $kill_z. $weapon_hit_a.",
+--"$sad_a $kill_z $weapon_name_2.",
+--"$sad_a $kill_z $weapon_name_2, $weapon_hit_z.",
+--"$sad_a $kill_z $weapon_name_2. $weapon_hit_a."
+}
+
+ stalker_corpse_templates = {
+"$level $seen_z $corpse_z сталкера. $name.",
+"$level $when_z $seen_z $corpse_z сталкера. $name.",
+--"$level $seen_z $corpse_z сталкера. $prob_a $name.",
+"$level $seen_z $corpse_z сталкера. $name, $prob_z.",
+"$level $when_z $seen_z $corpse_z сталкера. $name, $prob_z.",
+"$level $seen_z $corpse_z сталкера. $name. $sad_a $rate.",
+"$level $when_z $seen_z $corpse_z сталкера. $name. $sad_a $rate.",
+--"$level $seen_z $corpse_z сталкера. $prob_a $name. $sad_a $rate.",
+"$level $seen_z $corpse_z сталкера. $name, $prob_z. $sad_a $rate.",
+"$level $when_z $seen_z $corpse_z сталкера. $name, $prob_z. $sad_a $rate.",
+"$level $kill_z сталкера. $name.",
+--"$level $kill_z сталкера. $prob_a $name.",
+"$level $kill_z сталкера. $name, $prob_z.",
+"$level $kill_z сталкера. $name. $sad_a $rate.",
+--"$level $kill_z сталкера. $prob_a $name. $sad_a $rate.",
+"$level $kill_z сталкера. $name, $prob_z. $sad_a $rate.",
+"$seen_a $corpse_z сталкера. $name. $level.",
+"$seen_a $when_z $corpse_z сталкера. $name. $level.",
+"$when_a $seen_z $corpse_z сталкера. $name. $level.",
+--"$seen_a $corpse_z сталкера. $prob_a $name. $level.",
+"$seen_a $corpse_z сталкера. $name, $prob_z. $level.",
+"$seen_a $when_z $corpse_z сталкера. $name, $prob_z. $level.",
+"$when_a $seen_z $corpse_z сталкера. $name, $prob_z. $level.",
+"$kill_a сталкера. $name. $level.",
+--"$kill_a сталкера. $prob_a $name. $level.",
+"$kill_a сталкера. $name, $prob_z. $level.",
+"$sad_a $seen_z $corpse_z сталкера. $name. $level.",
+"$sad_a $when_z $seen_z $corpse_z сталкера. $name. $level.",
+--"$sad_a $seen_z $corpse_z сталкера. $prob_a $name. $level.",
+"$sad_a $seen_z $corpse_z сталкера. $name, $prob_z. $level.",
+"$sad_a $when_z $seen_z $corpse_z сталкера. $name, $prob_z. $level.",
+"$sad_a $kill_z сталкера. $name. $level.",
+--"$sad_a $kill_z сталкера. $prob_a $name. $level.",
+"$sad_a $kill_z сталкера. $name, $prob_z. $level."
+}
+
+ npc_corpse_templates = {
+"$level $seen_z $corpse_z $class.",
+"$level $when_z $seen_z $corpse_z $class.",
+--"$level $seen_z $corpse_z $class. $corpse_name_a $name.",
+--"$level $when_z $seen_z $corpse_z $class. $corpse_name_a $name.",
+--"$level $seen_z $corpse_z $class. $name, $corpse_name_z.",
+--"$level $when_z $seen_z $corpse_z $class. $name, $corpse_name_z.",
+--"$level $seen_z $corpse_z $class. $name.",
+--"$level $when_z $seen_z $corpse_z $class. $name.",
+--"$level $seen_z $corpse_z $class. $prob_a $name.",
+--"$level $when_z $seen_z $corpse_z $class. $prob_a $name.",
+--"$level $seen_z $corpse_z $class. $name, $prob_z.",
+--"$level $when_z $seen_z $corpse_z $class. $name, $prob_z.",
+"$level $kill_z $class.",
+--"$level $kill_z $class. $name.",
+--"$level $kill_z $class. $corpse_name_a $name.",
+--"$level $kill_z $class. $name, $corpse_name_z.",
+--"$level $kill_z $class. $prob_a $name.",
+--"$level $kill_z $class. $name, $prob_z.",
+"$seen_a $corpse_z $class. $level.",
+"$seen_a $when_z $corpse_z $class. $level.",
+--"$seen_a $corpse_z $class. $name. $level.",
+--"$seen_a $when_z $corpse_z $class. $name. $level.",
+--"$seen_a $corpse_z $class. $corpse_name_a $name. $level.",
+--"$seen_a $when_z $corpse_z $class. $corpse_name_a $name. $level.",
+--"$seen_a $corpse_z $class. $name, $corpse_name_z. $level.",
+--"$seen_a $when_z $corpse_z $class. $name, $corpse_name_z. $level.",
+--"$seen_a $corpse_z $class. $prob_a $name. $level.",
+--"$seen_a $when_z $corpse_z $class. $prob_a $name. $level.",
+--"$seen_a $corpse_z $class. $name, $prob_z. $level.",
+--"$seen_a $when_z $corpse_z $class. $name, $prob_z. $level.",
+"$when_a $seen_z $corpse_z $class. $level.",
+--"$when_a $seen_z $corpse_z $class. $name. $level.",
+--"$when_a $seen_z $corpse_z $class. $corpse_name_a $name. $level.",
+--"$when_a $seen_z $corpse_z $class. $name, $corpse_name_z. $level.",
+--"$when_a $seen_z $corpse_z $class. $prob_a $name. $level.",
+--"$when_a $seen_z $corpse_z $class. $name, $prob_z. $level.",
+"$kill_a $class. $level.",
+--"$kill_a $class. $name. $level.",
+--"$kill_a $class. $corpse_name_a $name. $level.",
+--"$kill_a $class. $name, $corpse_name_z. $level.",
+--"$kill_a $class. $prob_a $name. $level.",
+--"$kill_a $class. $name, $prob_z. $level.",
+"$fun_a, $seen_z $corpse_z $class. $level.",
+--"$fun_a, $seen_z $corpse_z $class. $name. $level.",
+--"$fun_a, $seen_z $corpse_z $class. $corpse_name_a $name. $level.",
+--"$fun_a, $seen_z $corpse_z $class. $name, $corpse_name_z. $level.",
+--"$fun_a, $seen_z $corpse_z $class. $prob_a $name. $level.",
+--"$fun_a, $seen_z $corpse_z $class. $name, $prob_z. $level.",
+"$fun_a, $kill_z $class. $level.",
+--"$fun_a, $kill_z $class. $name. $level.",
+--"$fun_a, $kill_z $class. $corpse_name_a $name. $level.",
+--"$fun_a, $kill_z $class. $name, $corpse_name_z. $level.",
+--"$fun_a, $kill_z $class. $prob_a $name. $level.",
+--"$fun_a, $kill_z $class. $name, $prob_z. $level.",
+"$fun_a, $when_z $seen_z $corpse_z $class. $level.",
+--"$fun_a, $when_z $seen_z $corpse_z $class. $name. $level.",
+"$fun_a, $when_z $seen_z $corpse_z $class. $corpse_name_a $name. $level.",
+"$fun_a, $when_z $seen_z $corpse_z $class. $name, $corpse_name_z. $level.",
+--"$fun_a, $when_z $seen_z $corpse_z $class. $prob_a $name. $level.",
+--"$fun_a, $when_z $seen_z $corpse_z $class. $name, $prob_z. $level.",
+"$fun_a, $seen_z $when_z $corpse_z $class. $level."
+--"$fun_a, $seen_z $when_z $corpse_z $class. $name. $level.",
+--"$fun_a, $seen_z $when_z $corpse_z $class. $corpse_name_a $name. $level.",
+--"$fun_a, $seen_z $when_z $corpse_z $class. $name, $corpse_name_z. $level.",
+--"$fun_a, $seen_z $when_z $corpse_z $class. $prob_a $name. $level.",
+--"$fun_a, $seen_z $when_z $corpse_z $class. $name, $prob_z. $level."
+}
+
+ monster_corpse_templates = {
+"$level $seen_z $corpse_z $c_corpse.",
+"$level $seen_z $corpse_z $c_corpse. $fun_a.",
+"$level $seen_z $corpse_z $c_corpse, $fun_z.",
+"$level $when_z $seen_z $corpse_z $c_corpse.",
+"$level $when_z $seen_z $corpse_z $c_corpse. $fun_a.",
+"$level $when_z $seen_z $corpse_z $c_corpse, $fun_z.",
+"$level $seen_z $when_z $corpse_z $c_corpse.",
+"$level $seen_z $when_z $corpse_z $c_corpse. $fun_a.",
+"$level $seen_z $when_z $corpse_z $c_corpse, $fun_z.",
+"$level $kill_z $class.",
+"$level $kill_z $class. $fun_a.",
+"$level $kill_z $class, $fun_z.",
+"$seen_a $corpse_z $c_corpse. $level.",
+"$seen_a $corpse_z $c_corpse. $level. $fun_a.",
+"$seen_a $when_z $corpse_z $c_corpse. $level.",
+"$seen_a $when_z $corpse_z $c_corpse. $level. $fun_a.",
+"$seen_a $corpse_z $c_corpse $when_z. $level.",
+"$seen_a $corpse_z $c_corpse $when_z. $level. $fun_a.",
+"$when_a $seen_z $corpse_z $c_corpse. $level.",
+"$when_a $seen_z $corpse_z $c_corpse. $level. $fun_a.",
+"$kill_a $class. $level.",
+"$kill_a $class. $level. $fun_a.",
+"$fun_a, $seen_z $corpse_z $c_corpse. $level.",
+"$fun_a, $when_z $seen_z $corpse_z $c_corpse. $level.",
+"$fun_a, $seen_z $when_z $corpse_z $c_corpse. $level.",
+"$fun_a, $kill_z $class. $level."
+}
+
+killer_act_templates = {
+"$level $meet_z $class. $hard_a $killed_z.",
+"$level $meet_z $class $when_z. $hard_a $killed_z.",
+"$level $when_z $meet_z $class. $hard_a $killed_z.",
+"$level $when_z $killed_z $class.",
+"$meet_a $class $level. $hard_a $killed_z.",
+"$meet_a $class $level $when_z. $hard_a $killed_z.",
+"$meet_a $when_z $class $level. $hard_a $killed_z.",
+"$meet_a $when_z $level $class. $hard_a $killed_z.",
+"$when_a $level $meet_z $class. $hard_a $killed_z.",
+"$when_a $meet_z $class $level. $hard_a $killed_z."
+}
+
+ hear_sounds_tempates = {
+"$level $hear_z.",
+"$level $hear_z, $carefull_z.",
+"$hear_a. $level.",
+"$carefull_a! $level $hear_z.",
+"$carefull_a, $hear_z. $level.",
+"$level $when_z $hear_z.",
+"$level $when_z $hear_z, $carefull_z.",
+"$hear_a $when_z. $level.",
+"$when_a $hear_z. $level.",
+"$carefull_a! $level $when_z $hear_z.",
+"$carefull_a, $when_z $hear_z. $level.",
+"$level $when_z $hear_z.",
+"$level $when_z $hear_z, $carefull_z.",
+"$hear_a $when_z. $level.",
+"$when_a $hear_z. $level.",
+"$carefull_a! $level $when_z $hear_z.",
+"$carefull_a, $when_z $hear_z. $level.",
+"$carefull_a! $level $when_z $hear_z.",
+"$carefull_a, $when_z $hear_z. $level."
+}
+
+ spawn_templates = {
+"$level $seen_z $class.",
+"$level $when_z $seen_z $class.",
+"$level $seen_z $class, $carefull_z.",
+"$level $when_z $seen_z $class, $carefull_z.",
+"$carefull_a! $level $seen_z $class.",
+"$carefull_a! $level $when_z $seen_z $class.",
+"$seen_a $class. $level.",
+"$seen_a $when_z $class. $level.",
+"$when_a $seen_z $class. $level.",
+"$carefull_a! $seen_a $class. $level.",
+"$carefull_a! $seen_a $when_z $class. $level.",
+"$carefull_a! $when_a $seen_z $class. $level.",
+"$carefull_a, $seen_z $class. $level.",
+"$carefull_a, $seen_z $when_z $class. $level.",
+"$carefull_a, $when_z $seen_z $class. $level.",
+"$seen_a $class. $level. $carefull_a.",
+"$seen_a $when_z $class. $level. $carefull_a.",
+"$when_a $seen_z $class. $level. $carefull_a."
+}
+
+spawn_templates_group = {
+"$level $seen_z $count $class.",
+"$level $when_z $seen_z $count $class.",
+"$level $seen_z $count $class, $carefull_z.",
+"$level $when_z $seen_z $count $class, $carefull_z.",
+"$carefull_a! $level $seen_z $count $class.",
+"$carefull_a! $level $when_z $seen_z $count $class.",
+"$seen_a $count $class. $level.",
+"$seen_a $when_z $count $class. $level.",
+"$when_a $seen_z $count $class. $level.",
+"$carefull_a! $seen_a $count $class. $level.",
+"$carefull_a! $seen_a $count $class $when_z. $level.",
+"$carefull_a! $when_a $seen_z $count $class. $level.",
+"$carefull_a, $seen_z $count $class. $level.",
+"$carefull_a, $seen_z $when_z $count $class. $level.",
+"$carefull_a, $when_z $seen_z $count $class. $level.",
+"$seen_a $count $class. $level. $carefull_a.",
+"$seen_a $when_z $count $class. $level. $carefull_a.",
+"$when_a $seen_z $count $class. $level. $carefull_a."
+}
+
+abuse_templates = {
+	"Для непонятливых обьясняю: если просят убрать оружие - значит лучше убрать, лицо не пострадает. А то приперся тут один...",
+	"Что за народ! Пока по роже не дашь - не понимают, что ствол надо опустить...",
+	"Значит так. Еще один дятел подойдет ко мне с поднятым оружием - бить по фейсу больше не буду. Грохну на месте."
+}
+
+weather_templates = {
+	["clear_clear"] = {"Эх, какая погода классная! И не верится, что Зона...", "А погода все-таки супер. Позагорать бы :)", "Тучка прячется за лес,\\nСмотрит солнышко с небес.\\nИ такое чистое,\\nДоброе, лучистое...\\n\\nЭх, что-то меня на лирику потянуло..."},
+	["clear_pasmurno"] = {"Что-то хмурится. Как бы дождь не пошел...", "Тучи какие-то мрачные...", "Сдается, дождь будет. А мы только за хабаром собрались..."},
+	["clear_rain"] = {"Кажется, дождь начинается...", "Ну вот - опять дождь.", "Ну и кто там рассказывал, что будет хорошая погода?"},
+	["clear_groza"] = {"Ого, нехилая гроза будет.", "Слышали гром? Бабахнуло неслабо.", "У нас тут такое светопредставление - молнии лупят не переставая."},
+	["pasmurno_clear"] = {"А вот и солнышко выглянуло.", "Я же говорил - погода будет хорошая.", "Ух, как здорово! Все тучи разошлись."},
+	["pasmurno_pasmurno"] = {"Что-то пасмурно...", "Похоже, солнца мы еще долго не увидим."},
+	["pasmurno_rain"] = {"Мдя, вот и дождик...", "Я же говорил - будет дождь.","И вновь дожди обрушились на землю,\\nИ капли разрывают тишину.\\nВокруг вода стекает с мутной пеной,\\nСмывая за собой пожухлую листву."},
+	["pasmurno_groza"] = {"Ого, нехилая гроза будет.", "Слышали гром? Бабахнуло неслабо.", "У нас тут такое светопредставление - молнии лупят не переставая."},
+	["rain_clear"] = {"А вот и солнышко выглянуло.", "Я же говорил - погода будет хорошая.", "Ух, как здорово! Все тучи разошлись."},
+	["rain_pasmurno"] = {"Хорошо, хоть дождь закончился.", "Хоть капать перестало.", "Похоже дождь закончился.", "Не радуйтесь, что дождь закончился - на тучи посмотрите."},
+	["rain_rain"] = {"Кто знает, этот дождь вобще закончится когда-то?", "Все льет и льет...", "Дробь дождя по тёмным крышам – \\nПерезвоны кастаньет. \\nТихий шорох еле слышен. \\nВ сером дыме сигарет \\nРастворились ароматы \\nС неба льющейся воды… \\nИ под звонкие раскаты \\nСоткан мир из пустоты. \\n\\nЭх... А я ведь когда-то серьезно стихи писал."},
+	["rain_groza"] = {"Гром гремит. Значит, не просто дождик - гроза.", "Слышали гром? Бабахнуло неслабо."},
+	["groza_clear"] = {"А вот и солнышко выглянуло.", "Я же говорил - погода будет хорошая.", "Ух, как здорово! Все тучи разошлись."},
+	["groza_pasmurno"] = {"Хоть лить перестало.", "Похоже гроза закончилась.", "Не радуйтесь, что гроза закончилась - на тучи посмотрите."},
+	["groza_rain"] = {"Все льет и льет...", "А ведь больше не слышно грома, заметили?", "Молний не видно. Похоже, гроза заканчивается."},
+	["groza_groza"] = {"Все льет и льет...", "Интересно, гроза вобще прекратится?", "Вот блин! Только соберешся идти - сразу льет, как из ведра"}
+}
+
+actor_seen_public_templates = {
+"$level $kill_seen_z как какой-то сталкер $killed_z $class.",
+"$level $when_z $kill_seen_z как какой-то сталкер $killed_z $class.",
+"$level $kill_seen_z как какой-то сталкер $killed_z $class, $fun_z.",
+"$level $when_z $kill_seen_z как какой-то сталкер $killed_z $class, $fun_z.",
+"$kill_seen_a как какой-то сталкер $killed_z $class. $level.",
+"$kill_seen_a $when_z как какой-то сталкер $killed_z $class. $level.",
+"$when_a $kill_seen_z как какой-то сталкер $killed_z $class. $level.",
+"$kill_seen_a как какой-то сталкер $killed_z $class. $level. $fun_a.",
+"$kill_seen_a $when_z как какой-то сталкер $killed_z $class. $level. $fun_a.",
+"$when_a $kill_seen_z как какой-то сталкер $killed_z $class. $level. $fun_a."
+}
+
+actor_seen_public_templates_group = {
+"$level $kill_seen_z как какой-то сталкер $killed_z $count $class.",
+"$level $when_z $kill_seen_z как какой-то сталкер $killed_z $count $class.",
+"$level $kill_seen_z как какой-то сталкер $killed_z $count $class, $fun_z.",
+"$level $when_z $kill_seen_z как какой-то сталкер $killed_z $count $class, $fun_z.",
+"$kill_seen_a как какой-то сталкер $killed_z $count $class. $level.",
+"$kill_seen_a $when_z как какой-то сталкер $killed_z $count $class. $level.",
+"$when_a $kill_seen_z как какой-то сталкер $killed_z $count $class. $level.",
+"$kill_seen_a как какой-то сталкер $killed_z $class. $count $level. $fun_a.",
+"$kill_seen_a $when_z как какой-то сталкер $killed_z $count $class. $level. $fun_a.",
+"$when_a $kill_seen_z как какой-то сталкер $killed_z $count $class. $level. $fun_a."
+}
+
+heli_templates = {
+	["seen"] = {
+		"$level пролетел вертолет. $carefull_a.", 
+		"$when_a видел вертолет. $level.", 
+		"$level пролетел вертолет. Не высовываемся, я не знаю, какие у них указания.",		
+		"Так. Народ, тут вертолет $level только что надо мной прошел.",
+		"Надо мной $when_a вертолет прошел. Какого, собственно, черта они сейчас разлетались? Не слышал ни о каких планируемых зачистках или операциях $level, а источники у меня надежные. Что-то серьезное произошло. $carefull_a."
+	},
+	["combat"] = {
+		"$carefull_a! $level сейчас жарко - вертушка утюжит местность.", 
+		"Слышал переговоры военных - у них вертолет кого-то хорошо прижал. $level.", 
+		"$carefull_a! $level вертолет кружит. Похоже, ищут кого-то.",
+		"Мать же вашу... $level вертушка кого-то обстреливает. Не повезло парню.",
+		"$carefull_a! В укрытия, ммать! Тут вертушка кого-то ищет, если кого-то мимоходом заметят, живыми не выберетесь!",
+		"$carefull_a! $level, похоже, какой-то идиот вертолет решил обстрелять. Он труп.",
+		"$level. Вертолет кружит, кого-то обстреливает."
+	},
+	["flame"] = {
+		"Слышал переговоры военных  - кто-то конкретно обстелял их вертолет. $level.", 
+		"$level вертолет подбили. Щас точно подмога появится...", 
+		"$carefull_a! $level подбили вертолет.", 
+		"$level вертолет хорошо приложили, как бы рейд не устроили.",
+		"Уух, мать. $level вертолет обстреляли, причем капитально так, у них двигатель загорелся. Матерятся в эфире и валятся куда-то в сторону!",
+		"Наблюдаю вертолет $level, его подбили! Валится вниз! Нихрена себе его кто-то приложил.",
+		"$level! Какой-то самоубийца дострелялся до того, что подбил вертолет. Ну, вообще... это ж надо."
+	},
+	["die"] = {
+		"$level грохнулся вертолет.", 
+		"carefull_a! $level сбили вертолет.", 
+		"$level упал вертолет, $carefull_z.", 
+		"Слышал переговоры военных  - у них вертолет сбили. $level.",
+		"Мать! Вертолет $level грохнулся, carefull_z!",
+		"Военные матерятся так, что уши в трубочку сворачиваются. Это ж надо... видать, не каждый день вертолеты теряют.",
+		"Ух, е-мое... как рвануло-то. Серьезно вертолет приложили, $level",
+		"$level. Видимо, от пилотов даже ничего не осталось. Это ж надо, так вертолет разнести. Мда..."		
+	},
+	["retreat"] = {
+		"$level вертолет куда-то полетел. $carefull_a.", 
+		"$when_a видел вертолет. Развернулся и куда-то полетел. $level.",
+		"Ммать... ну и мат у военных сейчас в эфире стоит. У них там какой-то рейд, вертолет $level обстреляли, но они приказывают срочно возвращаться."
+	}
+}
+
+wound_templates = {
+	["single"] = {"'Мэй Дэй'! $level вляпался, идти не могу. Долго не продержусь...", "SOS! $level зажали, аптечки закончились, патронов почти нет. Мужики, выручайте...", "'Мэй Дэй'! У меня не...\\nПотап: Я успел поймать источник сигнала. $level.", "Выручайте, зажали! Долго не продержусь! Я $level!", "Ммать, да сколько же их тут... мужики, я один не продержуть, кто может, двигайте ко мне! Я $level.", "У меня большие проблемы. Очень большие. Я $level, и если поблизости никого нет, то меня скоро с вами не будет. Мужики, выручайте.", "Ммать, здесь засада! 'Мэй Дэй'! Нахожусь $level, выручайте!", "Твою ж мать! Сколько их тут! На помощь, мне в одиночку с ними не справиться! Место - $level!", "Перехватил переговоры каких-то сволочей, у них засада на одного сталкера, $level.", "На помощь! Патронов мало, медикаментов - и того меньше. Пришел на точку, видимо, меня здесь ждали! Сейчас $level, долго отбиваться не смогу!" },
+	["group"] = {"$level засек 'Мэй Дэй'! $name. Двигаюсь по пеленгу, желающие помочь – помогайте.", "SOS! $level зажали, несу раненого $name! Мужики, выручайте...", "Внимание всем! $name попал в переделку $level, мой КПК ловит SOS. Кто там рядом - спасайте.", "Выручайте, мать вашу! Нам тут сейчас всё поотрывают! Мы $level! Ммать, да есть кто-нибудь рядом?!", "На помощь! У нас серьезные проблемы, кто может - выручайте! $level мы.", "Черт, у нас тут большие проблемы! У нас раненый, $name, мы долго не продержимся! $level сидим.", "Пришли по пеленгу на 'Мэй Дэй', $name отправил. Ммать, нас тут ждали! Выручайте, мы долго не продержимся!", "SOS! $level попали в засаду, пока держимся, но не думаю, что это продлится долго. Нужна помощь, буду благодарен.", "Перехватил просьбу о помощи от какой-то группы сталкеров. Передатчик у них хреновый, одни помехи, всё, что удалось сделать - это взять пеленг. Они $level. Кто рядом - выручайте.", "Парни, выручайте, тут у нас серьезные проблемы, есть раненый! Место - $level." }
+}
+
+blowout_templates = { 
+	{text = "Встретил Болотного Доктора… ну, как встретил… он меня полечил немного, от укусов собачек слепых, но это не важно. Важно то, что он предупредил о Выбросе. Говорит, что Выброс случиться $when, так что всем в норы!"},
+	{text = "Заходил к экологам, на Янтаре. Так они предупредили, что по их замерам Выброс будет $when."},
+	{text = "Сахаров предупредил, что $when Выброс будет. Так что ищите себе норку поуютнее.", alive=902},	
+	{text = "Круглов предупредил, что $when Выброс будет. Так что ищите себе норку поуютнее.", alive=900},	
+	{text = "Парни, у меня аппаратура уже зашкаливать начала, скорее всего, Выброс будет $when."},
+	{text = "Зверье зашевелилось. Скоро Выброс. Скорее всего - $when."},
+	{text = "Ищите укрытие понадежней, Выброс - $when."},
+	{text = "Сахаров говорит, у него аппаратура дает приблизительную оценку, что Выброс - $when.", alive=902},
+	{text = "Когда был у Сахарова, он упомянул о Выбросе. Будет $when.", alive=902},
+	{text = "Мне сообщили, что Выброс - $when. Каналы у меня надежные, так что, скорее всего, так оно и есть. Осторожнее там."},
+	{text = "Выброс будет $when. Точно говорю."}
+}
+
+reward_phrases_authors = {
+	["trader"] = "Сидорович",
+	["barman"] = "Бармен"
+}
+
+reward_phrases_templates = {
+	["trader"] = {"Тут заходил $who, оставил тебе кое-что. Будешь рядом - забери.", "Тебя благодарил $who. Говорил, ты $target убил. Оставил у меня сверток для тебя.", "$who тебе спасибо говорил за $target. Заходи.", "Меченый, тут $who заходил, радостный, улыбка до ушей. Сверток передал, говорит, это тебе благодарность.", "Тут $who заходил, и передал тебе кое-чего. Будешь неподалеку - заходи, забери свое добро. Благодетель.", "Да, Меченый... пришел тут $who, тебе просил благодарность передать. Сверток оставил, будешь рядом - забери."},
+	["barman"] = {"Тут заходил $who, оставил тебе кое-что. Будешь рядом - забери.", "Тебя благодарил $who. Говорил, ты $target убил. Оставил у меня сверток для тебя.", "$who тебе спасибо говорил за $target. Заходи.", "Меченый, тут зашел какой-то субьект, говорит, тебя ищет. Огорчился, когда узнал, что тебя нет. Передал он мне кой-чего в благодарность за какое-то дело. В общем, заходи.", "Тут $who заходил, оставил тебе передачу. Говорит, ты очень ему помог, а он такого не забывает. Будет время - забери." }
+}
+
+trade_templates = {
+"Продаю $item. Найти меня можно $level.",
+"Отдам $item в хорошие руки. Разумеется, не бесплатно. Если заинтересовало - я $level.",
+"$level могу предложить много интересного. Например, $item.",
+"Продаю замечательную штуку - $item, если интересно - встечаемся $level.",
+"Продаю $item, если интересно - ищите меня $level.",
+"Продам такую полезную вещь, как $item, если интересно - я $level.",
+"Если кто заинтересован в покупке $item - продаю $level.",
+"За разумные деньги отдам $item. Жду $level.",
+"Продам $item, я $level.",
+"Кого-нибудь интересует $item? Если что - я $level.",
+"$level продам $item. Цена - соответствующая.",
+"Жду желающих $level, продам $item. Цена - соответствующая, но оно того стоит.",
+"Я $level, продаю такую штуку - $item.",
+"Продам за разумную цену $item $level.",
+"Советую поспешить - $level продаю $item.",
+"$level отдам в хорошие руки $item. За деньги, разумеется.",
+"Если кому интересно - могу продать $item $level. Замечательная штука.",
+"Если кому интересно, продаю $item. Отличная штука. Найдете меня $level."
+}
+
+--"Статус соединения:"
+connect_templates = {
+	"Связь восстановлена.",
+	"Прием сигнала возобновлен.",
+	"Подключение к сети...",
+	"Уровень сигнала восстановился.",
+	"Подключение к серверу..."
+}
+
+disconnect_templates = {
+	"Нет подключения к серверу.",
+	"Связь прервана.",
+	"Низкий уровень сигнала.",
+	"Прием невозможен, связь потеряна.",
+	"Сигнал отсутствует."
+}
+
+-- 23:00 - 04:00
+night_templates = {
+	{	texts = {
+		"Мужики, странные дела по ночам творятся... переговоры слышали когда-нибудь?",
+		"Ага. И ведь не ясно, кто это... что там происходит? Опыты какие-то, операции... а мы и знать не знаем, и только часть просачивается наружу...",
+		"Думаю, вам лучше не знать всего. Спокойнее спать будете."
+		}
+	}, 
+	{	texts = {
+		"Проникли в южный тоннель Обьекта. Идет вниз, скоро спустится под землю. Из окон виден Рыжий лес. Пока тихо.",
+		"С вами пропадает радиосвязь. Поставьте на выходе выносной транслятор, или продолжайте вести передачу текстом, как это делаете сейчас.",
+		"Хорошо. Да, закройте канал. Нам ни к чему лишние слушатели, ведь так?"
+		}, comments = "strange", prob=0.5
+	},
+	{	texts = {
+		"...[ошибка передачи] перекройте тоннель, разбейтесь на группы и прочесывайте подземную часть Обьекта. Держать постоянную связь. При молчании со стороны хоть одной из ушедших групп - возращаться всем.",
+		"Сокол, что... [ошибка передачи] ...которые могут появится? Во время прошлого спуска исчезла целая разведгруппа.",
+		"Что до защитных мер, то сущест... [ошибка передачи] ...обитающих здесь, то... [ошибка передачи] ...не обнаружено. Далеко не заходить. Точка невозвращения - два часа. По их истечении мы уходим."
+		}, comments = "strange", prob=0.5
+	},
+	{	texts = {
+		"Аякс, немедленно выйдите на связь. Повторяю, немедленно. Мы должны отбыть через шесть минут, пока не началось."
+		}, comments = "strange", prob=0.3
+	},
+	{	texts = {
+		"Подопытные демонстрируют недюжинную сообразительность. Что вы думаете на этот счет, Андрей Ильич?",
+		"Действительно, занятное поведение... особенно при подобных дозах излучения... Стоп! Немедленно переходите на шифрованный канал связи! Какого черта?!"
+		}, comments = "strange", prob=0.8
+	},
+	{	texts = {
+		"Кандид, у нас оборудование ведет себя странно... молчат все дозиметры и датчики, а у Сергея вышел из строя PDA... тут и связь глохнет... какие буут приказания?",
+		"Валите оттуда! Валите! Быстрее, мать вашу!"
+		}, comments = "strange", prob=0.5
+	},
+	{	texts = {
+		"Нашли центр наблюдения?",
+		"Да, нашли. Часть оборудования еще цела. Большинство камер отключены, но датчики движения еще работают... сейчас, тут есть схема с индикацией... вы здесь, а... ммать, а это что?! Сваливайте, к вам из северных коридоров движется группа обьектов, очень быстро! Черт, еще! В шахтах вентиляции... [ошибка, передача прервана]"
+		}, comments = "strange", prob=0.8
+	},
+	{	texts = {
+		"Поднимите мощность на десять процентов. Да, и передайте связистам, чтобы перешли на другой канал... этот, кажется, незашифрован..."
+		}, comments = "strange", prob=0.5
+	},
+	{	texts = {
+		"Полковник, вертолет с опытной установкой подавления упал в районе Радара час назад. Немедленно, я повторяю, немедленно вышлите группу на место крушения. Меня не волнуют средства. Вам будет предоставлена вся необходимая экипировка.",
+		"Включите шифрование, вашу ж мать! Будем на месте через 12 часов."
+		}, comments = "strange", prob=0.8
+	}
+}
+
+-- 04:30 - 07:00
+morning_templates = {
+	"Мужики, рассветает... красиво-то как.",
+	"Рассветает...",
+	"Народ, тут, это, рассветает - думаю, можно уже выдвигаться, мало на кого теперь натолкнемся, не то что ночью.",
+	"Рассвело. Выдвигаемся, сейчас более-менее безопасно.",
+	"Мужики, подьем! Утро уже!",
+	"Эх, мужики! Наконец-то светает, а то устал уже я дрожжать от страха в темноте. Уж лучше при свете дня... дрожжать...",
+	"Меня кто-нибудь слышит? Сегодня ночью пропала группа наших ребят. Должны были вернуться к утру с Агропрома. До сих пор нет. Через час отправляемся на поиски. Присоединяйтесь.",
+	"Чёрт, кто придумал утро... Сегодня ж всю ночь пили... Повар, сволочь, водку палёную опять притащил откуда-то... Свобода, спим дальше... рейд на базу Долга подождет...",
+	"Мужики, вы бы видели, какой тут на Янтаре рассвет. Это что-то... И страшно, и красиво... И трупы снорков так классно дрейфуют в искрящейся в утреннем солнце глади озера... Романтика..."
+}
+
+-- 20:30 - 22:00
+evening_templates = {
+	"Черт, мужики, вы как хотите, а я за хабаром сегодня уже не пойду. Ночь скоро...",
+	"Не, не пойду я уже никуда. Поздно уже, скоро дряни всякой повылазит...",
+	"Так, закат уже... потихоньку возвращайтесь, сейчас в Зоне небезопасно.",
+	"Идите-ка вы, мужики... в ночь... на кровососов... одни. Экстремалы, блин.",
+	"Ну что? Кто со мной пойдет валить стаю псевдособак? А то я боюсь ночью в палатке спать, вдруг этот... темный... водички опять попросит... Уж лучше побродить где-нить...",
+	"Луна скоро взойдет... Чёрт, не успеваю до лагеря добраться... Мужики есть кто поблизости? Чую, меня какая-то тварь уже преследует.",
+	"Всем внимание! Ученые сообщают о подозрительной активности мутантов на Янтаре этой ночью. Всем оставаться в лагерях."
+}
+
+comments_templates = {
+	["strange"] = {
+		"Так. Это что за хрень была?",
+		"Ммать... что тут по ночам творится?",
+		"Опять на незакрытом канале появились. Бывает.",
+		"Забыли шифрование включить? Ну-ну...",
+		"Что это было?",
+		"Вашу ж мать... и так по ночам жутко...",
+		"Опять какие-то операции проводят.",
+		"Бывает. Я однажды сканировал частоты, наткнулся на переговоры военных сталкеров... знаете, лучше вам не знать всего, что здесь происходит. Спокойнее спать будете.",
+		"Кто это? Военные? Ученые? Шутники?... или кто-то... другой?",
+		"Странно.",
+		"По ночам устраивают... по тихому, так сказать...",
+		"Мда. Вообще, с ними редко бывает, чтобы частоты забыли закрыть.",
+		"Кто же это мог быть...",
+		"Да... это вам не байки про черного... у нас же под самым носом жуть какая-то творится..."
+	}
+}
+
+smart_filters = {
+	["military"] = {"esc_bridge", "esc_blokpost", "agr_nii", "agr_factory_hold"},
+	["bandit"] = {"gar_bandit_agr", "val_lager_bandits"},
+	["killer"] = {"mil_mercs"},
+	["zombie"] = {"yantar_zombies"},
+	["dog"] = {"esc_boars_dogs"},
+	["boar"] = {"esc_boars_dogs"},
+	["flesh"] = {"esc_flesh_1", "esc_flesh_2"}
+}
+
+miniquest_rewards = {
+	["novice"] = {
+		"ammo_9x18_fmj","ammo_9x18_pmm","ammo_12x70_buck","ammo_9x19_fmj","ammo_9x19_pbp","ammo_11.43x23_hydro","ammo_12x76_zhekan","ammo_11.43x23_fmj",
+		"af_vyvert","af_medusa","af_gravi","af_blood","af_fireball","af_ameba_mica","af_cristall_flower", "af_soul",
+		"wpn_mp5_m2","wpn_ak74u", "treasure_item"
+	},
+	["experienced"] = {
+		"ammo_7.62x54_7h1", "ammo_7.62x54_ap", "ammo_7.62x54_7h14","ammo_5.45x39_fmj","ammo_5.45x39_ap","ammo_5.56x45_ss190","ammo_5.56x45_ap","ammo_vog-25p","ammo_vog-25","ammo_m209",
+		"af_cry_1", "af_ameba_slime","af_ameba_slug","af_drops","af_mincer_meat","af_fuzz_kolobok","af_electra_sparkler","af_rusty_thorn","af_rusty_kristall","af_dummy_glassbeads",
+		"wpn_mp5_m2","wpn_addon_silencer","wpn_addon_scope","wpn_addon_grenade_launcher", "treasure_item"
+	},
+	["veteran"] = {
+		"wpn_addon_scope_susat","wpn_addon_grenade_launcher_m203", "wpn_winchester_m1",
+		"ammo_12x76_dart","ammo_9x39_pab9","ammo_9x39_ap","ammo_9x39_sp5","ammo_og-7b","ammo_vog-25p",
+		"af_babka_1", "af_pudd_1", "af_dik_1", "af_kol_1", "af_armor_1", "af_dummy_pellicle","af_rusty_sea-urchin","af_electra_flash","af_soul","af_dummy_spring","af_gold_fish","af_dummy_battery","af_dummy_dummy", "treasure_item"
+	},
+	["master"] = {
+		"af_spirit_2", "af_cry_2", "af_babka_2", "af_pudd_2", "af_dik_2", "af_kol_2", "af_armor_2", "af_cristall","af_dummy_glassbeads","af_night_star","af_electra_moonlight", "af_dummy_pellicle","af_dummy_battery", "af_dummy_dummy", "af_ameba_mica", "af_dummy_spring","af_spirit_1",
+		"ammo_7.62x54_7h1","ammo_7.62x54_ap","ammo_7.62x54_7h14","ammo_gauss", "treasure_item"
+	}
+}
+
+class_templates = {
+	["stalker_novice"] = {"gar_stalker_respawn_1", "esc_stalker_respawn_1", "ds_stalker_respawn_1", "bar_stalker_respawn_3"},
+	["stalker_experienced"] = {"agr_stalker_regular","mil_stalker_respawn_1", "gar_stalker_respawn_2", "esc_stalker_respawn_2", "ds_stalker_respawn_2", "bar_stalker_respawn_4"},
+	["stalker_veteran"] = {"agr_stalker_veteran", "mil_stalker_respawn_2", "bar_stalker_respawn_1"},
+	["stalker_master"] = {"mil_neutral_barier_respawn_1", "mil_stalker_respawn_3", "bar_stalker_respawn_2"},
+	["bandit_novice"] = {"agr_bandit_respawn_1", "gar_bandit_respawn_1", "esc_bandit_respawn_1", "ds_bandit_respawn_1", "val_bandit_respawn_1"},
+	["bandit_experienced"] = {"agr_bandit_respawn_2", "gar_bandit_respawn_2", "esc_bandit_respawn_2", "ds_bandit_respawn_2", "val_bandit_respawn_2"},
+	["bandit_veteran"] = {"ds_bandit_respawn_3", "val_bandit_respawn_3", "ros_bandit_respawn_3"},
+	["bandit_master"] = {"val_bandit_respawn_4", "ros_bandit_respawn_4"},
+	["military_novice"] = {""},
+	["military_experienced"] = {"agr_soldier_regular", "esc_soldier_respawn_1"},
+	["military_veteran"] = {"agr_soldier_veteran", "esc_soldier_respawn_specnaz", "rad_specnaz_respawn_specnaz", "val_soldier_respawn_1"},
+	["military_master"] = {"rad_soldier_master"},
+	["killer_novice"] = {""},
+	["killer_experienced"] = {"mil_killer_respawn_3", "ros_killer_respawn_3"},
+	["killer_veteran"] = {"mil_killer_respawn_1", "mil_killer_respawn_2", "ros_killer_respawn_1", "ros_killer_respawn_2"},
+	["killer_master"] = {"mil_killer_respawn_4", "ros_killer_respawn_4"},
+	["monolith_novice"] = {""},
+	["monolith_experienced"] = {"pri_monolith_respawn_1", "rad_monolith_respawn_1"},
+	["monolith_veteran"] = {"pri_monolith_respawn_2", "rad_monolith_respawn_2"},
+	["monolith_master"] = {"mil_monolit_rush_respawn_1", "pri_monolith_respawn_3", "rad_monolith_respawn_3"},
+	["zombied_novice"] = {"rad_zombied_respawn_1", "yan_zombied_respawn_1", "amk_zombied_1"},
+	["zombied_experienced"] = {""},
+	["zombied_veteran"] = {"rad_zombied_respawn_2", "yan_zombied_respawn_2", "amk_zombied_2"},
+	["zombied_master"] = {"rad_zombied_respawn_3", "yan_zombied_respawn_3", "amk_zombied_3"},
+	["dolg_novice"] = {""},
+	["dolg_experienced"] = {"gar_dolg_respawn_1", "gar_dolg_respawn_2", "bar_dolg_respawn_1"},
+	["dolg_veteran"] = {"bar_dolg_respawn_2"},
+	["dolg_master"] = {"bar_dolg_respawn_3"},
+	["freedom_novice"] = {""},
+	["freedom_experienced"] = {"mil_freedom_respawn_2", "rad_freedom_respawn_2"},
+	["freedom_veteran"] = {"mil_freedom_respawn_1", "rad_freedom_respawn_1"},
+	["freedom_master"] = {"mil_freedom_respawn_3", "mil_freedom_respawn_sniper", "mil_freedom_barier_respawn_1", "rad_freedom_respawn_3"}
+}
+
+do_seen_monster_templates = {
+	{	enabled = true, text ="Только что около заброшенной фермы на Кордоне нашли окровавленый труп. Похоже на работу кровососа.",
+		spawn = {
+			{class = "bloodsucker_weak", count = 1, point = {-2.46, 2.58, 83.14}, lv = 273930 , gv = 85 }
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="Сегодня один сталкер клялся, что видел на заброшенной фабрике на Кордоне кучку зомбей. Неужели контролер поработал?",
+		spawn = {
+			{class = "m_controller_normal", count = 1, point = {119.81, -7.68, -17.08}, lv = 422772, gv = 115}
+		},
+		has_info = "esc_serious_talk, esc_petruha_die, esc_kill_bandits_quest_kill, esc_kill_bandits_quest_done, tutorial_wounded_give_info",
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="Ох, эти тушканчики! Заманали! Опять в лагерь новичков как дерьма набежало, так что кто боится грызунов, то пока к нам не суйтесь.",
+		spawn = {
+			{class = "tushkano_normal", count = 6, point = {-221.00, -19.93, -158.54}, lv =32809, gv =47}
+		},
+		has_info = "escape_lager_killers_die, escape_lager_complete, esc_fanat_die"
+	},
+	{	enabled = true, text ="На Кордоне на ферме сталкера порвала плоть, очевидцы говорят, что такой большой еще не видали.",
+		spawn = {
+			{class = "flesh_strong", count = 1, point = {2.66, 0.64, 256.43}, lv = 279730, gv = 183}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="Недалеко от лагеря на Кордоне под мостом видели псевдособаку. Всем кто туда направляется быть осторожными.",
+		spawn = {
+			{class = "pseudodog_strong", count = 1, point = {-64.17, -9.84, -49.40}, lv = 210981, gv = 77}
+		}
+	},
+	{	enabled = true, text ="На АТП забрел псевдогигант зараза и заблокировал проход к Свалке. Кто может, прошу, завалите эту тварь.",
+		spawn = {
+			{class = "gigant_normal", count = 1, point = {65.17, 7.49, 605.40}, lv = 354789, gv = 214}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="На Свалке в ангаре полтергейста видели. Не знаю, ошивается он там еще или уже пристрелили.",
+		spawn = {
+			{class = "m_poltergeist_normal_tele", count = 1, point = {-102.18, 0.36, 10.08}, lv = 110860, gv = 328 }
+		},
+		has_info = "garbage_meetstalker_end"
+	},
+	{	enabled = true, text ="На кладбище заброшенной техники на Свалке кровосос порвал группу бандитов. Всем быть осторожными.",
+		spawn = {
+			{class = "bloodsucker_weak", count = 1, point = {-132.87, -1.90, -206.22}, lv = 83306, gv = 269}
+		},
+		has_info = "gar_hellcar_help, gar_hellcar_reject"
+	},
+	{	enabled = true, text ="По направлению Темная Долина - Свалка, мигрировала нехилая стая тушканов.",
+		spawn = {
+			{class = "tushkano_normal", count = 4, point = {-130.66, 0.40, 61.06}, lv = 85650, gv = 337},
+			{class = "tushkano_normal", count = 4, point = {48.00, 0.78, 247.70}, lv = 221786, gv = 361},
+			{class = "tushkano_normal", count = 4, point = {66.41, 0.60, 149.61}, lv = 237605, gv = 364},
+			{class = "tushkano_normal", count = 4, point = {-120.22, 0.78, -68.54}, lv = 95415, gv = 301},
+			{class = "tushkano_normal", count = 4, point = {241.61, -1.73, -160.38}, lv = 364304, gv = 404},
+			{class = "tushkano_normal", count = 4, point = {78.50, 0.17, -120.77}, lv = 247696, gv = 397}		
+		}
+	},
+	{	enabled = true, text ="Около тоннеля с аномалиями на Свалке видели большущую псевдособаку.",
+		spawn = {
+			{class = "pseudodog_strong", count = 1, point = {-199.68, 8.30, 9.50}, lv = 30040, gv = 308}
+		}
+	},
+	{	enabled = true, text ="Еще одну псевдо-псину засекли, рядом с блокпостом Долга ошивается. Думаю долго она там не протянет.",
+		spawn = {
+			{class = "pseudodog_strong", count = 1, point = {44.60, 1.94, 168.79}, lv = 216572, gv = 358}
+		}
+	},
+	{	enabled = true, text ="Около ангара на Свалке засела плоть. Говорят огромная, так что будьте осторожны.",
+		spawn = {
+			{class = "flesh_strong", count = 1, point = {-162.42, 0.24, 77.08}, lv = 57627, gv = 338}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="Рядом с входом в катакомбы на Агропроме видели стаю плотей.",
+		spawn = {
+			{class = "flesh_weak", count = 5, point = {-81.93, 2.40, 41.44}, lv = 158982, gv = 662}
+		}
+	},
+	{	enabled = true, text ="На Агропроме на фабрике огненный полтергейст поджарил группу сталкеров.",
+		spawn = {
+			{class = "m_poltergeist_strong_flame", count = 1, point = {-21.78, 5.23, 8.43}, lv = 218746, gv = 485}
+		},
+		has_info = "agr_krot_task_complete, agr_find_gunslinger_cache_found, agr_krot_secret_info"
+	},
+	{	enabled = true, text ="Только что на просторах Агропрома видели какую-то тварь, похожую на кровососа.",
+		spawn = {
+			{class = "bloodsucker_strong", count = 1, point = {-79.20, 12.04, -113.22}, lv = 160200, gv = 698}
+		}
+	},
+	{	enabled = true, text ="На Агропроме около ржавого автобуса был замечен псевдогигант, сидел отдыхал зараза, по всей видимости издалека пришел.",
+		spawn = {
+			{class = "gigant_strong", count = 1, point = {159.31, 0.19, 28.29}, lv = 386144, gv = 584}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="Перехватил вот разговор военных из Агропрома. Короче вызывали подмогу, на их базу нехилая стая псов набросилась.",
+		spawn = {
+			{class = "dog_normal", count = 6, point = {-82.35, -1.02, -179.61}, lv = 157957, gv = 438}
+		}
+	},
+	{	enabled = true, text ="На южный блокпост возле Бара собаки опять напали.",
+		spawn = {
+			{class = "dog_weak", count = 3, point = {212.07, -0.01, -12.11}, lv = 51957, gv = 1263},
+			{class = "dog_weak", count = 3, point = {224.26, -0.01, 19.40}, lv = 56287, gv = 1260}
+		}
+	},
+	{	enabled = true, text ="Мне только что сообщили, что на территорию Бара занесло полтергейста. Сейчас там охота на него разгорается, если кто хочет принять участие спешите.",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count = 1, point = {135.78, -0.00, 67.75}, lv = 36843, gv = 1229}
+		},
+		reward = {from = "barmen", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="Поговаривают, что на окраинах Бара количество собачек увеличилось. Информация не точная, но на всякий случай все кто собрался в бар наберите побольше патронов.",
+		spawn = {
+			{class = "dog_normal", count = 3, point = {242.98, 5.21, -108.77}, lv = 62022, gv = 1172},
+			{class = "dog_normal", count = 3, point = {201.10, 2.99, -76.30}, lv = 47937, gv = 1270}
+		}
+	},
+	{	enabled = true, text ="Недалеко от болота в Темной Долине видели большую стаю разьяренных слепых псов, так что лучше обходите то место стороной.",
+		spawn = {
+			{class = "dog_normal", count = 8, point = {-88.50, 8.60, -185.95}, lv = 71893, gv = 859}
+		}
+	},
+	{	enabled = true, text ="Народ, видели как на болото в Темной Долине шла небольшая стайка плотей, так что будьте все там бдительны.",
+		spawn = {
+			{class = "flesh_normal", count = 5, point = {-12.01, -4.09, -285.53}, lv = 160032, gv = 853}
+		}
+	},
+	{	enabled = true, text ="Около заброшенной фермы в Темной Долине вышли на прогулку две больших стаи тушканчиков. Уже успели сожрать одну плоть.",
+		spawn = {
+			{class = "tushkano_normal", count = 10, point = {-109.07, 4.80, -352.66}, lv = 48964, gv = 844},
+			{class = "tushkano_normal", count = 10, point = {-87.99, 1.22, -286.67}, lv = 71749, gv = 849}
+		}
+	},
+	{	enabled = true, text ="Только что в Темной Долине на ферму прорвались три плоти и ранили несколько находившихся там сталкеров. Плотей отогнали, но они еще не обезврежены.",
+		spawn = {
+			{class = "flesh_strong", count = 3, point = {-100.27, 0.98, -511.05}, lv = 58317, gv = 833}
+		}
+	},
+	{	enabled = true, text ="На просторах Темной Долины появились кабанчики.",
+		spawn = {
+			{class = "boar_normal", count = 5, point = {-89.05, 6.12, -104.39}, lv = 71209, gv = 887}
+		}
+	},
+	{	enabled = true, text ="Просочилась инфа, будто где-то около базы бандитов в Темной Долине наперло снорков. Неужели правда?",
+		spawn = {
+			{class = "snork_strong", count = 4, point = {-74.59, -6.31, -41.15}, lv = 86856, gv = 892}
+		}
+	},
+	{	enabled = true, text ="Похоже, на базе бандитов в Темной Долине буйствует кровосос. Ну ниче, пусть не расслабляются.",
+		spawn = {
+			{class = "bloodsucker_strong", count = 1, point = {78.30, 0.02, -57.35}, lv = 270616, gv = 991}
+		}
+	},
+	{	enabled = true, text ="Только что, недалеко от болота в Темной Долине, видели как псевдогигант повалил двух кабанов. Зрелище не для слабонервных.",
+		spawn = {
+			{class = "gigant_strong", count = 1, point = {83.91, -2.95, -272.86}, lv = 277256, gv = 930}
+		}
+	},
+	{	enabled = true, text ="На Армейских Складах на хуторе псевдособаки утащили одного сталкера, ща наверное месиво начнется.",
+		spawn = {
+			{class = "pseudodog_strong", count = 3, point = {-194.27, -12.65, 65.62}, lv = 130834, gv = 1657}
+		}
+	},
+	{	enabled = true, text ="Рядом с бывшей остановкой на Армейских Складах присел на передышку псевдогигант.",
+		spawn = {
+			{class = "gigant_strong", count = 1, point = {-144.18, -21.13, 117.02}, lv = 175287, gv = 1660}
+		}
+	},
+	{	enabled = true, text ="Вчера ночью один сталкер видел, как в Деревню Кровосов мигрировало еще где-то два-три кровососа. Жуть!",
+		spawn = {
+			{class = "bloodsucker_normal", count = 2, point = {-216.25, -20.48, 245.60}, lv = 112657, gv = 1766},
+			{class = "bloodsucker_strong", count = 1, point = {-239.43, -22.05, 258.71}, lv = 93353, gv = 1785}
+		}
+	},
+	{	enabled = true, text ="С Радара на Армейские Склады просочилась стая диких псов. И откуда берется эта вся гадость?",
+		spawn = {
+			{class = "dog_strong", count = 6, point = {-83.88, -21.23, 291.85}, lv = 229864, gv = 1769}
+		}
+	},
+	{	enabled = true, text ="Большая стая плотей пронеслась по минному полю Свободы, половина подохли, а остальные так и ошиваются там на просторах.",
+		spawn = {
+			{class = "flesh_weak", count = 8, point = {70.91, -10.59, 233.36}, lv = 368619, gv = 1739}
+		}
+	},
+	{	enabled = true, text ="Сталкеры сегодня слышали на базе Свободы стрельбу. Наверное опять псы на базу просочились.",
+		spawn = {
+			{class = "dog_weak", count = 7, point = {-120.77, -8.47, -45.50}, lv = 195866, gv = 1621}
+		}
+	},
+	{	enabled = true, text ="На Армейских Складах на болоте были замечены снорки, количество мне не уточнили. Не попадитесь.",
+		spawn = {
+			{class = "snork_strong", count = 5, point = {117.43, -11.69, 162.30}, lv = 407556, gv = 1642}
+		}
+	},
+	{	enabled = true, text ="Поймал сообщение каких-то сталкеров с просьбой о помощи... кричали, что напоролись на химеру. Когда я наконец нашел их $where, они уже были мертвы. И знаете... их ведь не химера убила, точно говорю... они все в каких-то ожогах, как от Электры... в общем, осторожнее. Дрянь тут какая-то новая завелась, скорее всего.",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {2.56,1.24,-41.24}, lv = 177375 , gv = 1049 }
+		},
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Сталкеры! Несколько часов назад Долг понес тяжелые потери от неизвестных тварей. Всех, кто располагает информацией о мутациях, произошедших в существах Зоны после последнего выброса, просим помочь. Нападение произошло $where...",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {-175.68,-0.00,172.21}, lv = 31609 , gv = 1331 }
+		},
+		author = "ДОЛГ", icon = "dolg",
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Сапсан, наблюдаю перестрелку $where... группа сталкеров ведет бой с крупным мутантом... не разобрать... иду на снижение. Да, переключите канал на другую частоту, этот просматривается...",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {14.07,-3.63,7.17}, lv = 15238 , gv = 1877 }
+		},
+		author = "[источник неизвестен]", icon = "uniq",
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Долг сообщает о какой-то новой разновидности химер. У них сорвался рейд... $where шли на зачистку логова мутантов, и вдруг... в общем, отряд порвали за несколько секунд. И это точно не обычная химера... не может она... столько человек разом...",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {-164.50,-0.20,-201.21}, lv = 72576 , gv = 554 }
+		},
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Экологи говорят, что с химерами после выброса что-то не то... у них начались какие-то странные новые мутации... осторожнее. Да, если это кому-то поможет - некоторое время назад видел химеру $where. Бог знает, нормальная она, или нет...",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {-58.47,-12.51,-256.30}, lv = 17990 , gv = 1454 }
+		},
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Сталкеры! $where, по нашим данным, появилась... необычная тварь. Скорее всего, новая разновидность химеры, мутировавшей под воздействием последнего выброса. Будьте осторожны.",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {-16.08,-0.20,-1.09}, lv = 224157 , gv = 466 }
+		},
+		author = "Сахаров", icon = "ecolog",
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="...считаете, что в конечном счете, это может повлечь совершенно ненужные жертвы? Да бросьте. Сталкеры и без того постоянно гибнут от различных проявлений Зоны, а те, кому посчастливилось остаться в живых, предпочитают не интересоваться подробностями того, как гибнут их... коллеги. И что теперь? Не думаю, что появление какой-то новой твари $where вызовет серьезную реакцию со стороны сталкеров. Они к подобному привычны.",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {491.89,-46.11,-226.66}, lv = 162873 , gv = 2058 }
+		},
+		author = "[источник неизвестен]", icon = "uniq",		
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Информацию о появлении твари $where подтверждаю. Высылайте квад с тяжелым вооружением, мои люди здесь сделать ничего не смогут.",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {-97.14,-2.21,119.78}, lv = 18685 , gv = 2211}
+		},
+		author = "ДОЛГ", icon = "dolg",		
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="От черт... значит так, слушайте. $where я наткнулся на военный патруль. Выглядит, мягко говоря, не очень... это вообще сложно назвать патрулем. У них разве что кишки по деревьям не развесили. Только по форме и опознал... В общем, вот что. Во-первых, сюда могут прислать карательный рейд, или, того хуже, вертушку. Во-вторых, что меня волнует гораздо больше - здесь завелась какая-то новая тварь. Всё, что я знаю, так оперативно патрули рвать не способно.",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {136.10,-0.34,29.57}, lv = 333522 , gv = 913 }
+		},
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	},
+	{	enabled = true, text ="Наблюдаю $where электрохимеру. Только что эффектным фейерверком положила группу сталкеров. Так что, буде захочется здесь побродить - дважды подумайте. Развернуться и уйти - оно всяко лучше, чем лежать тут с дымящейся задницей, как эти бедняги.",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {62.06,-1.73,43.85}, lv = 174087, gv = 2223}
+		},
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	}
+--[[ 
+	{	enabled = true, text ="Всем, кто меня слышит! Мы были атакованы очередной волной зверья с Радара. Серьезнее всего пострадали от химеры, её даже убить не удалось - положила двоих наших, и ушла назад. Предполагаем, что вскоре вернется. Нужен человек с хорошей экипировкой, который сможет её наконец положить. И, еще... странная это была химера... хотя, хрен знает. Может, привиделось чего. В Зоне, оно бывает...",
+		spawn = {
+			{class = "electro_chimera", count = 1, point = {}, lv =  , gv =  }
+		},
+		reward = {from = "author", r_type="money", c_min = 30, c_max = 70}
+	}
+]]
+}
+
+do_spawn_templates = {
+	{	enabled = true, text ="появилась стая собак",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появилась стая слепых собак",
+		spawn = {
+			{class = "dog_weak", count_min = 4, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появилась стая бешеных собак",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появилась стая псевдособак",
+		spawn = {
+			{class = "pseudodog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появилась стая бешеных псевдособак",
+		spawn = {
+			{class = "pseudodog_weak", count_min = 2, count_max = 5},
+			{class = "pseudodog_normal", count_min = 2, count_max = 4},
+		}
+	},
+	{	enabled = true, text ="появилась огромная стая собак",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 4},
+			{class = "dog_normal", count_min = 2, count_max = 4},
+			{class = "dog_strong", count_min = 1, count_max = 4},
+			{class = "pseudodog_weak", count_min = 2, count_max = 4},
+			{class = "pseudodog_normal", count_min = 2, count_max = 4},
+			{class = "pseudodog_strong", count_min = 1, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="появилась огромная стая слепых собак",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 4},
+			{class = "dog_normal", count_min = 2, count_max = 4},
+			{class = "dog_strong", count_min = 1, count_max = 4},
+			{class = "pseudodog_weak", count_min = 2, count_max = 4},
+			{class = "pseudodog_normal", count_min = 2, count_max = 4},
+			{class = "pseudodog_strong", count_min = 1, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="появилась огромная стая бешеных собак",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 4},
+			{class = "dog_normal", count_min = 2, count_max = 4},
+			{class = "dog_strong", count_min = 1, count_max = 4},
+			{class = "pseudodog_weak", count_min = 2, count_max = 4},
+			{class = "pseudodog_normal", count_min = 2, count_max = 4},
+			{class = "pseudodog_strong", count_min = 1, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="появился контроллёр. Кто рядом, остерегайтесь!",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="появился контроллёр",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="видел много плотей",
+		spawn = {
+			{class = "flesh_weak", count_min = 1, count_max = 4},
+			{class = "flesh_normal", count_min = 1, count_max = 3},
+			{class = "flesh_strong", count_min = 1, count_max = 2}
+		}
+	},
+	{	enabled = true, text ="видел плоть",
+		spawn = {
+			{class = "flesh_strong", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="появилась стая кабанов",
+		spawn = {
+			{class = "boar_weak", count_min = 2, count_max = 3},
+			{class = "boar_normal", count_min = 1, count_max = 2}
+		}
+	},
+	{	enabled = true, text ="появилась стая бешеных кабанов",
+		spawn = {
+			{class = "boar_normal", count_min = 2, count_max = 4},
+			{class = "boar_strong", count_min = 1, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="видел пару кровососов",
+		spawn = {
+			{class = "bloodsucker_weak", count_min = 1, count_max = 1},
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="видел кровососа",
+		spawn = {
+			{class = "bloodsucker_strong", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="видел тушканов",
+		spawn = {
+			{class = "tushkano_normal", count_min = 2, count_max = 6}
+		}
+	},
+	{	enabled = true, text ="видел стаю тушкано, не суйтесь туда",
+		spawn = {
+			{class = "tushkano_normal", count_min = 5, count_max = 8}
+		}
+	},
+	{	enabled = true, text ="видел огромного тушканчика",
+		spawn = {
+			{class = "tushkano_normal", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="чуть снорк не задушил, еле отбился",
+		spawn = {
+			{class = "snork_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="встретил снорков. Еле ушел",
+		spawn = {
+			{class = "snork_normal", count_min = 2, count_max = 4}
+		}
+	},
+	{	enabled = true, text ="видел пару снорков",
+		spawn = {
+			{class = "snork_normal", count_min = 2, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="кажется, видел зомби. Возможно, поблизости контроллёр",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1},
+			{class = "zombie_normal", count_min = 0, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="смутно видел какую-то призрачную тварь, на кровососа не похожа. Дряни развелось...",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="видел иссохшийся, высосанный труп. Возможно, неподалеку логово кровососов",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 2},
+			{class = "stalker_novice", count_min = 1, count_max = 1, corpse = true}
+		}
+	},
+	{	enabled = true, text ="видел, как окровавленного сталкера что-то тащило по земле. Кровосос?",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1},
+			{class = "stalker_novice", count_min = 1, count_max = 1, corpse = true}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="видел стаю собак, тащили в кусты сталкера. Осторожнее там",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8},
+			{class = "stalker_novice", count_min = 1, count_max = 1, corpse = true}
+		}
+	},
+	{	enabled = true, text ="на моих глазах сталкера порвал снорк. Черт, сколько же дряни здесь...",
+		spawn = {
+			{class = "snork_weak", count_min = 1, count_max = 1},
+			{class = "stalker_experienced", count_min = 1, count_max = 1, corpse = true}
+		}
+	},
+	{	enabled = true, text ="вояки начали зачистку",
+		spawn = {
+			{class = "military_veteran", count_min = 2, count_max = 4},
+			{class = "military_experienced", count_min = 2, count_max = 5}
+		}
+	},
+	{	enabled = true, text ="вояки начали зачищать местность. Не суйтесь туда",
+		spawn = {
+			{class = "military_veteran", count_min = 2, count_max = 4},
+			{class = "military_experienced", count_min = 2, count_max = 5}
+		}
+	},
+	{	enabled = true, text ="видел развороченный труп. Подойти поближе поостерегся, возможно, там аномалия",
+		spawn = {
+			{class = "stalker_experienced", count_min = 1, count_max = 1, corpse = true}
+		}
+	},
+	{	enabled = true, text ="была перестрелка с бандитами",
+		spawn = {
+			{class = "bandit_novice", count_min = 1, count_max = 4},
+			{class = "bandit_novice", count_min = 1, count_max = 2, corpse = true}
+		}
+	},
+	{	enabled = true, text ="была волна мутантов, еле отбились. Двоих наших убили",
+		spawn = {
+			{class = "stalker_novice", count_min = 1, count_max = 1, corpse = true},
+			{class = "stalker_experienced", count_min = 1, count_max = 1, corpse = true}
+		}
+	},
+	{	enabled = true, text ="была перестрелка с бандитами, всех положили",
+		spawn = {
+			{class = "bandit_novice", count_min = 1, count_max = 2, corpse = true},
+			{class = "bandit_experienced", count_min = 1, count_max = 2, corpse = true}
+		}
+	},
+	{	enabled = true, text ="напоролись на военный патруль, пришлось всех положить. Соваться сюда не советую, наверняка рейд теперь будет",
+		spawn = {
+			{class = "military_experienced", count_min = 2, count_max = 4, corpse = true},
+			{class = "military_veteran", count_min = 2, count_max = 3, corpse = true}
+		}
+	},
+	{	enabled = true, text ="попали на военный патруль. Непонятливые оказались, пришлось их перестрелять. Не советую там появляться, скорее всего, будет рейд",
+		spawn = {
+			{class = "military_experienced", count_min = 2, count_max = 4, corpse = true},
+			{class = "military_veteran", count_min = 2, count_max = 3, corpse = true}
+		}
+	},
+	{	enabled = true, text ="cлышал переговоры военных, у них планируется какая-то операция",
+		spawn = {
+			{class = "military_experienced", count_min = 2, count_max = 4},
+			{class = "military_veteran", count_min = 2, count_max = 3}
+		}
+	},
+	{	enabled = true, text ="появилась стая собак",
+		spawn = {
+			{class = "dog_weak", count_min = 3, count_max = 7}
+		}
+	},
+	{	enabled = true, text ="появилась стая слепых псов",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 8}
+		}
+	},
+	{	enabled = true, text ="напоролся на стаю собак! Опять сюда вернулись, твари...",
+		spawn = {
+			{class = "dog_weak", count_min = 3, count_max = 6}
+		}
+	},
+	{	enabled = true, text ="снова собаки завелись. Нехорошо",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 4}
+		}
+	},
+	{	enabled = true, text ="опять друзей человека развелось",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 6}
+		}
+	},
+	{	enabled = true, text ="до черта слепых псов пришло. И уходить, видимо, не собираются",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появилась псевдособака",
+		spawn = {
+			{class = "pseudodog_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="появилась большая стая собак",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text = "появилась большая стая слепых собак",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появилась большая стая слепых псов",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="развелось до черта собак",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="завелась стая собак. Снова, мать их",
+		spawn = {
+			{class = "dog_weak", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="появились собаки",
+		spawn = {
+			{class = "dog_weak", count_min = 2, count_max = 5}
+		}
+	},	
+	{	enabled = true, text ="завелись собаки",
+		spawn = {
+			{class = "dog_weak", count_min = 3, count_max = 6}
+		}
+	},		
+	{	enabled = true, text ="собак нерезанных - до черта. Перебейте их, благодарен буду",
+		spawn = {
+			{class = "dog_weak", count_min = 3, count_max = 8}
+		}
+	},		
+	{	enabled = true, text ="появилась псевдособака",
+		spawn = {
+			{class = "pseudodog_normal", count_min = 1, count_max = 1}
+		}
+	},		
+	{	enabled = true, text ="заметил псевдособаку",
+		spawn = {
+			{class = "pseudodog_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="наткнулся на псевдособаку, еле ноги унес!",
+		spawn = {
+			{class = "pseudodog_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="с псевдособакой повстречался. Тварь",
+		spawn = {
+			{class = "pseudodog_weak", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="появился контролер",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="наблюдаю контроллёра. Товарищам без соответствующей экипировки советую обходить это место за километр",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},	
+	{	enabled = true, text ="встретился контроллёр, падлюка. Кто рядом, остерегайтесь!",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},	
+	{	enabled = true, text ="видел контроллёра, совсем рядом. Ммать, до сих пор голова чугунная...",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},	
+	{	enabled = true, text ="появился контроллёр. Сволочь... кто поможет от него избавиться, благодарен буду",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},	
+	{	enabled = true, text ="заметил контроллёра. А вот это - уже серьезно. 'Долг', вы где? Это, знаете ли, не стая собак, могли бы и пошевелиться",
+		spawn = {
+			{class = "m_controller_normal", count_min = 1, count_max = 1}
+		}, 
+		reaction = "dolg",
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},	
+	{	enabled = true, text ="видел много плотей",
+		spawn = {
+			{class = "flesh_weak", count_min = 2, count_max = 4}
+		}
+	},	
+	{	enabled = true, text ="видел плоть",
+		spawn = {
+			{class = "flesh_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="заметил пару плотей",
+		spawn = {
+			{class = "flesh_weak", count_min = 2, count_max = 3}
+		}
+	},	
+	{	enabled = true, text ="завелись плоти. Ммать, вот ведь уродины. В который раз вижу, и всё равно поражаюсь",
+		spawn = {
+			{class = "flesh_normal", count_min = 2, count_max = 4}
+		}
+	},	
+	{	enabled = true, text ="появилась стая кабанов",
+		spawn = {
+			{class = "boar_weak", count_min = 1, count_max = 2},
+			{class = "boar_normal", count_min = 1, count_max = 2}
+		}
+	},	
+	{	enabled = true, text ="завелись кабаны, так что осторожнее там",
+		spawn = {
+			{class = "boar_weak", count_min = 1, count_max = 2},
+			{class = "boar_normal", count_min = 1, count_max = 2}
+		}
+	},	
+	{	enabled = true, text ="кабана видел. Внимательнее там, а то мало ли что",
+		spawn = {
+			{class = "boar_strong", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="заметил кабана",
+		spawn = {
+			{class = "boar_strong", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="видел кабана. Возможно, поблизости есть еще несколько, так что осторожнее",
+		spawn = {
+			{class = "boar_strong", count_min = 1, count_max = 1},
+			{class = "boar_normal", count_min = 1, count_max = 3}
+		}
+	},	
+	{	enabled = true, text ="пробежали кабаны",
+		spawn = {
+			{class = "boar_normal", count_min = 2, count_max = 3}
+		}
+	},	
+	{	enabled = true, text ="появился кабан",
+		spawn = {
+			{class = "boar_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="видел пару кровососов",
+		spawn = {
+			{class = "bloodsucker_weak", count_min = 1, count_max = 1},
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="видел кровососа",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="заметил кровососа",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="наблюдаю кровососа",
+		spawn = {
+			{class = "bloodsucker_weak", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="с кровососом повстречался. Блин... поздно его заметил, он уже в метре от меня был, когда я на звук развернулся. Высадил в него обойму, большей частью мимо ушло, конечно, нервы всё-таки, но его спугнул. Затаился, гад, где-то поблизости. Осторожнее там",
+		spawn = {
+			{class = "bloodsucker_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},	
+	{	enabled = true, text ="заметил кровососа. Над землей склонился и кого-то методично жрал... Ммать. Еле ноги унес",
+		spawn = {
+			{class = "bloodsucker_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},	
+	{	enabled = true, text ="кровососы завелись, мать их за ногу! Осторожней там",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 2},
+		}
+	},	
+	{	enabled = true, text ="кровосос появился",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="появился кровосос, гадина",
+		spawn = {
+			{class = "bloodsucker_normal", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},	
+	{	enabled = true, text ="обьявился наш бородатый друг. Кровосос, угу",
+		spawn = {
+			{class = "bloodsucker_weak", count_min = 1, count_max = 1}
+		}
+	},	
+	{	enabled = true, text ="тушканов заметил",
+		spawn = {
+			{class = "tushkano_normal", count_min = 2, count_max = 5}
+		}
+	},	
+	{	enabled = true, text ="видел стаю тушканов",
+		spawn = {
+			{class = "tushkano_normal", count_min = 3, count_max = 7}
+		}
+	},	
+	{	enabled = true, text ="завелись тушканы",
+		spawn = {
+			{class = "tushkano_normal", count_min = 2, count_max = 5}
+		}
+	},	
+	{	enabled = true, text ="обнаружил стаю тушканов. Ммать, тут их, как собак нерезаных...",
+		spawn = {
+			{class = "tushkano_normal", count_min = 5, count_max = 8}
+		}
+	},	
+	{	enabled = true, text ="наблюдаю стаю тушканов",
+		spawn = {
+			{class = "tushkano_normal", count_min = 4, count_max = 7}
+		}
+	},
+	{	enabled = true, text ="появились тушканы. Целая стая",
+		spawn = {
+			{class = "tushkano_normal", count_min = 5, count_max = 8}
+		}
+	},
+	{	enabled = true, text ="появился полтергейст",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="завелся полтергейст",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="наблюдаю что-то вроде шаровой молнии, возможно, полтергейст",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="творится какая-то хрень, возможно, поблизости полтергейст",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 2}
+		}
+	},
+	{	enabled = true, text ="видел полтергейста. Точно не уверен, но скорее всего, это он",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="мне чуть кирпичом по затылку не заехали. Причем кирпич летающий какой-то, ака бумеранг. Думаю, полтергейст где-то рядом, сволочь такая",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}		
+	},
+	{	enabled = true, text ="мусор левитирует. Возможно, полтергейст завелся, осторожнее там",
+		spawn = {
+			{class = "m_poltergeist_tele_outdoor", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="вижу мертвяков.",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 4}
+		}
+	},
+	{	enabled = true, text ="видел мертвяков. Выглядят не очень. Все сгнившие, грустные такие. Кто есть рядом, пристрелите бедолаг.",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 5}
+		}
+	},
+	{	enabled = true, text ="наблюдаю стадо зомби.",
+		spawn = {
+			{class = "zombie_weak", count_min = 3, count_max = 6}
+		}
+	},
+	{	enabled = true, text ="наблюдаю мертвяков. Еле ноги переставляют.",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 5}
+		}
+	},
+	{	enabled = true, text ="видел стадо ожившего гнилья. Кто есть рядом - пристрелите.",
+		spawn = {
+			{class = "zombie_weak", count_min = 3, count_max = 6}
+		}
+	},
+	{	enabled = true, text ="мертвяки опять появились. Куда 'Долг' смотрит?",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 4}
+		}
+	},
+	{	enabled = true, text ="зомбей развелось... пристрелите их уже, кто нибудь.",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 6}
+		}
+	},
+	{	enabled = true, text ="вижу зомби. Волочатся куда-то.",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 5}
+		}
+	},
+	{	enabled = true, text ="видел стадо ожившего гнилья. Кто есть рядом - пристрелите, если патронов не жалко на эту мерзость...",
+		spawn = {
+			{class = "zombie_weak", count_min = 3, count_max = 8}
+		}
+	},
+	{	enabled = true, text ="идут зомби.",
+		spawn = {
+			{class = "zombie_weak", count_min = 2, count_max = 5}
+		}
+	},
+	{	enabled = true, text ="бюрера видел.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="наблюдаю какую-то тварь... точно не человек, в балахоне, низкого роста... кто рядом - осторожнее. Я таких раньше не видел.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="видел бюрера. Ну и образина, скажу я вам...",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="бюрер появился.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="какой-то уродец бродит... в балахоне, низенький... урод страшный, хуже Семецкого. Кто рядом - пристрелите болезного.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="бюрер пришел, ммать... лучше не суйтесь, эта тварь поопаснее кровососа будет...",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="наблюдаю бюрера.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		}
+	},
+	{	enabled = true, text ="появился бюрер. Советую обходить это место стороной.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="появился бюрер. Тварь еще та, лучше не суйтесь.",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="бюрера вижу. Ммать, куда 'Долг' смотрит?!",
+		spawn = {
+			{class = "burer_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+
+	{	enabled = true, text ="химеру вижу! Валите оттуда все!",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="химера появилась! Кто рядом - делайте ноги. Эту тварь убить почти невозможно.",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="появилась какая-то тварь! Ммать... она на моих глазах двоих сталкеров положила!...",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="наблюдаю химеру. Нужны люди с чем-нибудь тяжелым. Приложите её.",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="наблюдаю химеру.",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="появилась химера. Какого черта она здесь делает?!",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="вижу химеру.",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="химера появилась.",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	},
+	{	enabled = true, text ="химеру вижу. Кто окажется рядом - я вам не завидую.",
+		spawn = {
+			{class = "chimera_weak", count_min = 1, count_max = 1}
+		},
+		reward = {from = "author", r_type="money", c_min = 10, c_max = 50}
+	}
+	
+--[[
+	{	enabled = true, text ="",
+		spawn = {
+			{class = "chimera_weak", count_min = 5, count_max = 8}
+		}
+	},
+]]	
+}
+--[[
+]]
+
+
+--Список точек для спавна по уровням
+spawn_points = {
+--l01_Escape
+{ x_pos = -243.80, y_pos = 	-7.61, 	z_pos = 	-57.24, level_vid = 	13281, 	game_vid = 	66 },
+{ x_pos = -199.94, y_pos = 	-3.73, 	z_pos = 	-9.78, 	level_vid = 	52499, 	game_vid = 	69 },
+{ x_pos = -36.61,  y_pos = 	-18.60, z_pos = 	-178.67, level_vid = 	241470, game_vid = 	108 },
+{ x_pos = 180.30,  y_pos = 	10.65, 	z_pos = 	70.44, 	level_vid = 	481849, game_vid = 	155 },
+{ x_pos = 314.60,  y_pos = 	11.80, 	z_pos = 	183.46, level_vid = 	572504, game_vid = 	146 },
+{ x_pos = 201.84,  y_pos = 	16.69, 	z_pos = 	220.49, level_vid = 	498188, game_vid = 	248 },
+{ x_pos = 243.34,  y_pos = 	0.99, 	z_pos = 	322.73, level_vid = 	527669, game_vid = 	245 },
+{ x_pos = 104.06,  y_pos = 	1.97, 	z_pos = 	530.24, level_vid = 	405339, game_vid = 	218 },
+{ x_pos = 50.04,   y_pos = 	12.33, 	z_pos = 	638.89, level_vid = 	334633, game_vid = 	210 },
+--l02_garbage
+{ x_pos = 95.28,  y_pos = 	1.36, 	z_pos = 	-234.11, level_vid = 	261839, game_vid = 	409 },
+{ x_pos = 153.61, y_pos = 	-1.07, 	z_pos = 	-176.66, level_vid = 	307710, game_vid = 	406 },
+{ x_pos = 204.65, y_pos = 	-0.81, 	z_pos = 	-33.56,  level_vid = 	345986, game_vid = 	388 },
+{ x_pos = 164.46, y_pos = 	-4.27, 	z_pos = 	109.61,  level_vid = 	317547, game_vid = 	376 },
+{ x_pos = 234.42, y_pos = 	-2.09, 	z_pos = 	184.28,  level_vid = 	361332, game_vid = 	381 },
+{ x_pos = 144.73, y_pos = 	-3.63, 	z_pos = 	143.16,  level_vid = 	301763, game_vid = 	375 },
+--l03_agroprom
+{ x_pos = 191.77, y_pos = 	20.09, 	z_pos = 	91.38,  level_vid = 	403943, game_vid = 	502 },
+{ x_pos = 164.57, y_pos = 	9.50, 	z_pos = 	-48.50, level_vid = 	388976, game_vid = 	420 },
+{ x_pos = 125.68, y_pos = 	7.34, 	z_pos = 	142.46, level_vid = 	359611, game_vid = 	578 },
+{ x_pos = 39.51, y_pos = 	2.73, 	z_pos = 	-125.68, level_vid = 	277918, game_vid = 	428 },
+{ x_pos = -137.33, y_pos = 	16.21, 	z_pos = 	185.14,  level_vid = 	102240, game_vid = 	552 },
+{ x_pos = 79.99, y_pos = 	-0.62, 	z_pos = 	-243.10, level_vid = 	314814, game_vid = 	433 },
+--l04_darkvalley
+{ x_pos = -6.50, y_pos = 	7.02, 	z_pos = 	-170.50, level_vid = 	166538, game_vid = 	823 },
+{ x_pos = -29.41, y_pos = 	-5.58, 	z_pos = 	-1.03,  level_vid = 	140430, game_vid = 	998 },
+{ x_pos = -29.48, y_pos = 	-5.72, 	z_pos = 	-3.71,  level_vid = 	140422, game_vid = 	998 },
+{ x_pos =  -29.44, y_pos = 	-6.19, 	z_pos = 	-12.76,  level_vid = 	140401, game_vid = 	998 },
+{ x_pos =  -7.96, y_pos = 	-6.59, 	z_pos = 	-38.59,  level_vid = 	140394, game_vid = 	998 },
+{ x_pos = 84.43, y_pos = 	-0.91, 	z_pos = 	75.31,   level_vid = 	278519, game_vid = 	907 },
+{ x_pos = 165.40, y_pos = 	0.90, 	z_pos = 	-172.43, level_vid = 	365811, game_vid = 	924 },
+{ x_pos = 137.98, y_pos = 	12.00, 	z_pos = 	-355.53, level_vid = 	335405, game_vid = 	937 },
+{ x_pos = 139.22, y_pos = 	4.22, 	z_pos = 	-454.11, level_vid = 	336819, game_vid = 	941 },
+{ x_pos = -113.48, y_pos = 	3.74, 	z_pos = 	-366.85, level_vid = 	44611, game_vid = 	844 },
+{ x_pos = -113.48, y_pos = 	7.50, 	z_pos = 	-99.68,  level_vid = 	44963, game_vid = 	887 },
+--l05_bar
+{ x_pos = 243.49, y_pos = 	0.13, 	z_pos = 	-52.90,  level_vid = 	62243, game_vid = 	1267 },
+{ x_pos = 30.99, y_pos = 	-0.00, 	z_pos = 	192.49,  level_vid = 	20071, game_vid = 	1242 },
+{ x_pos = 228.88, y_pos = 	2.58, 	z_pos = 	-145.24, level_vid = 	58132, game_vid = 	1281 },
+--l06_rostok
+{ x_pos =  -30.59, y_pos = 	-0.00, 	z_pos = 	126.37, level_vid = 	62682, game_vid = 	1418 },
+{ x_pos = -165.79, y_pos = 	-0.00, 	z_pos = 	146.82, level_vid = 	33953, game_vid = 	1325 },
+{ x_pos = -254.38, y_pos = 	-5.89, 	z_pos = 	88.77,  level_vid = 	8335, game_vid = 	1382 },
+{ x_pos = -253.23, y_pos = 	-5.89, 	z_pos = 	87.55,  level_vid = 	8568, game_vid = 	1382 },
+{ x_pos = -258.96, y_pos = 	-0.00, 	z_pos = 	118.13, level_vid = 	6967, game_vid = 	1357 },
+{ x_pos = -220.99, y_pos = 	-2.10, 	z_pos = 	74.25,  level_vid = 	21561, game_vid = 	1374 },
+{ x_pos = -217.68, y_pos = 	-0.00, 	z_pos = 	34.59,  level_vid = 	22570, game_vid = 	1386 },
+--l07_military
+{ x_pos = 26.13, y_pos = 	-14.72, 	z_pos = 	210.60,  level_vid = 	331592, game_vid = 	1704 },
+{ x_pos = -299.37, y_pos = 	-22.19, 	z_pos = 	291.43,  level_vid = 	43406, game_vid = 	1833 },
+{ x_pos = -326.21, y_pos = 	-22.79, 	z_pos = 	270.15,  level_vid = 	22339, game_vid = 	1834 },
+{ x_pos = -334.28, y_pos = 	-22.34, 	z_pos = 	225.66,  level_vid = 	16470, game_vid = 	1839 },
+{ x_pos = -144.69, y_pos = 	-4.79, 		z_pos = 	222.08,  level_vid = 	174770, game_vid = 	1750 },
+{ x_pos = -140.69, y_pos = 	-21.13, 	z_pos = 	130.64,  level_vid = 	178487, game_vid = 	1675 },
+--l08_yantar
+{ x_pos = 102.96, y_pos = 	-9.33, 	z_pos = 	-242.40, level_vid = 	93463, game_vid = 	1473 },
+{ x_pos = 113.73, y_pos = 	0.56, 	z_pos = 	63.37,   level_vid = 	100678, game_vid = 	1520 },
+{ x_pos = 30.48, y_pos = 	0.36, 	z_pos = 	-63.10,  level_vid = 	54491, game_vid = 	1505 },
+{ x_pos = 26.25, y_pos = 	0.09, 	z_pos = 	-8.12,   level_vid = 	51866, game_vid = 	1507 }
+}
+

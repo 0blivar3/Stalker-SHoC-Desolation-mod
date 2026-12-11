@@ -1,3 +1,43 @@
+-- // OGSE offline_news
+local off_timer = time_global()
+local random_death_news_delta = 5						-- [OGSE\gamedata\config\tuning\ogse_config.ltx]
+
+function news_update()									-- вызов через actor_binder:update
+	if time_global() > off_timer then
+		amk_news_main.check_news()
+		off_timer = off_timer + random_death_news_delta * 1000
+	end
+end
+-- // OGSE offline_news
+
+-- + added by XiaNi for artefact pickup stats
+local artefact_clsid = {    [clsid.art_bast_artefact] = true,
+                            [clsid.art_black_drops] = true,
+                            [clsid.art_dummy] = true,
+                            [clsid.art_electric_ball] = true,
+                            [clsid.art_faded_ball] = true,
+                            [clsid.art_galantine] = true,
+                            [clsid.art_gravi] = true,
+                            [clsid.art_gravi_black] = true,
+                            [clsid.art_mercury_ball] = true,
+                            [clsid.art_needles] = true,
+                            [clsid.art_rusty_hair] = true,
+                            [clsid.art_thorn] = true,
+                            [clsid.art_zuda] = true,
+                            [clsid.artefact] = true,
+                            [clsid.artefact_s] = true
+                    }
+local found_artefact_ids = {}
+-- - added by XiaNi for artefact pickup stats
+
+
+-- + offline_alife (1/3)
+local timer_alife_showed = 0
+-- как часто будут происходить обновления оффлайн алайфа в игровых минутах
+-- чем меньше число тем больше событий будет происходить в оффлайне, и может стать больше тормозов
+local timer_alife_freq = 2	-- 5
+-- - offline_alife (1/3)
+
 function init    (obj)
 	xr_motivator.AddToMotivator(obj)
 end
@@ -17,6 +57,9 @@ lasthealth  = 0
 lasttime	= 0
 post_process = 0
 local weapon_hide = false
+
+-- this is set true if tick update is needed (TM loss_workaround, ammo_fix, etc.)
+nv_need_update = false
 ----------------------------------------------------------------------------------------------------------------------
 class "actor_binder" (object_binder)
 ----------------------------------------------------------------------------------------------------------------------
@@ -54,6 +97,18 @@ function actor_binder:net_spawn(data)
 
 	--' Загружаем настройки дропа
 	death_manager.init_drop_settings()
+	sleep_mod.uptabc("load")
+	
+	-- + offline_alife (2/3)
+    if db.storage[db.actor:id()].pstor == nil then
+        db.storage[db.actor:id()].pstor = {}
+    end
+
+    amk_offline_alife.init()
+    amk_news_main.init()
+    amk_offline_alife.update_npc_tables()
+    amk_tools.g_start_timer("show_news",0,0,10)
+    -- - offline_alife (2/3)
 
 	return true
 end
@@ -179,11 +234,14 @@ end
 function actor_binder:on_item_take (obj)
     level_tasks.proceed(self.object)
     --game_stats.update_take_item (obj, self.object)
+	take_item_sounds.take_items(obj)
 end
 ----------------------------------------------------------------------------------------------------------------------
 function actor_binder:on_item_drop (obj)
     level_tasks.proceed(self.object)
     --game_stats.update_drop_item (obj, self.object)
+	take_item_sounds.take_items(obj)
+	sleep_mod.uptabc(obj)
 end
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -213,6 +271,8 @@ end
 ----------------------------------------------------------------------------------------------------------------------
 function actor_binder:update(delta)
 	object_binder.update(self, delta)
+	
+	news_update()
 
 	-- DEBUG slowdown
 --	slowdown.update()
@@ -333,8 +393,27 @@ function actor_binder:update(delta)
 
 		level_tasks.add_lchanger_location()
 
-		self.bCheckStart = false		
-	end		
+		self.bCheckStart = false
+		sleep_mod.uptabc("abc")
+	end
+
+
+    -- + offline_alife (3/3)
+    if not timer_trigger then 
+        timer_trigger=game.time() 
+    end
+    if timer_trigger<=game.time() then
+        timer_trigger=game.time()+1000
+        amk_tools.check_timers()
+    end
+    
+    amk_offline_alife.update()
+    local gtime = amk_offline_alife.game_minutes()
+    if (gtime - timer_alife_showed > timer_alife_freq) then
+        amk_offline_alife.offline_alife()
+        timer_alife_showed = amk_offline_alife.game_minutes()
+    end
+    -- - offline_alife (3/3)
 end
 ----------------------------------------------------------------------------------------------------------------------
 function actor_binder:save(packet)

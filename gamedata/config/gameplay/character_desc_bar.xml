@@ -207,7 +207,7 @@
 	</specific_character>
 
 	<specific_character id="bar_stalker_dolg_1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask_1</icon>
 		<map_icon x="0" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -1003,7 +1003,7 @@
 
 <!---------------------------DOLG REGULAR----------------------->
 	<specific_character id="bar_dolg_regular_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -1023,9 +1023,9 @@
 
 		<supplies>
 			[spawn] \n
-			wpn_walther \n
-			ammo_9x19_fmj \n
-			wpn_abakan \n
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
 			ammo_5.45x39_fmj \n
 			device_torch \n			
 #include "gameplay\character_items.xml"\n
@@ -1039,7 +1039,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_regular_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_balon_8</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -1048,8 +1048,8 @@
 		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
 		<money min="600" max="2000" infinitive="0"></money>
 		
-		<rank>311</rank>
-		<reputation>20</reputation>
+		<rank>411</rank>
+		<reputation>70</reputation>
 
 		<visual>actors\dolg\stalker_do_balon_8</visual>
 		<snd_config>characters_voice\human_01\dolg\</snd_config>
@@ -1072,7 +1072,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_regular_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask_1</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_regular_bio</bio>
@@ -1091,7 +1091,7 @@
 			[spawn] \n
 			wpn_walther \n
 			ammo_9x19_fmj \n
-			wpn_abakan \n
+			wpn_ak74 \n
 			ammo_5.45x39_fmj \n
 			device_torch \n
 #include "gameplay\character_items.xml" \n			
@@ -1106,7 +1106,7 @@
 
 <!---------------------------DOLG SNIPER---------------------->
 	<specific_character id="bar_dolg_sniper_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_balon_8</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_sniper_bio</bio>
@@ -1138,7 +1138,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_sniper_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask_1</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_sniper_bio</bio>
@@ -1170,7 +1170,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_sniper_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_mask</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_sniper_bio</bio>
@@ -1203,7 +1203,7 @@
 
 <!---------------------------DOLG SPECNAZ---------------------->
 	<specific_character id="bar_dolg_veteran_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_nauchniy</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -1220,10 +1220,10 @@
 		<crouch_type>0</crouch_type>
 		<supplies>
 			[spawn] \n
-			wpn_walther \n
-			ammo_9x19_fmj \n
-			wpn_groza \n
-			ammo_9x39_ap \n	
+			wpn_fort \n
+			ammo_9x18_fmj \n
+			wpn_ak74 \n
+			ammo_5.45x39_ap \n	
 #include "gameplay\character_items.xml"	\n
 #include "gameplay\character_food.xml" \n
 #include "gameplay\character_drugs.xml"
@@ -1235,7 +1235,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_veteran_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_lieutenant</name>
 		<icon>ui_npc_u_stalker_do_antigas</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -1245,7 +1245,7 @@
 		<money min="2000" max="5000" infinitive="0"></money>
 
 		<rank>624</rank>
-		<reputation>40</reputation>
+		<reputation>120</reputation>
 
 		<visual>actors\dolg\stalker_do_antigas</visual>
 		<snd_config>characters_voice\human_03\dolg\</snd_config>
@@ -1267,7 +1267,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_veteran_default3" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_lieutenant</name>
 		<icon>ui_npc_u_stalker_do_nauchniy</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -1301,7 +1301,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_veteran_default4" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_sergeant</name>
 		<icon>ui_npc_u_stalker_do_antigas</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_veteran_bio</bio>
@@ -1320,8 +1320,40 @@
 			[spawn] \n
 			wpn_walther \n
 			ammo_9x19_fmj \n
-			wpn_groza \n
-			ammo_9x39_ap \n	
+			wpn_abakan \n
+			ammo_5.45x39_fmj \n	
+#include "gameplay\character_items.xml" \n	
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>		
+
+#include "gameplay\character_criticals_6.xml"			
+#include "gameplay\character_dialogs.xml"
+		
+	</specific_character>
+	
+	<specific_character id="bar_dolg_veteran_default5" team_default = "1">
+		<name>GENERATE_NAME_lieutenant</name>
+		<icon>ui_npc_u_stalker_do_antigas</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_veteran_bio</bio>
+
+		<class>bar_Dolg_specnaz</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		<money min="2000" max="5000" infinitive="0"></money>
+
+		<rank>712</rank>
+		<reputation>115</reputation>
+
+		<visual>actors\dolg\stalker_do_antigas</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_fmj \n
+			wpn_spas12 \n
+			ammo_12x76_zhekan \n	
 #include "gameplay\character_items.xml" \n	
 #include "gameplay\character_food.xml" \n
 #include "gameplay\character_drugs.xml"
@@ -1334,7 +1366,7 @@
 	
 <!---------------------------DOLG MASTER----------------------->
 	<specific_character id="bar_dolg_master_default1" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_captain</name>
 		<icon>ui_npc_u_stalker_do_exoskeleton</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_master_bio</bio>
@@ -1366,7 +1398,7 @@
 	</specific_character>
 
 	<specific_character id="bar_dolg_master_default2" team_default = "1">
-		<name>GENERATE_NAME_stalker</name>
+		<name>GENERATE_NAME_captain</name>
 		<icon>ui_npc_u_stalker_do_nauchniy</icon>
 		<map_icon x="4" y="0"></map_icon>
 		<bio>sim_dolg_master_bio</bio>
@@ -1394,6 +1426,70 @@
 		</supplies>	
 
 #include "gameplay\character_criticals_6.xml"
+#include "gameplay\character_dialogs.xml"
+
+	</specific_character>
+	
+	<specific_character id="bar_dolg_master_default3" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_do_exoskeleton</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_master_bio</bio>
+
+		<class>bar_Dolg_master</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		<money min="2000" max="5000" infinitive="0"></money>
+		
+		<rank>881</rank>
+		<reputation>106</reputation>
+
+		<visual>actors\dolg\stalker_do_exoskeleton</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_walther \n
+			ammo_9x19_pbp \n		
+			wpn_abakan = 1, scope \n
+			ammo_5.45x39_ap = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>			
+
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+
+	</specific_character>
+	
+	<specific_character id="bar_dolg_master_default4" team_default = "1">
+		<name>GENERATE_NAME_captain</name>
+		<icon>ui_npc_u_stalker_do_exoskeleton</icon>
+		<map_icon x="4" y="0"></map_icon>
+		<bio>sim_dolg_master_bio</bio>
+
+		<class>bar_Dolg_master</class>
+		<community>dolg</community> <terrain_sect>stalker_dolg_terrain</terrain_sect>
+		<money min="2000" max="5000" infinitive="0"></money>
+		
+		<rank>854</rank>
+		<reputation>100</reputation>
+
+		<visual>actors\dolg\stalker_do_exoskeleton</visual>
+		<snd_config>characters_voice\human_03\dolg\</snd_config>
+		<crouch_type>0</crouch_type>
+		<supplies>
+			[spawn] \n
+			wpn_sig220 \n
+			ammo_11.43x23_fmj \n		
+			wpn_spas12 \n
+			ammo_12x70_buck = 1 \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>			
+
+#include "gameplay\character_criticals_2.xml"
 #include "gameplay\character_dialogs.xml"
 
 	</specific_character>
@@ -1942,7 +2038,7 @@
 		<reputation>0</reputation>
 
 		<visual>actors\neytral\stalker_neytral_hood_8</visual>
-		<snd_config>characters_voice\human_03\stalker\</snd_config>
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
 		<crouch_type>0</crouch_type>
 		<supplies>
 			[spawn] \n
