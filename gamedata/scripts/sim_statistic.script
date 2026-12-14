@@ -11,12 +11,8 @@ local function get_npc_type(npc)
 
 	if cls == clsid.script_stalker then
 		community = npc:community()
-	else
-		-- xr_statistic is provided by the game's statistic scripts.
-		-- Keep the statistic usable if a custom monster class is missing.
-		if xr_statistic ~= nil and xr_statistic.monster_classes ~= nil then
-			community = xr_statistic.monster_classes[cls]
-		end
+	elseif xr_statistic ~= nil and xr_statistic.monster_classes ~= nil then
+		community = xr_statistic.monster_classes[cls]
 	end
 
 	if community == nil or community == "" then
@@ -74,15 +70,12 @@ function simulation_statistic:add(npc)
 	local id = npc:id()
 	local community, rank = get_npc_type(npc)
 
-	-- Do not count the same object twice if the engine sends duplicate callbacks.
+	-- Avoid duplicate counts when the engine repeats a registration callback.
 	if self.objects[id] ~= nil then
 		self:remove(npc)
 	end
 
-	self.objects[id] = {
-		community = community,
-		rank = rank
-	}
+	self.objects[id] = { community = community, rank = rank }
 	change_allocation(self, community, rank, 1)
 end
 
@@ -124,7 +117,6 @@ function simulation_statistic:pstats()
 			total = total + count
 		end
 	end
-
 	printf("TOTAL: [%s]", total)
 end
 
@@ -184,7 +176,7 @@ function unmark_all_monsters()
 end
 
 function mark_all_monsters()
-	show_monster_spot = not show_monster_spot
+	show_monster_spot = true
 end
 
 -- Respawner statistics and optional map markers.
@@ -226,7 +218,6 @@ function unregister_respawn(obj)
 	if obj == nil or obj.id == nil then
 		return
 	end
-
 	unmark_respawn(obj.id)
 	reg_objects_respawn[obj.id] = nil
 end
@@ -238,7 +229,6 @@ function respawn_enabled(obj, enabled)
 
 	local registered = reg_objects_respawn[obj.id]
 	if registered == nil then
-		-- Registration can be missed during load/order changes; recover safely.
 		register_respawn(obj)
 		registered = reg_objects_respawn[obj.id]
 		if registered == nil then
@@ -285,7 +275,6 @@ function mark_respawn(obj_id)
 	else
 		level.map_add_object_spot(obj_id, "alife_presentation_respawn_off", description)
 	end
-
 	registered.exist = true
 end
 
@@ -304,7 +293,6 @@ function unmark_respawn(obj_id)
 	else
 		level.map_remove_object_spot(obj_id, "alife_presentation_respawn_off")
 	end
-
 	registered.exist = false
 end
 
@@ -335,7 +323,11 @@ function unmark_all_smarts()
 end
 
 function mark_all_smarts()
-	show_smart_spot = not show_smart_spot
+	if show_smart_spot then
+		show_smart_spot = false
+	else
+		show_smart_spot = true
+	end
 end
 
 function mark_all_npc()
