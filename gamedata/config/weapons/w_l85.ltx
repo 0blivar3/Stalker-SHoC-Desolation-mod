@@ -16,8 +16,8 @@ ef_main_weapon_type		= 2
 ef_weapon_type			= 6
 
 ;-----------------------------------------------------------------------------------
-holder_range_modifier	= 1.85		       ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 0.3              ; во сколько раз увеличивается eye_fov
+holder_range_modifier	= 1.85		       ; ГўГ® Г±ГЄГ®Г«ГјГЄГ® Г°Г Г§ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІГ±Гї eye_range 
+holder_fov_modifier		= 0.3              ; ГўГ® Г±ГЄГ®Г«ГјГЄГ® Г°Г Г§ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІГ±Гї eye_fov
 ;-----------------------------------------------------------------------------------
 
 
@@ -55,23 +55,23 @@ kill_msg_width			= 73
 kill_msg_height			= 30
 
 ;-----------------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base		= 0.25; 0.16	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+;ГЎГ Г§Г®ГўГ Гї Г¤ГЁГ±ГЇГҐГ°Г±ГЁГї
+fire_dispersion_base		= 0.25; 0.16	;ГіГЈГ®Г« (Гў ГЈГ°Г Г¤ГіГ±Г Гµ) ГЎГ Г§Г®ГўГ®Г© Г¤ГЁГ±ГЇГҐГ°Г±ГЁГЁ Г®Г°ГіГ¦ГЁГї (Г®Г°ГіГ¦ГЁГї Г§Г Г¦Г ГІГ®ГЈГ® Гў ГІГЁГ±ГЄГ Гµ)
 control_inertion_factor		= 1.35f
 
-;отдача
-cam_relax_speed         	= 5; 0.15		;скорость возврата в исходное положение
-cam_dispersion          	= 0.15		;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc			= 0.3		;увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac			= 0.9		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
-cam_max_angle				= 10.0	    	;максимальный угол отдачи
-cam_max_angle_horz			= 20.0		;(degree) maximum shot horizontal degree 
-cam_step_angle_horz			= 1.0		;(degree) size of step camera moved in horizontal position while shooting
+;Г®ГІГ¤Г Г·Г 
+cam_relax_speed         	= 5; 0.15		;Г±ГЄГ®Г°Г®Г±ГІГј ГўГ®Г§ГўГ°Г ГІГ  Гў ГЁГ±ГµГ®Г¤Г­Г®ГҐ ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ
+cam_dispersion          	= 0.172		;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГї ГіГЈГ«Г  (Гў ГЈГ°Г Г¤ГіГ±Г Гµ) Г± ГЄГ Г¦Г¤Г»Г¬ ГўГ»Г±ГІГ°ГҐГ«Г®Г¬
+cam_dispersion_inc			= 0.345		;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁe cam_dispersion Г± ГЄГ Г¦Г¤Г»Г¬ ГўГ»Г±ГІГ°ГҐГ«Г®Г¬
+cam_dispertion_frac			= 0.9		;Г±ГІГўГ®Г« ГЎГіГ¤ГҐГІ ГЇГ®Г¤Г»Г¬Г ГІГјГ±Гї Г­Г  cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle				= 11.5	    	;Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г»Г© ГіГЈГ®Г« Г®ГІГ¤Г Г·ГЁ
+cam_max_angle_horz			= 23		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz			= 1.15		;(degree) size of step camera moved in horizontal position while shooting
 
-fire_dispersion_condition_factor 	= 5	    	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.003	;вероятность осечки при максимальном износе 
+fire_dispersion_condition_factor 	= 5	    	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ Г¤ГЁГ±ГЇГҐГ°Г±ГЁГЁ Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ ГЇГ°ГЁ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®Г¬ ГЁГ§Г­Г®Г±ГҐ 
+misfire_probability 		= 0.003	;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј Г®Г±ГҐГ·ГЄГЁ ГЇГ°ГЁ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®Г¬ ГЁГ§Г­Г®Г±ГҐ 
 misfire_condition_k			= 0.05
-condition_shot_dec 			= 0.0002	;увеличение износа при каждом выстреле
+condition_shot_dec 			= 0.0002	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ ГЁГ§Г­Г®Г±Г  ГЇГ°ГЁ ГЄГ Г¦Г¤Г®Г¬ ГўГ»Г±ГІГ°ГҐГ«ГҐ
 ;-----------------------------------------------------------------------------------
 ;parent dispersion modifiers
 PDM_disp_base 				= 1.0
@@ -100,11 +100,11 @@ hit_impulse		 			= 140
 hit_type 					= fire_wound 	
 
 fire_distance            	= 800
-bullet_speed				= 950	;начальная скорость пули
+bullet_speed				= 950	;Г­Г Г·Г Г«ГјГ­Г Гї Г±ГЄГ®Г°Г®Г±ГІГј ГЇГіГ«ГЁ
 rpm                      	= 650
 ; end ttc
 
-use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
+use_aim_bullet				= true		;ГЏГ®Г¤Г¤ГҐГ°Г¦ГЁГўГ ГҐГІГ±Гї Г«ГЁ ГЇГҐГ°ГўГ Гї Г±ГіГЇГЇГҐГ° ГЇГіГ«Гї
 time_to_aim					= 1.0	
 
 silencer_hit_power       	= 0.4
@@ -156,7 +156,7 @@ grenade_launcher_name 		= wpn_addon_grenade_launcher_m203
 grenade_launcher_x 			= 128
 grenade_launcher_y 			= 28
 
-;звуки
+;Г§ГўГіГЄГЁ
 snd_draw					= weapons\l85\draw
 snd_holster					= weapons\l85\holster
 snd_shoot					= weapons\l85\shot
@@ -170,7 +170,7 @@ snd_reload_grenade			= weapons\sig550\grenload
 snd_switch					= weapons\l85\switch
 
 
-;настройки для глушителя
+;Г­Г Г±ГІГ°Г®Г©ГЄГЁ Г¤Г«Гї ГЈГ«ГіГёГЁГІГҐГ«Гї
 ;silencer_flame_particles 	= weapons\generic_weapon01
 silencer_smoke_particles 	= weapons\generic_shoot_00
 
@@ -205,8 +205,8 @@ anim_holster			= holster
 anim_shoot				= shoot
 anim_idle_sprint			= idle_sprint
 			
-;анимации с подключенным подствольником
-;(режим стрельбы из подствольника)
+;Г Г­ГЁГ¬Г Г¶ГЁГЁ Г± ГЇГ®Г¤ГЄГ«ГѕГ·ГҐГ­Г­Г»Г¬ ГЇГ®Г¤Г±ГІГўГ®Г«ГјГ­ГЁГЄГ®Г¬
+;(Г°ГҐГ¦ГЁГ¬ Г±ГІГ°ГҐГ«ГјГЎГ» ГЁГ§ ГЇГ®Г¤Г±ГІГўГ®Г«ГјГ­ГЁГЄГ )
 anim_idle_g					= idle_grenade
 anim_idle_g_aim				= idle_grenade
 anim_reload_g				= reload_grenade
@@ -215,7 +215,7 @@ anim_switch_grenade_on			= switch_on
 anim_switch_grenade_off			= switch_off
 anim_draw_g					= draw_grenade
 anim_holster_g				= holster_grenade
-;(режим обычной стрельбы)			  
+;(Г°ГҐГ¦ГЁГ¬ Г®ГЎГ»Г·Г­Г®Г© Г±ГІГ°ГҐГ«ГјГЎГ»)			  
 anim_idle_gl				= idle_w_gl
 anim_idle_gl_aim				= idle_w_gl
 anim_reload_gl				= reload_w_gl
@@ -223,20 +223,20 @@ anim_draw_gl				= draw_w_gl
 anim_holster_gl				= holster_w_gl
 anim_shoot_gl				= shoot_w_gl
 
-;смещения HUD для режима приближения
+;Г±Г¬ГҐГ№ГҐГ­ГЁГї HUD Г¤Г«Гї Г°ГҐГ¦ГЁГ¬Г  ГЇГ°ГЁГЎГ«ГЁГ¦ГҐГ­ГЁГї
 zoom_offset					= -0.15,0.06,-0
 zoom_rotate_x				= 0
 zoom_rotate_y				= 0
-;прячем перекрестие прицела в зуме
+;ГЇГ°ГїГ·ГҐГ¬ ГЇГҐГ°ГҐГЄГ°ГҐГ±ГІГЁГҐ ГЇГ°ГЁГ¶ГҐГ«Г  Гў Г§ГіГ¬ГҐ
 zoom_hide_crosshair	= true
 
-;тоже самое, но для прицепленого подствольника
-;режим обычной стрельбы
+;ГІГ®Г¦ГҐ Г±Г Г¬Г®ГҐ, Г­Г® Г¤Г«Гї ГЇГ°ГЁГ¶ГҐГЇГ«ГҐГ­Г®ГЈГ® ГЇГ®Г¤Г±ГІГўГ®Г«ГјГ­ГЁГЄГ 
+;Г°ГҐГ¦ГЁГ¬ Г®ГЎГ»Г·Г­Г®Г© Г±ГІГ°ГҐГ«ГјГЎГ»
 zoom_offset			= -0.15,0.06,-0
 zoom_rotate_x		= 0
 zoom_rotate_y		= 0
 
-;режим подствольника
+;Г°ГҐГ¦ГЁГ¬ ГЇГ®Г¤Г±ГІГўГ®Г«ГјГ­ГЁГЄГ 
 grenade_zoom_offset			= 0,0,0
 grenade_zoom_rotate_x		= 0
 grenade_zoom_rotate_y		= 0

@@ -15,8 +15,8 @@ ef_main_weapon_type		 = 3
 ef_weapon_type			 = 8
 
 ;-----------------------------------------------------------------------------------
-holder_range_modifier	= 2.85           ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 0.3              ; во сколько раз увеличивается eye_fov
+holder_range_modifier	= 2.85           ; ГўГ® Г±ГЄГ®Г«ГјГЄГ® Г°Г Г§ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІГ±Гї eye_range 
+holder_fov_modifier		= 0.3              ; ГўГ® Г±ГЄГ®Г«ГјГЄГ® Г°Г Г§ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІГ±Гї eye_fov
 ;-----------------------------------------------------------------------------------
 
 cost					= 25000
@@ -31,21 +31,21 @@ ammo_class				= ammo_gauss
 
 sprint_allowed			= false
 ;-----------------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base		= 0.01 ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+;ГЎГ Г§Г®ГўГ Гї Г¤ГЁГ±ГЇГҐГ°Г±ГЁГї
+fire_dispersion_base		= 0.01 ;ГіГЈГ®Г« (Гў ГЈГ°Г Г¤ГіГ±Г Гµ) ГЎГ Г§Г®ГўГ®Г© Г¤ГЁГ±ГЇГҐГ°Г±ГЁГЁ Г®Г°ГіГ¦ГЁГї (Г®Г°ГіГ¦ГЁГї Г§Г Г¦Г ГІГ®ГЈГ® Гў ГІГЁГ±ГЄГ Гµ)
 control_inertion_factor		= 1.4f
 
-;отдача
-cam_relax_speed         	= 3;0.05	;скорость возврата в исходное положение
-cam_dispersion          	= 0.05	;увеличения угла (в градусах) с каждым выстрелом
-cam_max_angle			= 4.0	;максимальный угол отдачи
-cam_max_angle_horz		= 5.0	;(degree) maximum shot horizontal degree 
-cam_step_angle_horz		= 0.5	;(degree) size of step camera moved in horizontal position while shooting
+;Г®ГІГ¤Г Г·Г 
+cam_relax_speed         	= 3;0.05	;Г±ГЄГ®Г°Г®Г±ГІГј ГўГ®Г§ГўГ°Г ГІГ  Гў ГЁГ±ГµГ®Г¤Г­Г®ГҐ ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ
+cam_dispersion          	= 0.057	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГї ГіГЈГ«Г  (Гў ГЈГ°Г Г¤ГіГ±Г Гµ) Г± ГЄГ Г¦Г¤Г»Г¬ ГўГ»Г±ГІГ°ГҐГ«Г®Г¬
+cam_max_angle			= 4.6	;Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г»Г© ГіГЈГ®Г« Г®ГІГ¤Г Г·ГЁ
+cam_max_angle_horz		= 5.75	;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 0.575	;(degree) size of step camera moved in horizontal position while shooting
 
-fire_dispersion_condition_factor = 5	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.0001 ;вероятность осечки при максимальном износе 
+fire_dispersion_condition_factor = 5	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ Г¤ГЁГ±ГЇГҐГ°Г±ГЁГЁ Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ ГЇГ°ГЁ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®Г¬ ГЁГ§Г­Г®Г±ГҐ 
+misfire_probability 		= 0.0001 ;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј Г®Г±ГҐГ·ГЄГЁ ГЇГ°ГЁ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®Г¬ ГЁГ§Г­Г®Г±ГҐ 
 misfire_condition_k			= 0.05
-condition_shot_dec 			= 0.00001 ;увеличение износа при каждом выстреле
+condition_shot_dec 			= 0.00001 ;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ ГЁГ§Г­Г®Г±Г  ГЇГ°ГЁ ГЄГ Г¦Г¤Г®Г¬ ГўГ»Г±ГІГ°ГҐГ«ГҐ
 ;-----------------------------------------------------------------------------------
 
 hand_dependence 		= 1
@@ -82,7 +82,7 @@ hit_impulse		 	= 300
 hit_type 			= fire_wound
 
 fire_distance           	= 1000
-bullet_speed		 	= 15000	;начальная скорость пули
+bullet_speed		 	= 15000	;Г­Г Г·Г Г«ГјГ­Г Гї Г±ГЄГ®Г°Г®Г±ГІГј ГЇГіГ«ГЁ
 rpm                     	= 30
 ; end ttc
 
@@ -92,13 +92,13 @@ position                = -0.026, -0.070, 0.0
 orientation             = 0, 0, 0
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-;под мишкой
+;ГЇГ®Г¤ Г¬ГЁГёГЄГ®Г©
 strap_position         		= -0.26,-0.11,0.15			; position (offset) and orientation of the weapon when it is strapped
 strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
-;под мишкой
+;ГЇГ®Г¤ Г¬ГЁГёГЄГ®Г©
 ;strap_position         		= -0.20,-0.13,0.25			; position (offset) and orientation of the weapon when it is strapped
 ;strap_orientation      		= -50,-13,110				; (3rd person view in degrees)
-;на спине
+;Г­Г  Г±ГЇГЁГ­ГҐ
 ;strap_position         		= -0.16,-0.32,0.15			; position (offset) and orientation of the weapon when it is strapped
 ;strap_orientation      		= -10,-7,10					; (3rd person view in degrees)
 
@@ -123,7 +123,7 @@ silencer_status			= 0
 grenade_launcher_status	= 0
 
 zoom_enabled			= true
-scope_zoom_factor	    = 15		;ПСО-1 4X
+scope_zoom_factor	    = 15		;ГЏГ‘ГЋ-1 4X
 
 scope_texture			= wpn\wpn_crosshair_l85
 
@@ -131,7 +131,7 @@ scope_name 				= wpn_addon_scope
 scope_x 				= 60
 scope_y 				= -2
 
-;звуки
+;Г§ГўГіГЄГЁ
 snd_draw				= weapons\gauss\draw
 snd_holster				= weapons\gauss\holster
 snd_shoot				= weapons\gauss\shot
@@ -158,7 +158,7 @@ anim_reload		= reload
 anim_draw		= draw
 anim_shoot		= shoot
 
-;смещения HUD для режима приближения
+;Г±Г¬ГҐГ№ГҐГ­ГЁГї HUD Г¤Г«Гї Г°ГҐГ¦ГЁГ¬Г  ГЇГ°ГЁГЎГ«ГЁГ¦ГҐГ­ГЁГї
 zoom_offset			= -0.15,0.06,-0.3
 zoom_rotate_x		= -0
 zoom_rotate_y		= -0
