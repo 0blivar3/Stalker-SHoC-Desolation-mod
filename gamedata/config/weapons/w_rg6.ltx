@@ -18,8 +18,8 @@ ef_main_weapon_type			= 4
 ef_weapon_type				= 9
 
 ;-----------------------------------------------------------------------------------
-holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
+holder_range_modifier	= 1.0               ; ГўГ® Г±ГЄГ®Г«ГјГЄГ® Г°Г Г§ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІГ±Гї eye_range 
+holder_fov_modifier		= 1.0              ; ГўГ® Г±ГЄГ®Г«ГјГЄГ® Г°Г Г§ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІГ±Гї eye_fov
 ;-----------------------------------------------------------------------------------
 
 cost					 	= 12000
@@ -36,19 +36,19 @@ ammo_class		 			= ammo_vog-25, ammo_vog-25p
 launch_speed				= 76;50 ;for rocket
 sprint_allowed				= false
 ;-----------------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base		= 0.5  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+;ГЎГ Г§Г®ГўГ Гї Г¤ГЁГ±ГЇГҐГ°Г±ГЁГї
+fire_dispersion_base		= 0.5  ;ГіГЈГ®Г« (Гў ГЈГ°Г Г¤ГіГ±Г Гµ) ГЎГ Г§Г®ГўГ®Г© Г¤ГЁГ±ГЇГҐГ°Г±ГЁГЁ Г®Г°ГіГ¦ГЁГї (Г®Г°ГіГ¦ГЁГї Г§Г Г¦Г ГІГ®ГЈГ® Гў ГІГЁГ±ГЄГ Гµ)
 
-;отдача
-cam_relax_speed         	= 2.0	;скорость возврата в исходное положение
-cam_dispersion          	= 4.0	;увеличения угла (в градусах) с каждым выстрелом
-cam_max_angle				= 12		;максимальный угол отдачи
+;Г®ГІГ¤Г Г·Г 
+cam_relax_speed         	= 1.84	;Г±ГЄГ®Г°Г®Г±ГІГј ГўГ®Г§ГўГ°Г ГІГ  Гў ГЁГ±ГµГ®Г¤Г­Г®ГҐ ГЇГ®Г«Г®Г¦ГҐГ­ГЁГҐ
+cam_dispersion          	= 4.8	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГї ГіГЈГ«Г  (Гў ГЈГ°Г Г¤ГіГ±Г Гµ) Г± ГЄГ Г¦Г¤Г»Г¬ ГўГ»Г±ГІГ°ГҐГ«Г®Г¬
+cam_max_angle				= 14.4		;Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г»Г© ГіГЈГ®Г« Г®ГІГ¤Г Г·ГЁ
 cam_max_angle_horz			= 5.0	;(degree) maximum shot horizontal degree 
-cam_step_angle_horz			= 0.5	;(degree) size of step camera moved in horizontal position while shooting
+cam_step_angle_horz			= 0.575	;(degree) size of step camera moved in horizontal position while shooting
 
-fire_dispersion_condition_factor = 5	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.003	    ;вероятность осечки при максимальном износе 
-condition_shot_dec 			= 0.00003	;увеличение износа при каждом выстреле
+fire_dispersion_condition_factor = 5	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ Г¤ГЁГ±ГЇГҐГ°Г±ГЁГЁ Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ ГЇГ°ГЁ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®Г¬ ГЁГ§Г­Г®Г±ГҐ 
+misfire_probability 		= 0.003	    ;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј Г®Г±ГҐГ·ГЄГЁ ГЇГ°ГЁ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®Г¬ ГЁГ§Г­Г®Г±ГҐ 
+condition_shot_dec 			= 0.00003	;ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ ГЁГ§Г­Г®Г±Г  ГЇГ°ГЁ ГЄГ Г¦Г¤Г®Г¬ ГўГ»Г±ГІГ°ГҐГ«ГҐ
 ;-----------------------------------------------------------------------------------
 
 hand_dependence 	 		= 1
@@ -86,7 +86,7 @@ hit_impulse      			= 210
 hit_type 					= fire_wound
 
 fire_distance            	= 100
-bullet_speed			 	= 76			;начальная скорость пули
+bullet_speed			 	= 76			;Г­Г Г·Г Г«ГјГ­Г Гї Г±ГЄГ®Г°Г®Г±ГІГј ГЇГіГ«ГЁ
 rpm                      	= 100
 ; end ttc
 
@@ -114,7 +114,7 @@ grenade_launcher_status		= 0
 zoom_enabled				= true
 scope_zoom_factor	    	= 55
 
-;звуки
+;Г§ГўГіГЄГЁ
 snd_draw					= weapons\rg6\draw
 snd_holster					= weapons\rg6\holster
 snd_shoot					= weapons\rg6\shot
@@ -148,11 +148,11 @@ anim_open_weapon				= reload1
 anim_add_cartridge			= reload2
 anim_close_weapon				= reload3
 
-;смещения HUD для режима приближения
+;Г±Г¬ГҐГ№ГҐГ­ГЁГї HUD Г¤Г«Гї Г°ГҐГ¦ГЁГ¬Г  ГЇГ°ГЁГЎГ«ГЁГ¦ГҐГ­ГЁГї
 zoom_offset			= -0.15,-0.028,-0.05
 zoom_rotate_x		= -0.13
 zoom_rotate_y		= 0
 
-;время поворота HUD (сек)
+;ГўГ°ГҐГ¬Гї ГЇГ®ГўГ®Г°Г®ГІГ  HUD (Г±ГҐГЄ)
 ;zoom_rotate_time			= 0.7
 
