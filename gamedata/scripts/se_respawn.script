@@ -1,6 +1,6 @@
 --[[------------------------------------------------------------------------------------------------------------------
-Respawner. Схема обновления популяции всего всего всего в симуляции.
-by Stohe (Диденко Руслан)
+Respawner. Г‘ГµГҐГ¬Г  Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГї ГЇГ®ГЇГіГ«ГїГ¶ГЁГЁ ГўГ±ГҐГЈГ® ГўГ±ГҐГЈГ® ГўГ±ГҐГЈГ® Гў Г±ГЁГ¬ГіГ«ГїГ¶ГЁГЁ.
+by Stohe (Г„ГЁГ¤ГҐГ­ГЄГ® ГђГіГ±Г«Г Г­)
 --------------------------------------------------------------------------------------------------------------------]]
 
 --function printf()
@@ -9,7 +9,15 @@ by Stohe (Диденко Руслан)
 local section_name = "respawn"
 local i,k,v = 0,0,0
 
--- Таблица ограничений на спаун: всего в симуляции не должно быть больше, чем указано.
+local function is_finite_number(value)
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function is_integer(value)
+	return is_finite_number(value) and value == math.floor(value)
+end
+
+-- Г’Г ГЎГ«ГЁГ¶Г  Г®ГЈГ°Г Г­ГЁГ·ГҐГ­ГЁГ© Г­Г  Г±ГЇГ ГіГ­: ГўГ±ГҐГЈГ® Гў Г±ГЁГ¬ГіГ«ГїГ¶ГЁГЁ Г­ГҐ Г¤Г®Г«Г¦Г­Г® ГЎГ»ГІГј ГЎГ®Г«ГјГёГҐ, Г·ГҐГ¬ ГіГЄГ Г§Г Г­Г®.
 local simMaxCount = {
 	stalker_novice = 43, stalker_regular = 48, stalker_veteran = 43, stalker_master = 20,
 	monolith_novice = 0, monolith_regular = 30, monolith_veteran = 35, monolith_master = 30,
@@ -43,11 +51,11 @@ local idle_spawn_preset = {
 	often = 60*60
 }
 
--- Список респавнеров, для сбора статистики
+-- Г‘ГЇГЁГ±Г®ГЄ Г°ГҐГ±ГЇГ ГўГ­ГҐГ°Г®Гў, Г¤Г«Гї Г±ГЎГ®Г°Г  Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ
 local respawners = {}
 local respawners_by_parent = {}
 ----------------------------------------------------------------------------------------------------------------------
--- Разные полезные функции
+-- ГђГ Г§Г­Г»ГҐ ГЇГ®Г«ГҐГ§Г­Г»ГҐ ГґГіГ­ГЄГ¶ГЁГЁ
 ----------------------------------------------------------------------------------------------------------------------
 function r_bool( spawn_ini, section, line, default )
 	if spawn_ini:line_exist( section, line ) then
@@ -75,7 +83,7 @@ end
 
 function r_2nums( spawn_ini, section, line, def1, def2 )
 	if spawn_ini:line_exist( section, line ) then
-		-- если default-ов больше, чем значений в ini, то забить недостающие последним значением из ini
+		-- ГҐГ±Г«ГЁ default-Г®Гў ГЎГ®Г«ГјГёГҐ, Г·ГҐГ¬ Г§Г­Г Г·ГҐГ­ГЁГ© Гў ini, ГІГ® Г§Г ГЎГЁГІГј Г­ГҐГ¤Г®Г±ГІГ ГѕГ№ГЁГҐ ГЇГ®Г±Г«ГҐГ¤Г­ГЁГ¬ Г§Г­Г Г·ГҐГ­ГЁГҐГ¬ ГЁГ§ ini
 		local t = parse_names( spawn_ini:r_string( section, line ) )
 		local n = table.getn( t )
 
@@ -101,7 +109,7 @@ end
 
 function r_spawns( spawn_ini, section, line, sectSpawnProps)
 	if spawn_ini:line_exist( section, line ) then
-		--' если default-ов больше, чем значений в ini, то забить недостающие последним значением из ini
+		--' ГҐГ±Г«ГЁ default-Г®Гў ГЎГ®Г«ГјГёГҐ, Г·ГҐГ¬ Г§Г­Г Г·ГҐГ­ГЁГ© Гў ini, ГІГ® Г§Г ГЎГЁГІГј Г­ГҐГ¤Г®Г±ГІГ ГѕГ№ГЁГҐ ГЇГ®Г±Г«ГҐГ¤Г­ГЁГ¬ Г§Г­Г Г·ГҐГ­ГЁГҐГ¬ ГЁГ§ ini
 		local t = parse_names( spawn_ini:r_string( section, line ) )
 		local n = table.getn( t )
 		
@@ -110,16 +118,20 @@ function r_spawns( spawn_ini, section, line, sectSpawnProps)
 		while k <= n do
 			local spawn = {}
 			spawn.section = t[k]
-			-- Проверяем что это не последняя запись
+			-- ГЏГ°Г®ГўГҐГ°ГїГҐГ¬ Г·ГІГ® ГЅГІГ® Г­ГҐ ГЇГ®Г±Г«ГҐГ¤Г­ГїГї Г§Г ГЇГЁГ±Гј
 			if t[k+1] ~= nil then
 				local p = tonumber(t[k+1])
-				-- проверяем что вторым числом задана вероятность, а не другая секция спавну
+				-- ГЇГ°Г®ГўГҐГ°ГїГҐГ¬ Г·ГІГ® ГўГІГ®Г°Г»Г¬ Г·ГЁГ±Г«Г®Г¬ Г§Г Г¤Г Г­Г  ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј, Г  Г­ГҐ Г¤Г°ГіГЈГ Гї Г±ГҐГЄГ¶ГЁГї Г±ГЇГ ГўГ­Гі
 				if p then
-					-- забиваем число
+					-- Г§Г ГЎГЁГўГ ГҐГ¬ Г·ГЁГ±Г«Г®
+					if not is_finite_number(p) or p < 0 then
+						abort("RESPAWN: [%s] invalid spawn weight for section [%s]", tostring(section), tostring(spawn.section))
+						return nil
+					end
 					spawn.prob = p
 					k = k + 2
 				else
-					-- забиваем дефолт 1
+					-- Г§Г ГЎГЁГўГ ГҐГ¬ Г¤ГҐГґГ®Г«ГІ 1
 					spawn.prob = 1
 					k = k + 1
 				end
@@ -129,7 +141,7 @@ function r_spawns( spawn_ini, section, line, sectSpawnProps)
 			end
 			table.insert(ret_table, spawn)
 	
-			-- Вычитываем настройки секций респавна и кешируем их.
+			-- Г‚Г»Г·ГЁГІГ»ГўГ ГҐГ¬ Г­Г Г±ГІГ°Г®Г©ГЄГЁ Г±ГҐГЄГ¶ГЁГ© Г°ГҐГ±ГЇГ ГўГ­Г  ГЁ ГЄГҐГёГЁГ°ГіГҐГ¬ ГЁГµ.
 			if sectSpawnProps[spawn.section] == nil then
 				local respawn_ini = system_ini()
 
@@ -162,17 +174,17 @@ function r_spawns( spawn_ini, section, line, sectSpawnProps)
 	return nil
 end
 ----------------------------------------------------------------------------------------------------------------------
--- Серверный объект спавнера
+-- Г‘ГҐГ°ГўГҐГ°Г­Г»Г© Г®ГЎГєГҐГЄГІ Г±ГЇГ ГўГ­ГҐГ°Г 
 ----------------------------------------------------------------------------------------------------------------------
 class "se_respawn" ( cse_alife_smart_zone )
 function se_respawn:__init( section ) super( section )
 	self.spawned_obj = {}
-	-- Таблица для кеширования свойств секций респавна.
+	-- Г’Г ГЎГ«ГЁГ¶Г  Г¤Г«Гї ГЄГҐГёГЁГ°Г®ГўГ Г­ГЁГї Г±ГўГ®Г©Г±ГІГў Г±ГҐГЄГ¶ГЁГ© Г°ГҐГ±ГЇГ ГўГ­Г .
 	self.sectSpawnProps = {}
 
 	self.proxy_initialized = false
 end
--- сохранение
+-- Г±Г®ГµГ°Г Г­ГҐГ­ГЁГҐ
 function se_respawn:STATE_Write( packet )
 	cse_alife_smart_zone.STATE_Write( self, packet )
 
@@ -185,7 +197,7 @@ function se_respawn:STATE_Write( packet )
 		packet:w_u16(self.spawned_obj[i])
 	end
 end
--- восстановление
+-- ГўГ®Г±Г±ГІГ Г­Г®ГўГ«ГҐГ­ГЁГҐ
 function se_respawn:STATE_Read( packet, size )
 	cse_alife_smart_zone.STATE_Read( self, packet, size )
 	
@@ -193,21 +205,25 @@ function se_respawn:STATE_Read( packet, size )
 		return
 	end
 
+	self.spawned_obj = {}
 	local table_size = packet:r_u8()
 	for i=1,table_size do
-		table.insert(self.spawned_obj, packet:r_u16())
+		local object_id = packet:r_u16()
+		if object_id ~= nil then
+			table.insert(self.spawned_obj, object_id)
+		end
 	end
 
 --	printf("SPAWNER READ table_size[%d]", table_size)
 --	print_table(self.spawned_obj)	
 end
--- инициализация объекта.
--- вызывается симулятором.
+-- ГЁГ­ГЁГ¶ГЁГ Г«ГЁГ§Г Г¶ГЁГї Г®ГЎГєГҐГЄГІГ .
+-- ГўГ»Г§Г»ГўГ ГҐГІГ±Гї Г±ГЁГ¬ГіГ«ГїГІГ®Г°Г®Г¬.
 function se_respawn:on_register()
 	cse_alife_smart_zone.on_register( self )
 	--printf("RESPAWN: [%s] se_respawn on_register", tostring(self:name()))
 
-	-- Вычитываем настройки спауна
+	-- Г‚Г»Г·ГЁГІГ»ГўГ ГҐГ¬ Г­Г Г±ГІГ°Г®Г©ГЄГЁ Г±ГЇГ ГіГ­Г 
 	local ini = self:spawn_ini()
 	if not ini:section_exist(section_name) then
 		return	
@@ -220,10 +236,17 @@ function se_respawn:on_register()
 
 	self.min_count = r_num(ini, section_name, "min_count", 0)
 	self.max_count = r_num(ini, section_name, "max_count", -1)
-	if self.min_count > self.max_count and
-	   self.max_count ~= -1 
-	then
+	if not is_integer(self.min_count) or self.min_count < 0 then
+		abort("RESPAWN: [%s] min_count must be a non-negative integer", self:name())
+		return
+	end
+	if not is_integer(self.max_count) or self.max_count < -1 then
+		abort("RESPAWN: [%s] max_count must be -1 or a non-negative integer", self:name())
+		return
+	end
+	if self.max_count ~= -1 and self.min_count > self.max_count then
 		abort("RESPAWN: [%s] min_count > max_count", self:name())
+		return
 	end
 	--' FOR DEBUG ONLY, please don't forget to delete
 	--'if self.max_count > 0 then
@@ -231,6 +254,10 @@ function se_respawn:on_register()
 	--'end
 	
 	self.max_spawn = r_num(ini, section_name, "max_spawn", 1)
+	if not is_integer(self.max_spawn) or self.max_spawn < 0 then
+		abort("RESPAWN: [%s] max_spawn must be a non-negative integer", self:name())
+		return
+	end
 	self.idle_spawn_min, self.idle_spawn_max = r_2nums(ini, section_name, "idle_spawn")
 	if self.idle_spawn_min == nil then
 		abort("RESPAWN: [%s] field 'idle_spawn' doesn't exist.", self:name())
@@ -239,7 +266,7 @@ function se_respawn:on_register()
 		self.idle_spawn_max = self.idle_spawn_min
 	end
 
-	--' Вычитка пресетов
+	--' Г‚Г»Г·ГЁГІГЄГ  ГЇГ°ГҐГ±ГҐГІГ®Гў
 	if idle_spawn_preset[self.idle_spawn_min] ~= nil then
 		self.idle_spawn_min = idle_spawn_preset[self.idle_spawn_min]
 	else
@@ -250,153 +277,174 @@ function se_respawn:on_register()
 	else
 		self.idle_spawn_max = tonumber(self.idle_spawn_max)
 	end
+	if not is_integer(self.idle_spawn_min) or not is_integer(self.idle_spawn_max) then
+		abort("RESPAWN: [%s] idle_spawn values must be valid integers or presets", self:name())
+		return
+	end
+	if self.idle_spawn_min < -1 or self.idle_spawn_max < -1 then
+		abort("RESPAWN: [%s] idle_spawn values cannot be less than -1", self:name())
+		return
+	end
+	if self.idle_spawn_min == -1 and self.idle_spawn_max ~= -1 then
+		abort("RESPAWN: [%s] idle_spawn must use -1 for both bounds", self:name())
+		return
+	end
+	if self.idle_spawn_min ~= -1 and self.idle_spawn_max < self.idle_spawn_min then
+		abort("RESPAWN: [%s] idle_spawn minimum exceeds maximum", self:name())
+		return
+	end
 
 	self.str_conditions = r_str(ini, section_name, "conditions", 100) 
 	self.conditions = xr_logic.parse_condlist(self, section_name, "conditions", self.str_conditions)
 	self.respawn_radius = r_num(ini, section_name, "respawn_radius", -1)
+	if not is_finite_number(self.respawn_radius) or self.respawn_radius < -1 then
+		abort("RESPAWN: [%s] respawn_radius must be -1 or a non-negative number", self:name())
+		return
+	end
 
-	--' Спешкейс, чтобы сохранить совместимость сейвов.
+	--' Г‘ГЇГҐГёГЄГҐГ©Г±, Г·ГІГ®ГЎГ» Г±Г®ГµГ°Г Г­ГЁГІГј Г±Г®ГўГ¬ГҐГ±ГІГЁГ¬Г®Г±ГІГј Г±ГҐГ©ГўГ®Гў.
 	if self:name() == "mil_freedom_barier_respawn_1" then
 		self.respawn_radius = -1
 	end
 
 	self.parent	= r_num(ini, section_name, "parent", nil)
+	if self.parent ~= nil and (not is_integer(self.parent) or self.parent < 0) then
+		abort("RESPAWN: [%s] parent must be a non-negative integer", self:name())
+		return
+	end
 	self.item_spawn	= r_bool(ini, section_name, "item_spawn", false)
 	
-	-- производим первичную инициализацию
+	-- ГЇГ°Г®ГЁГ§ГўГ®Г¤ГЁГ¬ ГЇГҐГ°ГўГЁГ·Г­ГіГѕ ГЁГ­ГЁГ¶ГЁГ Г«ГЁГ§Г Г¶ГЁГѕ
 	self.respawn_time = game.CTime()
 	
-	-- Для сбора статистики сохраняем указатель на респавнер
+	-- Г„Г«Гї Г±ГЎГ®Г°Г  Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ Г±Г®ГµГ°Г Г­ГїГҐГ¬ ГіГЄГ Г§Г ГІГҐГ«Гј Г­Г  Г°ГҐГ±ГЇГ ГўГ­ГҐГ°
 	respawners[self:name()] = self
 	if self.parent ~= nil then
 		respawners_by_parent[self.parent] = self
 	end
 
-	--' Отметка респавнера мапспотом (для статистики)
+	--' ГЋГІГ¬ГҐГІГЄГ  Г°ГҐГ±ГЇГ ГўГ­ГҐГ°Г  Г¬Г ГЇГ±ГЇГ®ГІГ®Г¬ (Г¤Г«Гї Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ)
 	sim_statistic.register_respawn(self)
 end
--- Создаем объект
+-- Г‘Г®Г§Г¤Г ГҐГ¬ Г®ГЎГєГҐГЄГІ
 function se_respawn:create(prob)
-	if tostring(prob) == "nil" then		
-		print_table(self.conditions)
-		abort("RESPAWN[%s]spawn probability doesn't set", tostring(self:name()))
-		prob = 0
+	local spawn_probability = tonumber(prob)
+	if not is_finite_number(spawn_probability) then
+		abort("RESPAWN[%s]: invalid spawn probability [%s]", tostring(self:name()), tostring(prob))
+		return false
 	end
-	
-	if math.random(100) <= tonumber(prob) then
-		local spawn_section = ""
-		local sum = 0
-		-- Производим рандомную взвешенную выборку
-		-- с учетом уже заспавленного количества человек.
-		for k,v in pairs(self.respawn_section) do
---'			local tt = self.sectSpawnProps[v.section]
---'			local community_rank = tt.community.."_"..tt.rank
---'			local s_count = simMaxCount[community_rank]
---'			if s_count == nil then
---'				s_count = 0
---'			end
---'			if tt.check == false or
---'			   self.item_spawn == true or
---'			   sim_statistic.simNpcCount(tt.community, tt.rank) < s_count
---'			then	
-				sum = sum + v.prob
---'			end
+	if spawn_probability < 0 then spawn_probability = 0 end
+	if spawn_probability > 100 then spawn_probability = 100 end
+	if math.random(100) > spawn_probability then
+		return nil
+	end
+
+	local total_weight = 0
+	for _, entry in ipairs(self.respawn_section) do
+		if is_finite_number(entry.prob) and entry.prob > 0 then
+			total_weight = total_weight + entry.prob
 		end
-		sum = math.random(0, sum)
-		for k,v in pairs(self.respawn_section) do
---'			local tt = self.sectSpawnProps[v.section]
---'			local community_rank = tt.community.."_"..tt.rank
---'			local s_count = simMaxCount[community_rank]
---'			if s_count == nil then
---'				s_count = 0
---'			end			
---'			if tt.check == false or
---'			   self.item_spawn == true or
---'			   sim_statistic.simNpcCount(tt.community, tt.rank) < s_count 
---'			then	
-				sum = sum - v.prob			
-				if sum <= 0 then
-					spawn_section = v.section
-					break
-				end
---'			end
+	end
+	if total_weight <= 0 then
+		printf("RESPAWN[%s]: no spawn sections with a positive weight", tostring(self:name()))
+		return false
+	end
+
+	local roll = math.random() * total_weight
+	local spawn_section = nil
+	for _, entry in ipairs(self.respawn_section) do
+		if is_finite_number(entry.prob) and entry.prob > 0 then
+			roll = roll - entry.prob
+			if roll <= 0 then
+				spawn_section = entry.section
+				break
+			end
 		end
-		
-		if spawn_section == "" then
---			printf("SPAWNING [%s], CANT SPAWN, SIMULATION POPULATION EXCEED", tostring(self:name()))
+	end
+	if spawn_section == nil then
+		return false
+	end
+
+	local parent_id = nil
+	if self.parent ~= nil then
+		local alife_sim = alife()
+		local story_obj = alife_sim and alife_sim:story_object(self.parent) or nil
+		if story_obj == nil then
+			abort("SPAWNING [%s]: cannot find parent with SID [%s]", tostring(self:name()), tostring(self.parent))
 			return false
 		end
-		
-		local parent_id = nil
-		if self.parent ~= nil then
-			local s_obj = alife():story_object(self.parent)
-			if s_obj == nil then
-				abort("SPAWNING [%s], cant find parent with SID [%s]", self:name(), self.parent)
-				return
-			end
-			parent_id = s_obj.id
-		end
-		
-		local obj
-		if parent_id == nil then
-			obj = alife():create(spawn_section,	
-						self.position,
-						self.m_level_vertex_id,	
-						self.m_game_vertex_id)
-		else
-			obj = alife():create(spawn_section,	
-						self.position,
-						self.m_level_vertex_id,	
-						self.m_game_vertex_id,
-						parent_id)
-		end
-
-		local tt = self.sectSpawnProps[spawn_section]
-
---		printf("SPAWN [%s] -> [%s]", tostring(self:name()), obj:name())
-
-		if self.item_spawn == false then				
-			if tt.check == true then
-				obj:brain():update()
-				local smart_terrain_id = obj:smart_terrain_id()
-	--			printf("SPAWN [%s] move_offline [%s], interactive [%s], smart_terrain_id [%s]", tostring(self:name()), tostring(self:move_offline()), tostring(self:interactive()), smart_terrain_id)
-				if smart_terrain_id ~= 65535 then		
-					table.insert(self.spawned_obj ,obj.id)
-					local pos = obj.position
---					printf("SPAWNING [%s] -> [%s], position [%s][%s][%s]", tostring(self:name()), spawn_section, pos.x, pos.y, pos.z)
-					local sm_obj = alife():object(smart_terrain_id)
-					printf("SPAWNING for SMART [%s] : [%s] -> [%s]", self:name(), obj:name(), sm_obj:name())
-
-					return true
-				else
-					alife():release(obj, true)
---					printf("SPAWNING [%s] -> [%s], CANT SPAWN. NO SMART_TERRAIN AVAILABLE!!!", tostring(self:name()), spawn_section)
-					return false
-				end
-			end
-		end
-		table.insert(self.spawned_obj ,obj.id)
-		return true
+		parent_id = story_obj.id
 	end
+
+	local alife_sim = alife()
+	if alife_sim == nil then
+		printf("RESPAWN[%s]: ALife simulator is unavailable", tostring(self:name()))
+		return false
+	end
+
+	local obj
+	if parent_id == nil then
+		obj = alife_sim:create(spawn_section, self.position, self.m_level_vertex_id, self.m_game_vertex_id)
+	else
+		obj = alife_sim:create(spawn_section, self.position, self.m_level_vertex_id, self.m_game_vertex_id, parent_id)
+	end
+	if obj == nil then
+		printf("RESPAWN[%s]: failed to create section [%s]", tostring(self:name()), tostring(spawn_section))
+		return false
+	end
+
+	local props = self.sectSpawnProps[spawn_section]
+	if props == nil then
+		printf("RESPAWN[%s]: missing cached properties for section [%s]", tostring(self:name()), tostring(spawn_section))
+		alife_sim:release(obj, true)
+		return false
+	end
+
+	if self.item_spawn == false and props.check == true then
+		local brain = obj:brain()
+		if brain == nil then
+			printf("RESPAWN[%s]: spawned object [%s] has no brain", tostring(self:name()), tostring(spawn_section))
+			alife_sim:release(obj, true)
+			return false
+		end
+		brain:update()
+
+		local smart_terrain_id = obj:smart_terrain_id()
+		if smart_terrain_id == nil or smart_terrain_id == 65535 then
+			alife_sim:release(obj, true)
+			return false
+		end
+		local smart_terrain = alife_sim:object(smart_terrain_id)
+		if smart_terrain == nil then
+			printf("RESPAWN[%s]: smart terrain [%s] was not found for [%s]", tostring(self:name()), tostring(smart_terrain_id), tostring(spawn_section))
+			alife_sim:release(obj, true)
+			return false
+		end
+		printf("SPAWNING for SMART [%s]: [%s] -> [%s]", tostring(self:name()), tostring(obj:name()), tostring(smart_terrain:name()))
+	end
+
+	table.insert(self.spawned_obj, obj.id)
+	return true
 end
--- Попытка спаунить объекты. Анализируется сколько уже заспавнено и выбирается один из механизмов - либо 
--- мы доспавниваем до минимального количества, либо спавним с заданной вероятностью
 function se_respawn:spawn()
 --	printf("RESPAWN: [%s] spawn execute", tostring(self:name()))
 	
-	-- Пробегаемся по списку уже заспавненных объектов и удаляем из них мертвые либо уничтоженные.
-	for k,v in pairs(self.spawned_obj) do
-		local obj = level.object_by_id(v)
+	-- ГЏГ°Г®ГЎГҐГЈГ ГҐГ¬Г±Гї ГЇГ® Г±ГЇГЁГ±ГЄГі ГіГ¦ГҐ Г§Г Г±ГЇГ ГўГ­ГҐГ­Г­Г»Гµ Г®ГЎГєГҐГЄГІГ®Гў ГЁ ГіГ¤Г Г«ГїГҐГ¬ ГЁГ§ Г­ГЁГµ Г¬ГҐГ°ГІГўГ»ГҐ Г«ГЁГЎГ® ГіГ­ГЁГ·ГІГ®Г¦ГҐГ­Г­Г»ГҐ.
+	for index = #self.spawned_obj, 1, -1 do
+		local object_id = self.spawned_obj[index]
+		local obj = level.object_by_id(object_id)
 		if obj == nil then
-			obj = alife():object(v)
-		end
-		
-		if obj ~= nil then
-			if (IsStalker(obj) or IsMonster(obj)) and obj:alive() ~= true then
-				table.remove(self.spawned_obj, k)
+			local alife_sim = alife()
+			if alife_sim ~= nil then
+				obj = alife_sim:object(object_id)
 			end
-		else
-			table.remove(self.spawned_obj, k)
+		end
+		local remove_object = (obj == nil)
+		if obj ~= nil and (IsStalker(obj) or IsMonster(obj)) and obj:alive() ~= true then
+			remove_object = true
+		end
+		if remove_object then
+			table.remove(self.spawned_obj, index)
 		end
 	end	
 
@@ -407,7 +455,7 @@ function se_respawn:spawn()
 	end
 	sim_statistic.respawn_enabled(self, true)
 	
-	-- экстренный спаун минимального количества объектов
+	-- ГЅГЄГ±ГІГ°ГҐГ­Г­Г»Г© Г±ГЇГ ГіГ­ Г¬ГЁГ­ГЁГ¬Г Г«ГјГ­Г®ГЈГ® ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ  Г®ГЎГєГҐГЄГІГ®Гў
 	if table.getn(self.spawned_obj) < self.min_count then	
 		while table.getn(self.spawned_obj) < self.min_count do
 			if self:create(100) == false then
@@ -417,7 +465,7 @@ function se_respawn:spawn()
 		return
 	end
 	
-	-- делаем несколько попыток заспаунить объект.
+	-- Г¤ГҐГ«Г ГҐГ¬ Г­ГҐГ±ГЄГ®Г«ГјГЄГ® ГЇГ®ГЇГ»ГІГ®ГЄ Г§Г Г±ГЇГ ГіГ­ГЁГІГј Г®ГЎГєГҐГЄГІ.
 	for i=1,self.max_spawn do		
 		if self.max_count ~= -1 and table.getn(self.spawned_obj) >= self.max_count then
 --			printf("SPAWNING [%s], CANT SPAWN. MAX COUNT REACHED!!!", tostring(self:name()))
@@ -428,20 +476,20 @@ function se_respawn:spawn()
 		end
 	end		
 end
---' Удаляем уже заспавненный объект из списка заспавненных
---' Используется только  для ящиком со шмотками в смарттеррейнах
+--' Г“Г¤Г Г«ГїГҐГ¬ ГіГ¦ГҐ Г§Г Г±ГЇГ ГўГ­ГҐГ­Г­Г»Г© Г®ГЎГєГҐГЄГІ ГЁГ§ Г±ГЇГЁГ±ГЄГ  Г§Г Г±ГЇГ ГўГ­ГҐГ­Г­Г»Гµ
+--' Г€Г±ГЇГ®Г«ГјГ§ГіГҐГІГ±Гї ГІГ®Г«ГјГЄГ®  Г¤Г«Гї ГїГ№ГЁГЄГ®Г¬ Г±Г® ГёГ¬Г®ГІГЄГ Г¬ГЁ Гў Г±Г¬Г Г°ГІГІГҐГ°Г°ГҐГ©Г­Г Гµ
 function se_respawn:remove_spawned(id)
-	for k,v in pairs(self.spawned_obj) do
-		if id == v then
-			table.remove(self.spawned_obj, k)
-		end				
-	end	
+	for index = #self.spawned_obj, 1, -1 do
+		if id == self.spawned_obj[index] then
+			table.remove(self.spawned_obj, index)
+		end
+	end
 end
--- Обновление респавнера. В зависимости от настроек обновляется либо только в офлайне, либо и там и там.
+-- ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ Г°ГҐГ±ГЇГ ГўГ­ГҐГ°Г . Г‚ Г§Г ГўГЁГ±ГЁГ¬Г®Г±ГІГЁ Г®ГІ Г­Г Г±ГІГ°Г®ГҐГЄ Г®ГЎГ­Г®ГўГ«ГїГҐГІГ±Гї Г«ГЁГЎГ® ГІГ®Г«ГјГЄГ® Гў Г®ГґГ«Г Г©Г­ГҐ, Г«ГЁГЎГ® ГЁ ГІГ Г¬ ГЁ ГІГ Г¬.
 function se_respawn:execute()
 --	printf("RESPAWN: [%s] se_respawn execute", tostring(self:name()))
 	
-	--' Выходим, если у нас установлен событийный спавн.
+	--' Г‚Г»ГµГ®Г¤ГЁГ¬, ГҐГ±Г«ГЁ Гі Г­Г Г± ГіГ±ГІГ Г­Г®ГўГ«ГҐГ­ Г±Г®ГЎГ»ГІГЁГ©Г­Г»Г© Г±ГЇГ ГўГ­.
 	if self.idle_spawn_min == -1 then
 		return
 	end
@@ -455,19 +503,19 @@ function se_respawn:execute()
 		local idle_time = game.CTime()
 		idle_time:setHMSms( 0, 0, 0, math.random(self.idle_spawn_min, self.idle_spawn_max)*1000)
 		self.respawn_time = game.get_game_time() + idle_time
-		-- Производим попытку заспаунить объекты		
+		-- ГЏГ°Г®ГЁГ§ГўГ®Г¤ГЁГ¬ ГЇГ®ГЇГ»ГІГЄГі Г§Г Г±ГЇГ ГіГ­ГЁГІГј Г®ГЎГєГҐГЄГІГ»		
 		self:spawn()
 		
 --		printf("spawn_count = %s", table.getn(self.spawned_obj))
 	end
 end
--- Обновление в офлайне
+-- ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ Гў Г®ГґГ«Г Г©Г­ГҐ
 function se_respawn:update()
 	cse_alife_smart_zone.update( self )
 	--'printf("RESPAWN: [%s] se_respawn update_offline", tostring(self:name()))
 	self:execute()
 end
--- Обновление в онлайне
+-- ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ Гў Г®Г­Г«Г Г©Г­ГҐ
 function se_respawn:update_online()
 	--'cse_alife_smart_zone.update( self )
 	--'printf("RESPAWN: [%s] se_respawn update_online", tostring(self:name()))
@@ -503,7 +551,7 @@ function get_respawner_by_parent(parent_id)
 	return respawners_by_parent[parent_id]
 end
 
--- Сбор статистики
+-- Г‘ГЎГ®Г° Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ
 function stats()
 	local total_spawned = 0
 	local total_avail = 0
@@ -523,7 +571,7 @@ function stats()
 		end
 		printf("[%s] spawns [%s] object", tostring(v:name()), str_pops)
 		print_table(v.respawn_section)
-		-- Увеличиваем общие счетчики
+		-- Г“ГўГҐГ«ГЁГ·ГЁГўГ ГҐГ¬ Г®ГЎГ№ГЁГҐ Г±Г·ГҐГІГ·ГЁГЄГЁ
 		total = total + v.max_count
 		if pops ~= "DISABLE" then
 			total_avail = total_avail + v.max_count
@@ -539,18 +587,18 @@ end
 
 
 
--- Сбор продвинутой статистики статистики по лимитам
+-- Г‘ГЎГ®Г° ГЇГ°Г®Г¤ГўГЁГ­ГіГІГ®Г© Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ ГЇГ® Г«ГЁГ¬ГЁГІГ Г¬
 function lstats()
 	local can_spawn = {}
 	printf("***************** LIMITS STATISTIC *********************")
 	for k,v in pairs(respawners) do
-		-- Запоминаем максимальное количество весов для данного респавнера
+		-- Г‡Г ГЇГ®Г¬ГЁГ­Г ГҐГ¬ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®ГҐ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГўГҐГ±Г®Гў Г¤Г«Гї Г¤Г Г­Г­Г®ГЈГ® Г°ГҐГ±ГЇГ ГўГ­ГҐГ°Г 
 		local wage = 0
 		for kk,vv in pairs(v.respawn_section) do
 			wage = wage + vv.prob
 		end
 		
-		-- Заносим максимальное количество всех типов чуваков, которые данный респавнер может наспаунить.
+		-- Г‡Г Г­Г®Г±ГЁГ¬ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®ГҐ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГўГ±ГҐГµ ГІГЁГЇГ®Гў Г·ГіГўГ ГЄГ®Гў, ГЄГ®ГІГ®Г°Г»ГҐ Г¤Г Г­Г­Г»Г© Г°ГҐГ±ГЇГ ГўГ­ГҐГ° Г¬Г®Г¦ГҐГІ Г­Г Г±ГЇГ ГіГ­ГЁГІГј.
 		for kk,vv in pairs(v.respawn_section) do
 			local tt = v.sectSpawnProps[vv.section]
 			local community_rank = tt.community.."_"..tt.rank
@@ -559,7 +607,7 @@ function lstats()
 			end
 		end
 	end	
-	-- Выводим все это в общей статистике
+	-- Г‚Г»ГўГ®Г¤ГЁГ¬ ГўГ±ГҐ ГЅГІГ® Гў Г®ГЎГ№ГҐГ© Г±ГІГ ГІГЁГ±ГІГЁГЄГҐ
 	local total_max, total_prob, total_current, total_limit = 0,0,0,0
 	for k,v in pairs(can_spawn) do
 		local cs = sim_statistic.simNpcCount(v.community, v.rank)
@@ -575,11 +623,11 @@ function lstats()
 end
 
 
--- Сбор статистики по ненастроенным объектам
+-- Г‘ГЎГ®Г° Г±ГІГ ГІГЁГ±ГІГЁГЄГЁ ГЇГ® Г­ГҐГ­Г Г±ГІГ°Г®ГҐГ­Г­Г»Г¬ Г®ГЎГєГҐГЄГІГ Г¬
 function estats()
 	printf("***************** SPAWN ERROR STATISTIC *********************")
 	for k,v in pairs(respawners) do
-		-- Заносим максимальное количество всех типов чуваков, которые данный респавнер может наспаунить.
+		-- Г‡Г Г­Г®Г±ГЁГ¬ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®ГҐ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГўГ±ГҐГµ ГІГЁГЇГ®Гў Г·ГіГўГ ГЄГ®Гў, ГЄГ®ГІГ®Г°Г»ГҐ Г¤Г Г­Г­Г»Г© Г°ГҐГ±ГЇГ ГўГ­ГҐГ° Г¬Г®Г¦ГҐГІ Г­Г Г±ГЇГ ГіГ­ГЁГІГј.
 		for kk,vv in pairs(v.respawn_section) do
 			local tt = v.sectSpawnProps[vv.section]
 			if tt.community == "nil" or tt.rank == "nil" then
@@ -596,6 +644,10 @@ function create_ammo(section, position, lvi, gvi, pid, num)
 	local ini = system_ini()
 
 	local num_in_box = ini:r_u32(section, "box_size")
+	if num_in_box == nil or num_in_box <= 0 or num == nil or num <= 0 then
+		printf("RESPAWN: invalid ammo box_size or amount for section [%s]", tostring(section))
+		return false
+	end
 
 	while num > num_in_box do
 		alife():create_ammo(section, position, lvi,	gvi, pid, num_in_box)
