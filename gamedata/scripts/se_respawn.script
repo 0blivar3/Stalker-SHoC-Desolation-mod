@@ -232,6 +232,7 @@ function se_respawn:on_register()
 	self.respawn_section = r_spawns(ini, section_name, "respawn_section", self.sectSpawnProps)	
 	if self.respawn_section == nil then
 		abort("RESPAWN: [%s] field 'respawn_section' doesn't exist.", self:name())
+		return
 	end
 
 	self.min_count = r_num(ini, section_name, "min_count", 0)
@@ -261,6 +262,7 @@ function se_respawn:on_register()
 	self.idle_spawn_min, self.idle_spawn_max = r_2nums(ini, section_name, "idle_spawn")
 	if self.idle_spawn_min == nil then
 		abort("RESPAWN: [%s] field 'idle_spawn' doesn't exist.", self:name())
+		return
 	end
 	if self.idle_spawn_max == nil then
 		self.idle_spawn_max = self.idle_spawn_min
