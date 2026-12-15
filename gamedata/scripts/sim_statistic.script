@@ -1,7 +1,7 @@
 -- Simulation population and debug map statistics.
 -- Compatible with the original S.T.A.L.K.E.R.: Shadow of Chernobyl Lua API.
 
-local function get_npc_type(npc)
+function getNpcType(npc)
 	if npc == nil then
 		return "unknown", "unknown"
 	end
@@ -93,7 +93,7 @@ function simulation_statistic:add(npc)
 		return
 	end
 
-	local community, rank = get_npc_type(npc)
+	local community, rank = getNpcType(npc)
 	if community == nil or community == "" then
 		community = "unknown"
 	end
