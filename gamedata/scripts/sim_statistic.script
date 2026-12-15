@@ -11,8 +11,28 @@ local function get_npc_type(npc)
 
 	if cls == clsid.script_stalker then
 		community = npc:community()
-	elseif xr_statistic ~= nil and xr_statistic.monster_classes ~= nil then
-		community = xr_statistic.monster_classes[cls]
+	else
+		-- Keep this map local: smart_terrain.script keeps its own monster_classes
+		-- table local, so it is not available through that script's environment.
+		local monster_classes = {
+			[clsid.bloodsucker_s] = "bloodsucker",
+			[clsid.boar_s] = "boar",
+			[clsid.burer_s] = "burer",
+			[clsid.cat_s] = "cat",
+			[clsid.chimera_s] = "chimera",
+			[clsid.controller_s] = "controller",
+			[clsid.pseudodog_s] = "pseudodog",
+			[clsid.psy_dog_s] = "psy_dog",
+			[clsid.dog_s] = "dog",
+			[clsid.flesh_s] = "flesh",
+			[clsid.fracture_s] = "fracture",
+			[clsid.poltergeist_s] = "poltergeist",
+			[clsid.gigant_s] = "pseudo_gigant",
+			[clsid.snork_s] = "snork",
+			[clsid.tushkano_s] = "tushkano",
+			[clsid.zombie_s] = "zombie"
+		}
+		community = monster_classes[cls]
 	end
 
 	if community == nil or community == "" then
@@ -67,12 +87,24 @@ function simulation_statistic:add(npc)
 		return
 	end
 
+	-- In the SoC Lua API, id is a numeric field, not an id() method.
 	local id = npc.id
+	if type(id) ~= "number" then
+		return
+	end
+
 	local community, rank = get_npc_type(npc)
+	if community == nil or community == "" then
+		community = "unknown"
+	end
+	if rank == nil or rank == "" then
+		rank = "unknown"
+	end
 
 	-- Avoid duplicate counts when the engine repeats a registration callback.
-	if self.objects[id] ~= nil then
-		self:remove(npc)
+	local registered = self.objects[id]
+	if registered ~= nil then
+		change_allocation(self, registered.community, registered.rank, -1)
 	end
 
 	self.objects[id] = { community = community, rank = rank }
@@ -84,7 +116,12 @@ function simulation_statistic:remove(npc)
 		return
 	end
 
+	-- In the SoC Lua API, id is a numeric field, not an id() method.
 	local id = npc.id
+	if type(id) ~= "number" then
+		return
+	end
+
 	local registered = self.objects[id]
 	if registered == nil then
 		return
@@ -120,17 +157,17 @@ function simulation_statistic:pstats()
 	printf("TOTAL: [%s]", total)
 end
 
--- The first update after loading invalidates the cached population.
+-- Population is maintained incrementally by add() and remove().
+-- Smart terrains initialize lazily, so clearing the global cache here would
+-- discard NPCs already registered by previously initialized smart terrains.
 function update()
 	reinit_complete = false
 end
 
--- Called when the smart terrain is registered.
+-- Keep the public callback for smart_terrain.script compatibility.
+-- Do not clear the cache: each smart terrain calls this independently.
 function reinit()
-	if not reinit_complete then
-		simulator = nil
-		reinit_complete = true
-	end
+	reinit_complete = true
 end
 
 function add(npc)
@@ -201,16 +238,22 @@ function register_respawn(obj)
 		return
 	end
 
-	reg_objects_respawn[obj.id] = {
+	local id = obj.id
+	local registered = reg_objects_respawn[id]
+	if registered ~= nil and registered.exist then
+		unmark_respawn(id)
+	end
+
+	reg_objects_respawn[id] = {
 		section = respawn_description(obj),
-		enabled = false,
+		enabled = registered and registered.enabled or false,
 		max_count = obj.max_count or 0,
-		count = 0,
+		count = obj.spawned_obj and table.getn(obj.spawned_obj) or 0,
 		exist = false
 	}
 
 	if show_respawn_spot then
-		mark_respawn(obj.id)
+		mark_respawn(id)
 	end
 end
 
@@ -236,12 +279,13 @@ function respawn_enabled(obj, enabled)
 		end
 	end
 
+	local enabled_state = enabled and true or false
 	local spawned_count = 0
 	if obj.spawned_obj ~= nil then
 		spawned_count = table.getn(obj.spawned_obj)
 	end
 
-	if registered.enabled == enabled and registered.count == spawned_count then
+	if registered.enabled == enabled_state and registered.count == spawned_count then
 		return
 	end
 
@@ -249,7 +293,7 @@ function respawn_enabled(obj, enabled)
 		unmark_respawn(obj.id)
 	end
 
-	registered.enabled = enabled and true or false
+	registered.enabled = enabled_state
 	registered.count = spawned_count
 
 	if show_respawn_spot then
