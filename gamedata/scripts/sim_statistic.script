@@ -67,7 +67,7 @@ function simulation_statistic:add(npc)
 		return
 	end
 
-	local id = npc:id()
+	local id = npc.id
 	local community, rank = get_npc_type(npc)
 
 	-- Avoid duplicate counts when the engine repeats a registration callback.
@@ -84,7 +84,7 @@ function simulation_statistic:remove(npc)
 		return
 	end
 
-	local id = npc:id()
+	local id = npc.id
 	local registered = self.objects[id]
 	if registered == nil then
 		return
