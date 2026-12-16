@@ -150,6 +150,12 @@ end
 function WeatherManager:load(F)
 	self.update_level 		= F:r_stringZ();
 	self.update_time 		= F:r_u32();
+
+	-- Actor persistent storage is restored before this method is called.
+	-- Reapply the saved dynamic weather after loading the save.
+	if is_dynamic_weather_level() then
+		update_dynamic_weather(true)
+	end
 end
 
 function WeatherManager:save(F)
