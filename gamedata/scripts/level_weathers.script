@@ -83,11 +83,12 @@ local function update_dynamic_weather(force)
     local last_hour = xr_logic.pstor_retrieve(db.actor, "des_weather_hour", -1)
     local last_weather = xr_logic.pstor_retrieve(db.actor, "des_weather_id", nil)
 
-    if force and last_weather then
+    if force and last_weather and last_hour == hour then
         level.set_weather(last_weather, true)
+        return
     end
 
-    if force or last_hour ~= hour then
+    if last_hour ~= hour or (force and not last_weather) then
         local current_state = get_weather_state()
         local next_state = get_next_weather_state(current_state)
         local weather_id = string.format("amk_%s_%s_%d", current_state, next_state, hour)
@@ -96,6 +97,8 @@ local function update_dynamic_weather(force)
         store_dynamic_weather(next_state, hour, weather_id)
 
         printf("DESOLATION WEATHER: %s -> %s, hour %02d", current_state, next_state, hour)
+    elseif force and last_weather then
+        level.set_weather(last_weather, true)
     end
 end
 
