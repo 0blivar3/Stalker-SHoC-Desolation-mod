@@ -1,3 +1,104 @@
+-- Desolation dynamic weather (AMK transition tables)
+-- Weather presets are defined in config\\weathers\\weather_default_dynamic.ltx.
+
+local dynamic_weather_levels = {
+    l01_escape = true,
+    l02_garbage = true,
+    l03_agroprom = true,
+    l04_darkvalley = true,
+    l05_bar = true,
+    l06_rostok = true,
+    l07_military = true,
+    l08_yantar = true,
+    l10_radar = true,
+    l11_pripyat = true,
+    l12_stancia = true,
+    l12_stancia_2 = true
+}
+
+local dynamic_weather_states = { "clear", "pasmurno", "rain", "groza" }
+
+local dynamic_weather_chances = {
+    clear    = { 50, 50,  0,  0 },
+    pasmurno = { 45, 25, 20, 10 },
+    rain     = { 10, 45, 30, 15 },
+    groza    = {  5, 50, 35, 10 }
+}
+
+local function is_dynamic_weather_level()
+    return dynamic_weather_levels[level.name()] == true
+end
+
+local function get_weather_state()
+    if not db.actor then
+        return "clear"
+    end
+
+    local state = xr_logic.pstor_retrieve(db.actor, "des_weather_state", "clear")
+    for i = 1, table.getn(dynamic_weather_states) do
+        if dynamic_weather_states[i] == state then
+            return state
+        end
+    end
+
+    return "clear"
+end
+
+local function store_dynamic_weather(state, hour, weather_id)
+    if not db.actor then
+        return
+    end
+
+    xr_logic.pstor_store(db.actor, "des_weather_state", state)
+    xr_logic.pstor_store(db.actor, "des_weather_hour", hour)
+    xr_logic.pstor_store(db.actor, "des_weather_id", weather_id)
+end
+
+local function get_next_weather_state(current_state)
+    local chances = dynamic_weather_chances[current_state]
+    if not chances then
+        current_state = "clear"
+        chances = dynamic_weather_chances.clear
+    end
+
+    local roll = math.random(1, 100)
+    local total = 0
+
+    for i = 1, table.getn(dynamic_weather_states) do
+        total = total + chances[i]
+        if roll <= total then
+            return dynamic_weather_states[i]
+        end
+    end
+
+    return current_state
+end
+
+local function update_dynamic_weather(force)
+    if not db.actor then
+        return
+    end
+
+    local hour = level.get_time_hours()
+    local last_hour = xr_logic.pstor_retrieve(db.actor, "des_weather_hour", -1)
+    local last_weather = xr_logic.pstor_retrieve(db.actor, "des_weather_id", nil)
+
+    if force and last_weather then
+        level.set_weather(last_weather, true)
+    end
+
+    if force or last_hour ~= hour then
+        local current_state = get_weather_state()
+        local next_state = get_next_weather_state(current_state)
+        local weather_id = string.format("amk_%s_%s_%d", current_state, next_state, hour)
+
+        level.set_weather(weather_id, force == true)
+        store_dynamic_weather(next_state, hour, weather_id)
+
+        printf("DESOLATION WEATHER: %s -> %s, hour %02d", current_state, next_state, hour)
+    end
+end
+
 class "WeatherManager"
 function WeatherManager:__init()
 	--printf					("WeatherManager:WeatherManager()")
@@ -8,7 +109,7 @@ end
 
 function WeatherManager:reset()
 	--printf					("WeatherManager:WeatherManager():Reset()")
-	-- Загрузить кондлист с погодой.
+	-- Г‡Г ГЈГ°ГіГ§ГЁГІГј ГЄГ®Г­Г¤Г«ГЁГ±ГІ Г± ГЇГ®ГЈГ®Г¤Г®Г©.
 	local ini = ini_file("game.ltx")
 	local weather = utils.cfg_get_string(ini, level.name(), "weathers", db.actor, false, "", "default")
 	local postprocess = utils.cfg_get_string(ini, level.name(), "postprocess", db.actor, false, "")
@@ -21,12 +122,18 @@ function WeatherManager:reset()
 	end	
 
 	if weather == "default" then
-		-- сетим дефолтовую погоду
+		-- Г±ГҐГІГЁГ¬ Г¤ГҐГґГ®Г«ГІГ®ГўГіГѕ ГЇГ®ГЈГ®Г¤Гі
 		self.weather_list = xr_logic.parse_condlist(db.actor, level.name(), "weather", "default")
 	else		
 		self.weather_list = xr_logic.parse_condlist(db.actor, level.name(), "weather", weather)
 	end	
-	self:select_weather(true)
+	if is_dynamic_weather_level() then
+		update_dynamic_weather(true)
+		self.weather_change_day = level.get_time_days()
+		self.update_level = level.name()
+	else
+		self:select_weather(true)
+	end
 end
 
 function WeatherManager:select_weather(now)
@@ -49,15 +156,17 @@ end
 
 function WeatherManager:update()
 	if self.update_time <= time_global() then
-		printf("weather_update day [%s]", level.get_time_days())
-		
 		if self.update_level ~= level.name() then
-			self:select_weather(true)			
+			self:reset()
+		elseif is_dynamic_weather_level() then
+			update_dynamic_weather(false)
+		else
+			printf("weather_update day [%s]", level.get_time_days())
+			if self.weather_change_day ~= level.get_time_days() then
+				self:select_weather(false)
+			end
 		end
-		
-		if self.weather_change_day ~= level.get_time_days() then
-			self:select_weather(false)
-		end
-		self.update_time = self.update_time + 10000
+
+		self.update_time = time_global() + 10000
 	end
 end
