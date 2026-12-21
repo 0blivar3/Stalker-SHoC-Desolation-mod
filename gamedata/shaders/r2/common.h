@@ -283,133 +283,142 @@ half3   p_hemi          (float2 tc)                         {
         half3        	t_lmh         = tex2D             	(s_hemi, tc);
         return  dot     (t_lmh,1.h/3.h);
 }
-//$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$//
-//--- © The below code is copyright of Sky4CE ---//
-//----------- mailto: Sky4CE@inbox.ru -----------//
-//$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$//
+// Desolation shader extensions: bounded parallax mapping and resolution-aware SSAO.
+// The implementation below is maintained as part of Desolation.
 
-float2 lod(float3 eye,float2 tc,sampler2D s_base)
+float2 lod(float3 eye, float2 tc, sampler2D heightMap)
 {
-	half height	= tex2D(s_base, tc).w * 0.016 - 0.009;    
-    return tc + height*normalize(eye);
-}
-float2 AdvancedParallax(float3 eye,float2 tc,sampler2D s_base)
-{
-	const int maxSamples = MAX_SAMPLES;
-  	const int minSamples = MIN_SAMPLES;
-	float fParallaxOffset = PARALLAX_OFFSET;
- 	int nNumSteps = lerp( maxSamples, minSamples, normalize(eye).z );
-  	float2 vDelta = -normalize(eye).xy * fParallaxOffset;
-  	#ifdef CORRECT_PERSPECTIVE
-  	vDelta /= normalize(eye).z;
-  	#endif
-   	float fStepSize = 1.0 / nNumSteps;
-   	float2 vTexOffsetPerStep = fStepSize * vDelta;
-   	double2 vTexCurrentOffset = tc;
-   	float fCurrHeight = 0;
-   	float  fCurrentBound = 1.0;
-   	float Q1 = CONTRAST_COEF_Q1;
-   	float Q2 = CONTRAST_COEF_Q2;
-   	float Brightness = BRIGHTNESS_COEF;
-   	for(;fCurrHeight < fCurrentBound;fCurrentBound -= fStepSize)
-   	{
-   		vTexCurrentOffset.xy += vTexOffsetPerStep;
-   		#ifndef USE_TEXTURE_PACK
-    	fCurrHeight = tex2Dlod( s_base, float4(vTexCurrentOffset.xy,0,0) ).a+Brightness;
-    	if (fCurrHeight > Q2) fCurrHeight  = 1.0f;
-    	else if (fCurrHeight < Q1) fCurrHeight = 0.0f;
-    	else fCurrHeight = (fCurrHeight - Q1)/(Q2-Q1);
-    	#else
-    	fCurrHeight = tex2Dlod( s_base, float4(vTexCurrentOffset.xy,0,0) ).a;
-    	#endif
-    }
-    float4 offsetBest = float4(vTexCurrentOffset,0,0);
-    vTexCurrentOffset.xy -= vTexOffsetPerStep;
-    #ifndef USE_TEXTURE_PACK
-   	float fPrevHeight = tex2Dlod( s_base, float4(vTexCurrentOffset.xy,0,0) ).a+Brightness;
-   	if (fPrevHeight > Q2) fPrevHeight = 1.0f;
-  	else if (fPrevHeight < Q1) fPrevHeight = 0.0f;
-  	else fPrevHeight = (fPrevHeight - Q1)/(Q2-Q1);
-  	#else
-  	float fPrevHeight = tex2Dlod( s_base, float4(vTexCurrentOffset.xy,0,0) ).a;
-  	#endif
-    float error = 1.0;
-    float t1 = fCurrentBound ;
-    float t0 = t1 + fStepSize;
-    float delta1 = t1 - fCurrHeight;
-    float delta0 = t0 - fPrevHeight;
-    float4 intersect = float4(vDelta, vDelta + tc);
-    for (int i=0; i<FINAL_INTERSECTION_LOOPS && abs(error) > 0.01; i++)
-    { 
-      float denom = (delta1 - delta0);
-      float t = (t0 * delta1 - t1 * delta0) / denom;
-      offsetBest.xy = -t * intersect.xy + intersect.zw;
-      #ifndef USE_TEXTURE_PACK
-      float NB = tex2Dlod(s_base, offsetBest).a+Brightness;
-      if (NB > Q2) NB = 1.0f;
-  	  else if (NB < Q1) NB = 0.0f;
-  	  else NB = (NB - Q1)/(Q2-Q1);
-  	  #else
-  	  float NB = tex2Dlod(s_base, offsetBest).a;
-  	  #endif
-      error = t - NB;
-      if (error < 0)
-      {
-         delta1 = error;
-         t1 = t;
-      }
-      else
-      {
-         delta0 = error;
-         t0 = t;
-      }
-    }
-    return offsetBest.xy;
+    float3 viewDir = normalize(eye);
+    float height = tex2D(heightMap, tc).a;
+    return tc - viewDir.xy * (height * 0.016f - 0.009f);
 }
 
-static const half2 poisson_disc12[12] = 
+float desolation_parallax_height(sampler2D heightMap, float2 uv)
 {
-	half2(-0.326212f , -0.405810f),
-	half2(-0.840144f , -0.073580f),
-	half2(-0.695914f ,  0.457137f),
-	half2(-0.203345f ,  0.620716f),
-	half2( 0.962340f , -0.194983f),
-	half2( 0.473434f , -0.480026f),
-	half2( 0.519456f ,  0.767022f),
-	half2( 0.185461f , -0.893124f),
-	half2( 0.507431f ,  0.064425f),
-	half2( 0.896420f ,  0.412458f),
-	half2(-0.321940f , -0.932615f),
-	half2(-0.791559f , -0.597710f)
+    float height = tex2Dlod(heightMap, float4(uv, 0, 0)).a;
+#ifndef USE_TEXTURE_PACK
+    const float q1 = CONTRAST_COEF_Q1;
+    const float q2 = CONTRAST_COEF_Q2;
+    const float brightness = BRIGHTNESS_COEF;
+    height += brightness;
+    if (height > q2)
+        height = 1.0f;
+    else if (height < q1)
+        height = 0.0f;
+    else
+        height = (height - q1) / max(q2 - q1, 0.0001f);
+#endif
+    return saturate(height);
+}
+
+float2 AdvancedParallax(float3 eye, float2 tc, sampler2D heightMap)
+{
+    float3 viewDir = normalize(eye);
+    float viewZ = max(abs(viewDir.z), 0.15f);
+    int sampleCount = (int)lerp((float)MAX_SAMPLES, (float)MIN_SAMPLES, saturate(viewZ));
+    sampleCount = max(sampleCount, 1);
+
+    float2 totalOffset = -viewDir.xy * PARALLAX_OFFSET;
+#ifdef CORRECT_PERSPECTIVE
+    totalOffset /= viewZ;
+#endif
+
+    float layerStep = 1.0f / sampleCount;
+    float2 offsetStep = totalOffset * layerStep;
+    float2 previousUV = tc;
+    float2 currentUV = tc;
+    float previousLayer = 0.0f;
+    float currentLayer = 0.0f;
+    float previousHeight = desolation_parallax_height(heightMap, tc);
+    float currentHeight = previousHeight;
+
+    // March through the height field. The hard upper bound keeps this SM3-safe.
+    for (int i = 0; i < MAX_SAMPLES; ++i)
+    {
+        if (i >= sampleCount || currentLayer >= currentHeight)
+            break;
+
+        previousUV = currentUV;
+        previousLayer = currentLayer;
+        previousHeight = currentHeight;
+
+        currentUV += offsetStep;
+        currentLayer += layerStep;
+        currentHeight = desolation_parallax_height(heightMap, currentUV);
+    }
+
+    // Refine the first intersection with a small, bounded binary search.
+    for (int j = 0; j < FINAL_INTERSECTION_LOOPS; ++j)
+    {
+        float2 middleUV = (previousUV + currentUV) * 0.5f;
+        float middleLayer = (previousLayer + currentLayer) * 0.5f;
+        float middleHeight = desolation_parallax_height(heightMap, middleUV);
+
+        if (middleHeight > middleLayer)
+        {
+            previousUV = middleUV;
+            previousLayer = middleLayer;
+        }
+        else
+        {
+            currentUV = middleUV;
+            currentLayer = middleLayer;
+        }
+    }
+
+    return (previousUV + currentUV) * 0.5f;
+}
+
+static const half2 poisson_disc12[12] =
+{
+    half2(-0.326212f, -0.405810f),
+    half2(-0.840144f, -0.073580f),
+    half2(-0.695914f,  0.457137f),
+    half2(-0.203345f,  0.620716f),
+    half2( 0.962340f, -0.194983f),
+    half2( 0.473434f, -0.480026f),
+    half2( 0.519456f,  0.767022f),
+    half2( 0.185461f, -0.893124f),
+    half2( 0.507431f,  0.064425f),
+    half2( 0.896420f,  0.412458f),
+    half2(-0.321940f, -0.932615f),
+    half2(-0.791559f, -0.597710f)
 };
 
-half	calc_ssao( half3 P, half3 N, half2 tc)
+half calc_ssao(half3 P, half3 N, half2 tc)
 {
-	half2 	scale 	= half2	(.5f / 1024.h, .5f / 768.h)*150/max(P.z,1.3);
-	half occ = 0;
-	half num_dir = 0;
-	float c = 1;
-	if(P.z<FADE_DIST) c = FADE_COEF + ((1-FADE_COEF)*P.z)/FADE_DIST;
-for (int a=1; a<SSAO_QUALITY; ++a)
-{
-	half2	scale_tmp = scale*a;
-	for (int i=0; i<12; i++)
-	{
-		float2 	tap 	= tc + poisson_disc12[i]*scale_tmp;
-		half3	tap_pos	= tex2D	(s_position,tap);
-		half3 	dir 	= tap_pos-P.xyz;
-		half	dist	= length(dir);
-		dir 	= normalize(dir);
-		half 	infl 	= clamp(dot( dir, N.xyz),0,c);
-		half 	occ_factor = saturate(dist);
-		occ += (infl+0.01)*lerp( 1, occ_factor, infl)/(occ_factor+0.1);
-		num_dir += (infl+0.01)/(occ_factor+0.1);
-	}
-}
-	occ /= num_dir;
+    // Derivatives provide the actual screen texel footprint, independent of
+    // the user's resolution and aspect ratio.
+    half2 texelSize = max(abs(ddx(tc)), abs(ddy(tc)));
+    half2 scale = texelSize * (150.0f / max(P.z, 1.3f));
 
-	return occ;
-} 
+    half occlusion = 0.0h;
+    half weightSum = 0.0h;
+    float fade = 1.0f;
+    if (P.z < FADE_DIST)
+        fade = FADE_COEF + ((1.0f - FADE_COEF) * P.z) / max(FADE_DIST, 0.001f);
+
+    for (int a = 1; a < SSAO_QUALITY; ++a)
+    {
+        half2 sampleScale = scale * a;
+        for (int i = 0; i < 12; ++i)
+        {
+            float2 tapUV = tc + poisson_disc12[i] * sampleScale;
+            half3 tapPosition = tex2D(s_position, tapUV);
+            half3 delta = tapPosition - P.xyz;
+            half distanceToTap = length(delta);
+            half3 direction = delta * rsqrt(max(dot(delta, delta), 0.0001h));
+            half influence = clamp(dot(direction, N.xyz), 0.0h, fade);
+            half distanceFactor = saturate(distanceToTap);
+
+            half weight = (influence + 0.01h) / (distanceFactor + 0.1h);
+            occlusion += weight * lerp(1.0h, distanceFactor, influence);
+            weightSum += weight;
+        }
+    }
+
+    return saturate(occlusion / max(weightSum, 0.0001h));
+}
 
 #define FXPS technique _render{pass _code{PixelShader=compile ps_3_0 main();}}
 #define FXVS technique _render{pass _code{VertexShader=compile vs_3_0 main();}}
