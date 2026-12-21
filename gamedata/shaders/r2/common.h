@@ -290,7 +290,7 @@ float2 lod(float3 eye, float2 tc, sampler2D heightMap)
 {
     float3 viewDir = normalize(eye);
     float height = tex2D(heightMap, tc).a;
-    return tc - viewDir.xy * (height * 0.016f - 0.009f);
+    return tc + viewDir.xy * (height * 0.016f - 0.009f);
 }
 
 float desolation_parallax_height(sampler2D heightMap, float2 uv)
