@@ -24,20 +24,6 @@ _out         main               ( v2p I )
         half3         	s0  	= texCUBE        (s_sky0,I.tc0);
         half3         	s1      = texCUBE        (s_sky1,I.tc1);
         half3        	sky     = I.factor*lerp  (s0,s1,I.factor.w);
-        // Keep sky colors slightly restrained for a more natural, overcast Zone atmosphere.
-        half          sky_luma = dot(sky, half3(0.299h, 0.587h, 0.114h));
-        sky = lerp(half3(sky_luma, sky_luma, sky_luma), sky, 0.96h);
-
-        // Lightweight sky-only sun scattering: no extra sampler or render pass.
-        // This is not an occlusion-aware volumetric effect.
-        float3 sky_dir = normalize((float3)I.tc0);
-        float3 sun_dir = normalize((float3)(-L_sun_dir_w));
-        half sun_alignment = saturate(dot(sky_dir, sun_dir));
-        half sun_halo = (half)pow(sun_alignment, 10.0f);
-        half sun_core = (half)pow(sun_alignment, 48.0f);
-        half3 sun_scattering = (half3)L_sun_color *
-                               (sun_halo * 0.025h + sun_core * 0.10h);
-        sky += sun_scattering;
 
         // final tone-mapping
         _out        	o;

@@ -75,6 +75,5 @@ vf main_vs_2_0 (v_vert v)
 
 		o.c0		= float4		(L_final,1);
 
-
         return o;
 }
