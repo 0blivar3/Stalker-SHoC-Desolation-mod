@@ -55,8 +55,11 @@ half4   main_ps_2_0  ( vf I )          : COLOR
         half3        env1               = texCUBE          (s_env1, vreflect);
         half3         env               = lerp                (env0,env1,L_ambient.w);
 
-        half          fresnel                = saturate        (dot(vreflect,v2point));
-        half         amount             = 0.15h+0.25h*pow        (fresnel,9);                        // 1=full env, 0=no env
+        // Schlick Fresnel: water reflects little when viewed head-on and
+        // approaches full reflection at grazing angles.
+        half         cosTheta          = saturate(dot(-v2point, Nw));
+        half         fresnel           = 0.02h + 0.98h * pow(1.0h - cosTheta, 5.0h);
+        half         amount            = saturate(fresnel);
 
         half3        c_reflection       = env*amount        ;
         half3        final              = lerp(c_reflection,base.rgb,base.a)        ;
