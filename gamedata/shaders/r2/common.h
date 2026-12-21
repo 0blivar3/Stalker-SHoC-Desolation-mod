@@ -293,16 +293,16 @@ float desolation_parallax_height(sampler2D heightMap, float2 uv)
 {
     float height = tex2Dlod(heightMap, float4(uv, 0, 0)).a;
 #ifndef USE_TEXTURE_PACK
-    const float q1 = CONTRAST_COEF_Q1;
-    const float q2 = CONTRAST_COEF_Q2;
-    const float brightness = BRIGHTNESS_COEF;
-    height += brightness;
-    if (height > q2)
+    // Use configuration macros directly: the legacy X-Ray HLSL compiler can
+    // incorrectly report local const scalars as uninitialized.
+    height += BRIGHTNESS_COEF;
+    if (height > CONTRAST_COEF_Q2)
         height = 1.0f;
-    else if (height < q1)
+    else if (height < CONTRAST_COEF_Q1)
         height = 0.0f;
     else
-        height = (height - q1) / max(q2 - q1, 0.0001f);
+        height = (height - CONTRAST_COEF_Q1) /
+            max(CONTRAST_COEF_Q2 - CONTRAST_COEF_Q1, 0.0001f);
 #endif
     return saturate(height);
 }
