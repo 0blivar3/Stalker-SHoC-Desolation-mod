@@ -188,10 +188,6 @@ struct         p_flat                  {
     #endif
   #endif
 };
-float get_val2(){
-return 0;}
-const float4 ePq = float(1);
-const float get_val() { float rPq; rPq = ePq; half fu = get_val2();  return rPq;}  
 //////////////////////////////////////////////////////////////////////////////////////////
 struct                  f_deffer        		{
         half4           position        		: COLOR0;        // px,py,pz, m-id
@@ -329,22 +325,28 @@ float2 AdvancedParallax(float3 eye, float2 tc, sampler2D heightMap)
     float2 currentUV = tc;
     float previousLayer = 0.0f;
     float currentLayer = 0.0f;
-    float previousHeight = desolation_parallax_height(heightMap, tc);
-    float currentHeight = previousHeight;
+    float currentHeight = desolation_parallax_height(heightMap, tc);
+    bool marchActive = true;
 
-    // March through the height field. The hard upper bound keeps this SM3-safe.
+    // March through the height field. Avoid break for legacy X-Ray shader compilers.
     for (int i = 0; i < MAX_SAMPLES; ++i)
     {
-        if (i >= sampleCount || currentLayer >= currentHeight)
-            break;
+        if (marchActive)
+        {
+            if (i >= sampleCount || currentLayer >= currentHeight)
+            {
+                marchActive = false;
+            }
+            else
+            {
+                previousUV = currentUV;
+                previousLayer = currentLayer;
 
-        previousUV = currentUV;
-        previousLayer = currentLayer;
-        previousHeight = currentHeight;
-
-        currentUV += offsetStep;
-        currentLayer += layerStep;
-        currentHeight = desolation_parallax_height(heightMap, currentUV);
+                currentUV += offsetStep;
+                currentLayer += layerStep;
+                currentHeight = desolation_parallax_height(heightMap, currentUV);
+            }
+        }
     }
 
     // Refine the first intersection with a small, bounded binary search.
