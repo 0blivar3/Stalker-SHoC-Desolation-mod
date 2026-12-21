@@ -54,7 +54,7 @@ float4         main         ( float4 tc : TEXCOORD0, float4 tcJ : TEXCOORD1, flo
 {
 	float4 _P               = tex2Dproj         (s_position,         tc);
 	half4  _N               = tex2Dproj         (s_normal,           tc);
-        float3 XT               = tan(_N.xyz);
+        float3 XT               = _N.xyz; // The Desolation LUT lighting path does not require a tangent reconstruction.
 
 	half 	m	= xmaterial	;
 # ifndef USE_R2_STATIC_SUN
