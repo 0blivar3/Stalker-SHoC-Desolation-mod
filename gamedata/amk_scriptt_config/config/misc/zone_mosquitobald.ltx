@@ -7,7 +7,7 @@ script_binding = amk_anoms.bind
 
 
 hit_impulse_scale	= 0.3;0.5 ;0.1
-effective_radius	= 0.85 ;размер радиуса в процентах от оригинального, где действует зона
+effective_radius	= 0.85 ;Г°Г Г§Г¬ГҐГ° Г°Г Г¤ГЁГіГ±Г  Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ Г®ГІ Г®Г°ГЁГЈГЁГ­Г Г«ГјГ­Г®ГЈГ®, ГЈГ¤ГҐ Г¤ГҐГ©Г±ГІГўГіГҐГІ Г§Г®Г­Г 
 actor_blowout_radius_percent	= 0.75
 
 ef_anomaly_type			= 1
@@ -39,10 +39,10 @@ idle_big_particles			= anomaly2\gravity_damage_02_smoke
 entrance_small_particles	= anomaly2\gravity_entrance_small
 entrance_big_particles		= anomaly2\gravity_entrance_big ;anomaly2\gravity_entrance_big
 
-idle_sound			= anomaly\gravi_rumble1; ambient\fx2		;постоянный звук
-blowout_sound		= anomaly\anomaly_gravy_blast1; anomaly_gravy_blast01	;во время выброса(удара) в центре аномалии	
-hit_sound			= anomaly\anomaly_gravy_hit1								;на персонаже, когда тот получает хит
-entrance_sound		= anomaly\anomaly_gravy_hit1								;при попадании объекта в аномалию
+idle_sound			= anomaly\gravi_rumble1; ambient\fx2		;ГЇГ®Г±ГІГ®ГїГ­Г­Г»Г© Г§ГўГіГЄ
+blowout_sound		= anomaly\anomaly_gravy_blast1; anomaly_gravy_blast01	;ГўГ® ГўГ°ГҐГ¬Гї ГўГ»ГЎГ°Г®Г±Г (ГіГ¤Г Г°Г ) Гў Г¶ГҐГ­ГІГ°ГҐ Г Г­Г®Г¬Г Г«ГЁГЁ	
+hit_sound			= anomaly\anomaly_gravy_hit1								;Г­Г  ГЇГҐГ°Г±Г®Г­Г Г¦ГҐ, ГЄГ®ГЈГ¤Г  ГІГ®ГІ ГЇГ®Г«ГіГ·Г ГҐГІ ГµГЁГІ
+entrance_sound		= anomaly\anomaly_gravy_hit1								;ГЇГ°ГЁ ГЇГ®ГЇГ Г¤Г Г­ГЁГЁ Г®ГЎГєГҐГЄГІГ  Гў Г Г­Г®Г¬Г Г«ГЁГѕ
 
 
 awaking_time		= 50;100
@@ -54,9 +54,9 @@ blowout_explosion_time	= 200
 blowout_particles_time	= 200
 blowout_sound_time  	= 100
 
-disable_time		= 5000		;время игнорирования неживого объекта в зоне (-1 если не нужно)
-disable_time_small	= 5000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
-disable_idle_time	= 100		;время отключения idle партиклов
+disable_time		= 5000		;ГўГ°ГҐГ¬Гї ГЁГЈГ­Г®Г°ГЁГ°Г®ГўГ Г­ГЁГї Г­ГҐГ¦ГЁГўГ®ГЈГ® Г®ГЎГєГҐГЄГІГ  Гў Г§Г®Г­ГҐ (-1 ГҐГ±Г«ГЁ Г­ГҐ Г­ГіГ¦Г­Г®)
+disable_time_small	= 5000		;ГўГ°ГҐГ¬Гї ГЁГЈГ­Г®Г°ГЁГ°Г®ГўГ Г­ГЁГї Г¬Г Г«ГҐГ­ГјГЄГ®ГЈГ® Г­ГҐГ¦ГЁГўГ®ГЈГ® Г®ГЎГєГҐГЄГІГ  Гў Г§Г®Г­ГҐ (-1 ГҐГ±Г«ГЁ Г­ГҐ Г­ГіГ¦Г­Г®)
+disable_idle_time	= 100		;ГўГ°ГҐГ¬Гї Г®ГІГЄГ«ГѕГ·ГҐГ­ГЁГї idle ГЇГ Г°ГІГЁГЄГ«Г®Гў
 
 ignore_nonalive		= false
 ignore_small		= true
@@ -66,7 +66,7 @@ blowout_light		= on
 light_color		    = 0.5,0.4,0.3
 light_range		    = 30.0
 light_time 		    = 0.9;0.35
-light_height		= 1.5			;подъем источника света на высоту
+light_height		= 1.5			;ГЇГ®Г¤ГєГҐГ¬ ГЁГ±ГІГ®Г·Г­ГЁГЄГ  Г±ГўГҐГІГ  Г­Г  ГўГ»Г±Г®ГІГі
 
 
 idle_light			= off
@@ -74,28 +74,28 @@ idle_light			= off
 visible_by_detector = on
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;рождение артефактов 
+;Г°Г®Г¦Г¤ГҐГ­ГЁГҐ Г Г°ГІГҐГґГ ГЄГІГ®Гў 
 
 artefacts		= af_medusa,0.7, af_cristall_flower, 0.25,af_night_star, 0.05
 
-;;во время срабатывания в online
+;;ГўГ® ГўГ°ГҐГ¬Гї Г±Г°Г ГЎГ ГІГ»ГўГ Г­ГЁГї Гў online
 spawn_blowout_artefacts = on
 
-artefact_spawn_probability = 0.09				;вероятность, что во время срабатывания аномалии будет рожден артефакт
-artefact_spawn_particles = anomaly2\pux_blast	;партиклы, которые отыграются на месте рождения артефакта (опционально)
-artefact_born_sound =  anomaly\pux_blast		;звук, который отыграются на месте рождения артефакта (опционально)
+artefact_spawn_probability = 0.09				;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј, Г·ГІГ® ГўГ® ГўГ°ГҐГ¬Гї Г±Г°Г ГЎГ ГІГ»ГўГ Г­ГЁГї Г Г­Г®Г¬Г Г«ГЁГЁ ГЎГіГ¤ГҐГІ Г°Г®Г¦Г¤ГҐГ­ Г Г°ГІГҐГґГ ГЄГІ
+artefact_spawn_particles = anomaly2\pux_blast	;ГЇГ Г°ГІГЁГЄГ«Г», ГЄГ®ГІГ®Г°Г»ГҐ Г®ГІГ»ГЈГ°Г ГѕГІГ±Гї Г­Г  Г¬ГҐГ±ГІГҐ Г°Г®Г¦Г¤ГҐГ­ГЁГї Г Г°ГІГҐГґГ ГЄГІГ  (Г®ГЇГ¶ГЁГ®Г­Г Г«ГјГ­Г®)
+artefact_born_sound =  anomaly\pux_blast		;Г§ГўГіГЄ, ГЄГ®ГІГ®Г°Г»Г© Г®ГІГ»ГЈГ°Г ГѕГІГ±Гї Г­Г  Г¬ГҐГ±ГІГҐ Г°Г®Г¦Г¤ГҐГ­ГЁГї Г Г°ГІГҐГґГ ГЄГІГ  (Г®ГЇГ¶ГЁГ®Г­Г Г«ГјГ­Г®)
 
-throw_out_power = 50			;импульс с которым артефакт будет выброшен из зоны в произвольном направлении
-artefact_spawn_height = 3		;(м) высота на центром зоны где будет рожден артефакт
+throw_out_power = 50			;ГЁГ¬ГЇГіГ«ГјГ± Г± ГЄГ®ГІГ®Г°Г»Г¬ Г Г°ГІГҐГґГ ГЄГІ ГЎГіГ¤ГҐГІ ГўГ»ГЎГ°Г®ГёГҐГ­ ГЁГ§ Г§Г®Г­Г» Гў ГЇГ°Г®ГЁГ§ГўГ®Г«ГјГ­Г®Г¬ Г­Г ГЇГ°Г ГўГ«ГҐГ­ГЁГЁ
+artefact_spawn_height = 3		;(Г¬) ГўГ»Г±Г®ГІГ  Г­Г  Г¶ГҐГ­ГІГ°Г®Г¬ Г§Г®Г­Г» ГЈГ¤ГҐ ГЎГіГ¤ГҐГІ Г°Г®Г¦Г¤ГҐГ­ Г Г°ГІГҐГґГ ГЄГІ
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; ветер
+;; ГўГҐГІГҐГ°
 blowout_wind		= on
 
 blowout_wind_time_start     = 0
 blowout_wind_time_peak      = 300
 blowout_wind_time_end		= 501; 899
-blowout_wind_power			= 0.5			;сила поднимаего ветра (от 0 до 1), в момент blowout_wind_time_peak 
+blowout_wind_power			= 0.5			;Г±ГЁГ«Г  ГЇГ®Г¤Г­ГЁГ¬Г ГҐГЈГ® ГўГҐГІГ°Г  (Г®ГІ 0 Г¤Г® 1), Гў Г¬Г®Г¬ГҐГ­ГІ blowout_wind_time_peak 
 
 
 
@@ -119,8 +119,8 @@ attenuation			= 1
 period				= 1
 min_artefact_count	= 0
 max_artefact_count	= 1
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
-artefact_spawn_rnd	= 50  ;вероятность заспавнить артефакт в процентах.
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
+artefact_spawn_rnd	= 50  ;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј Г§Г Г±ГЇГ ГўГ­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІ Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ.
 
 accamulate_time		= 1000 ;10;200
 ignore_nonalive		= false
@@ -130,13 +130,13 @@ ignore_artefacts	= true
 blowout_wind_power			= 0.2
 
 
-; Не производящая артефактов слабая аномалия
+; ГЌГҐ ГЇГ°Г®ГЁГ§ГўГ®Г¤ГїГ№Г Гї Г Г°ГІГҐГґГ ГЄГІГ®Гў Г±Г«Г ГЎГ Гї Г Г­Г®Г¬Г Г«ГЁГї
 [zone_mosquito_bald_weak_noart]:zone_mosquito_bald_weak
 $spawn 			= "zones\mosquito bald_weak_noart"
 spawn_blowout_artefacts = off
 min_artefact_count	= 0
 max_artefact_count	= 0
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
 
 [zone_mosquito_bald_average]:zone_mosquito_bald
 $spawn 			= "zones\mosquito bald_average"
@@ -158,8 +158,8 @@ attenuation			= 1
 period				= 1
 min_artefact_count	= 1
 max_artefact_count	= 1
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
-artefact_spawn_rnd	= 70  ;вероятность заспавнить артефакт в процентах.
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
+artefact_spawn_rnd	= 70  ;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј Г§Г Г±ГЇГ ГўГ­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІ Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ.
 
 accamulate_time		= 1000 ;10;200
 ignore_nonalive		= false
@@ -190,21 +190,21 @@ attenuation			= 1
 period				= 1
 min_artefact_count	= 1
 max_artefact_count	= 2
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
-artefact_spawn_rnd	= 90  ;вероятность заспавнить артефакт в процентах.
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
+artefact_spawn_rnd	= 90  ;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј Г§Г Г±ГЇГ ГўГ­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІ Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ.
 
 accamulate_time		= 1000 ;10;200
 
 blowout_wind_power			= 1
 
 
-; Не производящая артефактов слабая аномалия
+; ГЌГҐ ГЇГ°Г®ГЁГ§ГўГ®Г¤ГїГ№Г Гї Г Г°ГІГҐГґГ ГЄГІГ®Гў Г±Г«Г ГЎГ Гї Г Г­Г®Г¬Г Г«ГЁГї
 [zone_mosquito_bald_strong_noart]:zone_mosquito_bald_strong
 $spawn 			= "zones\mosquito_bald_strong_noart"
 spawn_blowout_artefacts = off
 min_artefact_count	= 0
 max_artefact_count	= 0
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
 
 
 
@@ -220,7 +220,7 @@ $spawn 			= "zones\sarcofag zone"
 $prefetch 		= 16
 class			= Z_MBALD
 hit_impulse_scale	= 0.3;0.5 ;0.1
-effective_radius	= 0.85 ;размер радиуса в процентах от оригинального, где действует зона
+effective_radius	= 0.85 ;Г°Г Г§Г¬ГҐГ° Г°Г Г¤ГЁГіГ±Г  Гў ГЇГ°Г®Г¶ГҐГ­ГІГ Гµ Г®ГІ Г®Г°ГЁГЈГЁГ­Г Г«ГјГ­Г®ГЈГ®, ГЈГ¤ГҐ Г¤ГҐГ©Г±ГІГўГіГҐГІ Г§Г®Г­Г 
 actor_blowout_radius_percent	= 0.75
 
 ef_anomaly_type			= 1
@@ -231,7 +231,7 @@ sound			= zone_mosquito_bald
 ;postprocess		= mosquito_bald
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;рождение артефактов 
+;Г°Г®Г¦Г¤ГҐГ­ГЁГҐ Г Г°ГІГҐГґГ ГЄГІГ®Гў 
 artefacts		= 
 BirthProbability	= 0.0
 spawn_blowout_artefacts = off
@@ -256,10 +256,10 @@ idle_big_particles			= anomaly2\gravity_damage_02_smoke
 entrance_small_particles	= anomaly2\gravity_entrance_small
 entrance_big_particles		= anomaly2\gravity_entrance_big ;anomaly2\gravity_entrance_big
 
-idle_sound			= anomaly\gravi_rumble1; ambient\fx2		;постоянный звук
-blowout_sound		= anomaly\anomaly_gravy_blast1; anomaly_gravy_blast01	;во время выброса(удара) в центре аномалии	
-hit_sound			= anomaly\anomaly_gravy_hit1								;на персонаже, когда тот получает хит
-entrance_sound		= anomaly\anomaly_gravy_hit1								;при попадании объекта в аномалию
+idle_sound			= anomaly\gravi_rumble1; ambient\fx2		;ГЇГ®Г±ГІГ®ГїГ­Г­Г»Г© Г§ГўГіГЄ
+blowout_sound		= anomaly\anomaly_gravy_blast1; anomaly_gravy_blast01	;ГўГ® ГўГ°ГҐГ¬Гї ГўГ»ГЎГ°Г®Г±Г (ГіГ¤Г Г°Г ) Гў Г¶ГҐГ­ГІГ°ГҐ Г Г­Г®Г¬Г Г«ГЁГЁ	
+hit_sound			= anomaly\anomaly_gravy_hit1								;Г­Г  ГЇГҐГ°Г±Г®Г­Г Г¦ГҐ, ГЄГ®ГЈГ¤Г  ГІГ®ГІ ГЇГ®Г«ГіГ·Г ГҐГІ ГµГЁГІ
+entrance_sound		= anomaly\anomaly_gravy_hit1								;ГЇГ°ГЁ ГЇГ®ГЇГ Г¤Г Г­ГЁГЁ Г®ГЎГєГҐГЄГІГ  Гў Г Г­Г®Г¬Г Г«ГЁГѕ
 
 
 awaking_time		= 50;100
@@ -271,9 +271,9 @@ blowout_explosion_time	= 200
 blowout_particles_time	= 200
 blowout_sound_time  	= 100
 
-disable_time		= 5000		;время игнорирования неживого объекта в зоне (-1 если не нужно)
-disable_time_small	= 5000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
-disable_idle_time	= 100		;время отключения idle партиклов
+disable_time		= 5000		;ГўГ°ГҐГ¬Гї ГЁГЈГ­Г®Г°ГЁГ°Г®ГўГ Г­ГЁГї Г­ГҐГ¦ГЁГўГ®ГЈГ® Г®ГЎГєГҐГЄГІГ  Гў Г§Г®Г­ГҐ (-1 ГҐГ±Г«ГЁ Г­ГҐ Г­ГіГ¦Г­Г®)
+disable_time_small	= 5000		;ГўГ°ГҐГ¬Гї ГЁГЈГ­Г®Г°ГЁГ°Г®ГўГ Г­ГЁГї Г¬Г Г«ГҐГ­ГјГЄГ®ГЈГ® Г­ГҐГ¦ГЁГўГ®ГЈГ® Г®ГЎГєГҐГЄГІГ  Гў Г§Г®Г­ГҐ (-1 ГҐГ±Г«ГЁ Г­ГҐ Г­ГіГ¦Г­Г®)
+disable_idle_time	= 100		;ГўГ°ГҐГ¬Гї Г®ГІГЄГ«ГѕГ·ГҐГ­ГЁГї idle ГЇГ Г°ГІГЁГЄГ«Г®Гў
 
 ignore_nonalive		= false
 ignore_small		= true
@@ -283,7 +283,7 @@ blowout_light		= on
 light_color		    = 0.5,0.4,0.3
 light_range		    = 30.0
 light_time 		    = 0.9;0.35
-light_height		= 1.5			;подъем источника света на высоту
+light_height		= 1.5			;ГЇГ®Г¤ГєГҐГ¬ ГЁГ±ГІГ®Г·Г­ГЁГЄГ  Г±ГўГҐГІГ  Г­Г  ГўГ»Г±Г®ГІГі
 
 
 idle_light			= off
@@ -292,21 +292,21 @@ visible_by_detector = on
 
 
 
-artefact_spawn_probability = 0.00				;вероятность, что во время срабатывания аномалии будет рожден артефакт
-artefact_spawn_particles = anomaly2\pux_blast	;партиклы, которые отыграются на месте рождения артефакта (опционально)
-artefact_born_sound =  anomaly\pux_blast		;звук, который отыграются на месте рождения артефакта (опционально)
+artefact_spawn_probability = 0.00				;ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј, Г·ГІГ® ГўГ® ГўГ°ГҐГ¬Гї Г±Г°Г ГЎГ ГІГ»ГўГ Г­ГЁГї Г Г­Г®Г¬Г Г«ГЁГЁ ГЎГіГ¤ГҐГІ Г°Г®Г¦Г¤ГҐГ­ Г Г°ГІГҐГґГ ГЄГІ
+artefact_spawn_particles = anomaly2\pux_blast	;ГЇГ Г°ГІГЁГЄГ«Г», ГЄГ®ГІГ®Г°Г»ГҐ Г®ГІГ»ГЈГ°Г ГѕГІГ±Гї Г­Г  Г¬ГҐГ±ГІГҐ Г°Г®Г¦Г¤ГҐГ­ГЁГї Г Г°ГІГҐГґГ ГЄГІГ  (Г®ГЇГ¶ГЁГ®Г­Г Г«ГјГ­Г®)
+artefact_born_sound =  anomaly\pux_blast		;Г§ГўГіГЄ, ГЄГ®ГІГ®Г°Г»Г© Г®ГІГ»ГЈГ°Г ГѕГІГ±Гї Г­Г  Г¬ГҐГ±ГІГҐ Г°Г®Г¦Г¤ГҐГ­ГЁГї Г Г°ГІГҐГґГ ГЄГІГ  (Г®ГЇГ¶ГЁГ®Г­Г Г«ГјГ­Г®)
 
-throw_out_power = 50			;импульс с которым артефакт будет выброшен из зоны в произвольном направлении
-artefact_spawn_height = 3		;(м) высота на центром зоны где будет рожден артефакт
+throw_out_power = 50			;ГЁГ¬ГЇГіГ«ГјГ± Г± ГЄГ®ГІГ®Г°Г»Г¬ Г Г°ГІГҐГґГ ГЄГІ ГЎГіГ¤ГҐГІ ГўГ»ГЎГ°Г®ГёГҐГ­ ГЁГ§ Г§Г®Г­Г» Гў ГЇГ°Г®ГЁГ§ГўГ®Г«ГјГ­Г®Г¬ Г­Г ГЇГ°Г ГўГ«ГҐГ­ГЁГЁ
+artefact_spawn_height = 3		;(Г¬) ГўГ»Г±Г®ГІГ  Г­Г  Г¶ГҐГ­ГІГ°Г®Г¬ Г§Г®Г­Г» ГЈГ¤ГҐ ГЎГіГ¤ГҐГІ Г°Г®Г¦Г¤ГҐГ­ Г Г°ГІГҐГґГ ГЄГІ
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; ветер
+;; ГўГҐГІГҐГ°
 blowout_wind		= off
 
 blowout_wind_time_start     = 0
 blowout_wind_time_peak      = 300
 blowout_wind_time_end		= 501; 899
-blowout_wind_power			= 0.5			;сила поднимаего ветра (от 0 до 1), в момент blowout_wind_time_peak 
+blowout_wind_power			= 0.5			;Г±ГЁГ«Г  ГЇГ®Г¤Г­ГЁГ¬Г ГҐГЈГ® ГўГҐГІГ°Г  (Г®ГІ 0 Г¤Г® 1), Гў Г¬Г®Г¬ГҐГ­ГІ blowout_wind_time_peak 
 
 
 ---------------------------------------------------------------------------------------------------------
@@ -317,25 +317,25 @@ $spawn 			= "zones\amk mosquito bald"
 spawn_blowout_artefacts = off
 min_artefact_count	= 0
 max_artefact_count	= 0
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
 
 [amk_zone_mosquito_bald_weak]:zone_mosquito_bald_weak
 $spawn 			= "zones\amk mosquito bald_weak"
 spawn_blowout_artefacts = off
 min_artefact_count	= 0
 max_artefact_count	= 0
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
 
 [amk_zone_mosquito_bald_average]:zone_mosquito_bald_average
 $spawn 			= "zones\amk mosquito bald_average"
 spawn_blowout_artefacts = off
 min_artefact_count	= 0
 max_artefact_count	= 0
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
 
 [amk_zone_mosquito_bald_strong]:zone_mosquito_bald_strong
 $spawn 			= "zones\amk mosquito bald_strong"
 spawn_blowout_artefacts = off
 min_artefact_count	= 0
 max_artefact_count	= 0
-artefact_spawn_idle	= 24  ;насколько часто спонить артефакты в офлайне, в часах
+artefact_spawn_idle	= 24  ;Г­Г Г±ГЄГ®Г«ГјГЄГ® Г·Г Г±ГІГ® Г±ГЇГ®Г­ГЁГІГј Г Г°ГІГҐГґГ ГЄГІГ» Гў Г®ГґГ«Г Г©Г­ГҐ, Гў Г·Г Г±Г Гµ
