@@ -18,11 +18,21 @@ local dynamic_weather_levels = {
 
 local dynamic_weather_states = { "clear", "pasmurno", "rain", "groza" }
 
+-- Transition chances: clear -> overcast -> rain -> thunderstorm.
+-- Staying in the current weather is intentionally possible.
 local dynamic_weather_chances = {
-    clear    = { 50, 50,  0,  0 },
-    pasmurno = { 45, 25, 20, 10 },
-    rain     = { 10, 45, 30, 15 },
-    groza    = {  5, 50, 35, 10 }
+    clear    = { 65, 35,  0,  0 },
+    pasmurno = { 35, 35, 25,  5 },
+    rain     = { 20, 45, 25, 10 },
+    groza    = { 15, 45, 30, 10 }
+}
+
+-- Duration of the selected weather state, in in-game hours.
+local dynamic_weather_durations = {
+    clear    = { 4, 9 },
+    pasmurno = { 3, 6 },
+    rain     = { 2, 4 },
+    groza    = { 1, 2 }
 }
 
 local function is_dynamic_weather_level()
@@ -44,14 +54,20 @@ local function get_weather_state()
     return "clear"
 end
 
-local function store_dynamic_weather(state, hour, weather_id)
+local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id)
     if not db.actor then
         return
     end
 
     xr_logic.pstor_store(db.actor, "des_weather_state", state)
-    xr_logic.pstor_store(db.actor, "des_weather_hour", hour)
+    xr_logic.pstor_store(db.actor, "des_weather_stamp", hour_stamp)
+    xr_logic.pstor_store(db.actor, "des_weather_until", until_stamp)
     xr_logic.pstor_store(db.actor, "des_weather_id", weather_id)
+end
+
+local function get_weather_duration(state)
+    local duration = dynamic_weather_durations[state] or dynamic_weather_durations.clear
+    return math.random(duration[1], duration[2])
 end
 
 local function get_next_weather_state(current_state)
@@ -80,28 +96,41 @@ local function update_dynamic_weather(force)
     end
 
     local hour = level.get_time_hours()
-    local last_hour = xr_logic.pstor_retrieve(db.actor, "des_weather_hour", -1)
+    local day = level.get_time_days()
+    local hour_stamp = day * 24 + hour
+    local last_stamp = xr_logic.pstor_retrieve(db.actor, "des_weather_stamp", -1)
     local last_weather = xr_logic.pstor_retrieve(db.actor, "des_weather_id", nil)
 
-    if force and last_weather and last_hour == hour then
+    -- Reapply the exact saved weather when loading a save in the same game hour.
+    if force and last_weather and last_stamp == hour_stamp then
         level.set_weather(last_weather, true)
         return
     end
 
-    if last_hour ~= hour or (force and not last_weather) then
-        local current_state = get_weather_state()
-        local next_state = get_next_weather_state(current_state)
-        local weather_id = string.format("amk_%s_%s_%d", current_state, next_state, hour)
-
-        level.set_weather(weather_id, force == true)
-        store_dynamic_weather(next_state, hour, weather_id)
-
-        printf("DESOLATION WEATHER: %s -> %s, hour %02d", current_state, next_state, hour)
-    elseif force and last_weather then
-        level.set_weather(last_weather, true)
+    -- The manager is updated frequently, but weather decisions are hourly.
+    if last_stamp == hour_stamp then
+        return
     end
-end
 
+    local current_state = get_weather_state()
+    local until_stamp = xr_logic.pstor_retrieve(db.actor, "des_weather_until", -1)
+    local next_state = current_state
+
+    -- Keep the current weather until its randomly selected duration expires.
+    -- The LTX transition section starts the visual transition on the following hour.
+    if until_stamp < 0 or hour_stamp >= until_stamp then
+        next_state = get_next_weather_state(current_state)
+        until_stamp = hour_stamp + get_weather_duration(next_state)
+    end
+
+    local weather_id = string.format("amk_%s_%s_%d", current_state, next_state, hour)
+
+    level.set_weather(weather_id, force == true)
+    store_dynamic_weather(next_state, hour_stamp, until_stamp, weather_id)
+
+    printf("DESOLATION WEATHER: %s -> %s, hour %02d, duration until %d",
+        current_state, next_state, hour, until_stamp)
+end
 class "WeatherManager"
 function WeatherManager:__init()
 	--printf					("WeatherManager:WeatherManager()")
