@@ -21,17 +21,17 @@ local dynamic_weather_states = { "clear", "pasmurno", "rain", "groza" }
 -- Transition chances: clear -> overcast -> rain -> thunderstorm.
 -- Staying in the current weather is intentionally possible.
 local dynamic_weather_chances = {
-    clear    = { 65, 35,  0,  0 },
-    pasmurno = { 35, 35, 25,  5 },
-    rain     = { 20, 45, 25, 10 },
-    groza    = { 15, 45, 30, 10 }
+    clear    = { 70, 30,  0,  0 },
+    pasmurno = { 40, 35, 22,  3 },
+    rain     = { 25, 40, 30,  5 },
+    groza    = { 20, 45, 30,  5 }
 }
 
 -- Duration of the selected weather state, in in-game hours.
 local dynamic_weather_durations = {
-    clear    = { 4, 9 },
-    pasmurno = { 3, 6 },
-    rain     = { 2, 4 },
+    clear    = { 5, 9 },
+    pasmurno = { 3, 5 },
+    rain     = { 3, 5 },
     groza    = { 1, 2 }
 }
 
