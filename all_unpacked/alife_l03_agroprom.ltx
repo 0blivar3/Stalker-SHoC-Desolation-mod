@@ -7214,7 +7214,7 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lager
-capacity = 7
+capacity = 4
 communities = bandit, stalker
 ;cond = {+agroprom_military_case_done}
 
@@ -7610,7 +7610,7 @@ custom_data = <<END
 [smart_terrain]
 type = general_lager
 capacity = 7
-communities = stalker
+communities = stalker, padalshik, bandit
 ;cond = {+agroprom_military_case_done}
 
 stay = medium
@@ -14046,5 +14046,89 @@ upd:o_torso = 1.15289211273193, 1.47636842727661, 0
 
 ; cse_alife_human_stalker properties
 upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7881]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_escape_100
+position = 191.247650146484, 0.246494874358177, -240.076904296875
+direction = 0, 0.800000011920929, -0.0007999999797903
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 3193
+
+; cse_alife_object properties
+game_vertex_id = 692
+distance = 0.1
+level_vertex_id = 403382
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = arg_way_if_reject_to_esc
+END
+story_id = 9100
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 2
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 167
+dest_level_vertex_id = 114167
+dest_position = -134.289993286133, 4.67000007629395, 224.490005493164
+dest_direction = 0, -1.52999997138977, 0
+dest_level_name = L01_escape
+dest_graph_point = start_actor_07
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7882]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_yantar_102
+position = -129.02766418457, 14.466649055481, 199.999008178711
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 3195
+
+; cse_alife_object properties
+game_vertex_id = 522
+distance = 0.30000001
+level_vertex_id = 111251
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = arg_way_if_reject_to_yan
+END
+story_id = 9102
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 2
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 1487
+dest_level_vertex_id = 15229
+dest_position = -68.1646423339844, 1.66910517215729, -357.075866699219
+dest_direction = 0.219999998807907, -0.349999994039536, 0.620000004768372
+dest_level_name = L08_yantar
+dest_graph_point = start_actor_09
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

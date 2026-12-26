@@ -7386,7 +7386,7 @@ level_vertex_id = 15520
 object_flags = 0xffffff3e
 custom_data = <<END
 [respawn]
-respawn_section=ros_killer_respawn_1,3,ros_killer_respawn_2,10,ros_killer_respawn_3,2,ros_killer_respawn_4,1
+respawn_section=ros_killer_respawn_1,6,ros_killer_respawn_2,5,ros_killer_respawn_3,5,ros_killer_respawn_4,3
 ;min_count = 10 
 max_spawn = 12 
 idle_spawn = often
@@ -7904,7 +7904,7 @@ type = general_lager
 switch_0 = {=gulag_empty(ros_smart_killers1)}
 switch_1 = {=gulag_population_ge(ros_smart_stalker1:6) !gulag_empty(ros_smart_killers1)}
 capacity = 6
-communities = stalker,dolg
+communities = stalker, dolg, killer, bandit, ecolog
 ;cond = {+bar_rescue_research_done}, {+bar_rescue_research_fail}
 stay = medium
 groups = 1
@@ -7987,7 +7987,7 @@ custom_data = <<END
 type = general_lager
 
 capacity = 2
-communities = stalker
+communities = stalker, dolg
 ;cond = {+bar_rescue_research_done}, {+bar_rescue_research_fail}
 stay = medium
 groups = 2
@@ -8027,7 +8027,7 @@ custom_data = <<END
 [smart_terrain]
 type = general_lager
 capacity = 8
-communities = stalker ;bandit
+communities = stalker, dolg
 ;cond = {+bar_deactivate_radar_done}
 stay = long
 respawn = ros_respawn_inventory_box_0001
@@ -8067,7 +8067,7 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lager
-capacity = 5
+capacity = 11
 communities = killer
 ;cond = {-bar_deactivate_radar_done +bar_rescue_research_done}, {-bar_deactivate_radar_done +bar_rescue_research_fail} ;{+yan_x16_documents_gain}
 stay = long
@@ -11364,5 +11364,174 @@ upd:g_group = 7
 
 ; cse_alife_human_stalker properties
 upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7885]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_mil_104
+position = -291.953796386719, 0.297258079051971, 104.183792114258
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 3748
+
+; cse_alife_object properties
+game_vertex_id = 1360
+distance = 0.5999999
+level_vertex_id = 191
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = ros_way_if_reject_to_mil
+END
+story_id = 9104
+
+; cse_shape properties
+shapes = 1
+shape_0:type = box
+shape_0:axis_x = 1,0,0
+shape_0:axis_y = 0,2,0
+shape_0:axis_z = 0,0,1
+shape_0:offset = 0,0,0
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 1848
+dest_level_vertex_id = 420
+dest_position = -381.285461425781, -14.0342149734497, 398.200408935547
+dest_direction = 0, -1.81352233886719, 0
+dest_level_name = L07_military
+dest_graph_point = start_actor_04
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7915]
+
+; cse_abstract properties
+section_name = smart_terrain
+name = ros_smart_monster9
+position = -278.986419677734, -5.99511241912842, 112.175430297852
+direction = 0.0233762338757515, 5.63942594453692e-05, -0.00241267634555697
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 3465
+
+; cse_alife_object properties
+game_vertex_id = 1379
+distance = 8.3999996
+level_vertex_id = 1911
+object_flags = 0xffffff3e
+custom_data = <<END
+[smart_terrain]
+type = ros_smart_monster9
+communities = giant
+capacity = 2
+stay = long
+END
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1
+
+; cse_alife_space_restrictor properties
+restrictor_type = 0
+
+; se_smart_terrain properties
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7929]
+
+; cse_abstract properties
+section_name = gigant_strong
+name = ros_gigant_strong
+position = -253.05993652344,0.79516661167145,170.32829284668
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2689
+
+; cse_alife_object properties
+game_vertex_id = 1344
+distance = 3.5
+level_vertex_id = 3860
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+ros_smart_monster9 = true
+END
+
+; cse_visual properties
+visual_name = monsters\psevdogigant\psevdogigant
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+
+; cse_ph_skeleton properties
+
+; cse_alife_monster_base properties
+
+; se_monster properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0x61f75
+upd:creature_flags = 0xd7
+upd:position = -253.05993652344,0.79516661167145,170.32829284668
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7930]
+
+; cse_abstract properties
+section_name = respawn
+name = ros_smart_monster9_respawn
+position = -278.986419677734, -5.99511241912842, 112.175430297852
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2689
+
+; cse_alife_object properties
+game_vertex_id = 1379
+distance = 0
+level_vertex_id = 1911
+object_flags = 0xffffff3e
+custom_data = <<END
+[respawn]
+respawn_section = gigant_normal, 2, gigant_strong, 1
+max_count = 2
+min_count = 1
+max_spawn = 2
+idle_spawn = medium
+END
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1
+
+; cse_alife_space_restrictor properties
+restrictor_type = 0
+
+; se_respawn properties
+spawned_obj = 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

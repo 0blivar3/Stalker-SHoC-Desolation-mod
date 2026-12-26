@@ -16494,8 +16494,8 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lager
-capacity = 9
-communities = stalker
+capacity = 4
+communities = stalker, padalshik
 ;cond = {+esc_kill_bandits_quest_kill}, {+esc_kill_bandits_quest_done}
 groups = 3
 END
@@ -17006,7 +17006,7 @@ custom_data = <<END
 
 capacity = 3
 type = general_lager
-communities = stalker
+communities = stalker, padalshik, bandit
 ;switch_0 = {=gulag_empty(esc_flesh_1)}
 ;switch_1 = {=gulag_population_comed_ge(esc2_st_fox_place:4) !gulag_empty(esc_flesh_1)}
 
@@ -17119,7 +17119,7 @@ object_flags = 0xffffffbe
 custom_data = <<END
 [smart_terrain]
 type = esc_lager
-capacity = 13
+capacity = 14
 squad = 1
 groups = 5
 respawn = esc_respawn_inventory_box_0000
@@ -29022,6 +29022,265 @@ upd:timestamp = 0
 upd:creature_flags = 0
 upd:position = -226.49481201172, -20.194276809692, -164.85372924805
 upd:o_torso = -0.000378208060283214, 0.0524457320570946, 0
+upd:g_squad = 1
+upd:g_group = 5
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7879]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_agroprom_101
+position = -153.196411132812, 8.80619621276855, 231.341644287109
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 7743
+
+; cse_alife_object properties
+game_vertex_id = 167
+distance = 0.40000001
+level_vertex_id = 96913
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = esc_way_if_reject_agr
+END
+story_id = 9101
+
+; cse_shape properties
+shapes = 1
+shape_0:type = box
+shape_0:axis_x = 1,0,0
+shape_0:axis_y = 0,1,0
+shape_0:axis_z = 0,0,1
+shape_0:offset = 0,0,0
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 692
+dest_level_vertex_id = 401305
+dest_position = 187.071746826172, 0.281237423419952, -237.873458862305
+dest_direction = 0, 1.13999998569489, 0
+dest_level_name = L03_Agroprom
+dest_graph_point = start_actor_02
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7880]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_darkvalley_from_esc
+position = 372.179992675781, 15.1599998474121, -40.7999992370605
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 7744
+
+; cse_alife_object properties
+game_vertex_id = 0
+distance = 14.7
+level_vertex_id = 382315
+object_flags = 0xffffff3e
+story_id = 6002
+
+; cse_shape properties
+shapes = 1
+shape_0:type = box
+shape_0:axis_x = 15.8284006118774,0,0
+shape_0:axis_y = 0,22.0005970001221,0
+shape_0:axis_z = 0,0,96.3902206420898
+shape_0:offset = 0,0,0
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 815
+dest_level_vertex_id = 122623
+dest_position = -44.4085311889648, 0.434856414794922, -535.011901855469
+dest_direction = 0, -1.12671363353729, 0
+dest_level_name = l04_darkvalley
+dest_graph_point = start_actor_01
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7900]
+
+; cse_abstract properties
+section_name = stalker
+name = esc_lager8
+position = -234.61309814453, -20.032270431519, -154.69694519043
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 95
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_stalker_novice
+
+; cse_alife_object properties
+game_vertex_id = 47
+distance = 3.5
+level_vertex_id = 20686
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+esc_lager = true
+END
+
+; cse_visual properties
+visual_name = actors\novice\green_stalker_6
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 1
+g_group = 5
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 0, 1, 0
+main_weapon_preferences = 2, 1, 2, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -234.61309814453, -20.032270431519, -154.69694519043
+upd:o_torso = 0.00229393295012414, 0.0623090341687202, 0
+upd:g_squad = 1
+upd:g_group = 5
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7901]
+
+; cse_abstract properties
+section_name = stalker
+name = esc_bunkersidor_guard
+position = -251.05514526367,-19.395742416382,-125.30187225342
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 95
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = esc_guard_petrovich
+
+; cse_alife_object properties
+game_vertex_id = 8
+distance = 3.5
+level_vertex_id = 9551
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+none = true
+[logic]
+cfg = scripts\esc\esc_bunkersidor_guard.ltx
+END
+
+; cse_visual properties
+visual_name = actors\neytral\stalker_neytral_antigas_security
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 1
+g_group = 5
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 0, 1, 0
+main_weapon_preferences = 2, 1, 2, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -251.05514526367,-19.395742416382,-125.30187225342
+upd:o_torso = 0.00229393295012414, 0.0623090341687202, 0
+upd:g_squad = 1
+upd:g_group = 5
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7902]
+
+; cse_abstract properties
+section_name = stalker
+name = esc_leha_multitool
+position = 128.63401794434,-7.6816463470459,-9.2802276611328
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 95
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = esc_leha_multitool
+
+; cse_alife_object properties
+game_vertex_id = 134
+distance = 3.5
+level_vertex_id = 432754
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+none = true
+[logic]
+cfg = scripts\esc\esc_leha_multitool.ltx
+END
+
+; cse_visual properties
+visual_name = actors\neytral\stalker_neytral_balon_8
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 1
+g_group = 5
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 0, 1, 0
+main_weapon_preferences = 2, 1, 2, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = 128.63401794434,-7.6816463470459,-9.2802276611328
+upd:o_torso = 0.00229393295012414, 0.0623090341687202, 0
 upd:g_squad = 1
 upd:g_group = 5
 

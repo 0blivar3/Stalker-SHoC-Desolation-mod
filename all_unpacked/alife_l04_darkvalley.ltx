@@ -11980,12 +11980,10 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lager
-capacity = 6
-communities = stalker
+capacity = 12
+communities = padalshik
 ;cond = {+val_chase_start}
 stay = medium
-switch_0 = {=gulag_empty(val_smart_monster_lair_6)}
-switch_1 = {=gulag_population_ge(val_smart_bandit_1:4) !gulag_empty(val_smart_monster_lair_6)}
 END
 
 ; cse_shape properties
@@ -12024,9 +12022,7 @@ type = general_lager
 capacity = 8
 communities = bandit
 ;cond = {+val_borov_dead}
-stay = medium
-switch_0 = {=gulag_empty(val_smart_bandit_3)}
-switch_1 = {=gulag_population_ge(val_smart_bandit_2:7) !gulag_empty(val_smart_bandit_3)}
+stay = long
 END
 story_id = 3001
 
@@ -12105,7 +12101,7 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lair
-capacity = 1
+capacity = 2
 communities = bloodsucker
 ;cond = {+escape_blockpost_case_done}
 stay = long
@@ -12144,7 +12140,7 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lair
-capacity = 2
+capacity = 4
 communities = flesh
 ;cond = {+val_raid_start}
 stay = quick
@@ -20293,3 +20289,650 @@ artefact_position_offset = 0x4484
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+[7883]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_mil_110
+position = -98.6141891479492, 0.31477153301239, 35.3533782958984
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 620
+
+; cse_alife_object properties
+game_vertex_id = 897
+distance = 0.40000001
+level_vertex_id = 60605
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = val_way_if_reject_to_mil
+END
+story_id = 9110
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1.5
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 1591
+dest_level_vertex_id = 359991
+dest_position = 61.8530693054199, -5.95387744903564, -68.7197113037109
+dest_direction = 0, 1.73000001907349, 0
+dest_level_name = L07_military
+dest_graph_point = start_actor_04
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7884]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_radar_109
+position = 157.544189453125, -4.79477167129517, -88.7233734130859
+direction = -0.0555085316300392, 1.58861577510834, -0.046546284109354
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 621
+
+; cse_alife_object properties
+game_vertex_id = 919
+distance = 0.2
+level_vertex_id = 357929
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = val_way_if_reject_to_rad
+END
+story_id = 9109
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1.5
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 1914
+dest_level_vertex_id = 227097
+dest_position = 660.463073730469, -43.8838768005371, 173.009704589844
+dest_direction = 0, -0.281389117240906, 0
+dest_level_name = L10_radar
+dest_graph_point = start_actor_03
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7905]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_leader
+position = -95.611259460449, 0.97505855560303, -522.64642333984
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = val_padalshik_leader
+
+; cse_alife_object properties
+game_vertex_id = 833
+distance = 2.0999999
+level_vertex_id = 63007
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+none = true
+[logic]
+cfg = scripts\val\val_padalshik_leader.ltx
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_leader
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 2
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -95.611259460449, 0.97505855560303, -522.64642333984
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7906]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_trader
+position = -129.39518737793, 0.66747379302979, -470.52423095703
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = val_padalshik_trader
+
+; cse_alife_object properties
+game_vertex_id = 831
+distance = 2.0999999
+level_vertex_id = 27231
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+none = true
+[logic]
+cfg = scripts\val\val_padalshik_trader.ltx
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_trader
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 2
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -129.39518737793, 0.66747379302979, -470.52423095703
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7907]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0000
+position = -137.76867675781, 0.94131183624268, -515.10894775391
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_novice
+
+; cse_alife_object properties
+game_vertex_id = 833
+distance = 2.0999999
+level_vertex_id = 20405
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_3
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -137.76867675781, 0.94131183624268, -515.10894775391
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7908]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0001
+position = -132.35040283203, 0.97754871845245, -517.93218994141
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_novice
+
+; cse_alife_object properties
+game_vertex_id = 833
+distance = 2.0999999
+level_vertex_id = 20405
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_3
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -132.35040283203, 0.97754871845245, -517.93218994141
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7909]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0002
+position = -141.38603210449, 0.97376537322998, -518.07989501953
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_novice
+
+; cse_alife_object properties
+game_vertex_id = 832
+distance = 2.0999999
+level_vertex_id = 17844
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_5
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -141.38603210449, 0.97376537322998, -518.07989501953
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7910]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0003
+position = -127.00311279297, 0.92804169654846, -506.34307861328
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_general
+
+; cse_alife_object properties
+game_vertex_id = 834
+distance = 2.0999999
+level_vertex_id = 30672
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_8
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -127.00311279297, 0.92804169654846, -506.34307861328
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7911]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0004
+position = -120.15065765381, 0.78198158740997, -498.84518432617
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_general
+
+; cse_alife_object properties
+game_vertex_id = 834
+distance = 2.0999999
+level_vertex_id = 37214
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_4
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -120.15065765381, 0.78198158740997, -498.84518432617
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7912]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0005
+position = -111.9885635376, 0.85259413719177, -509.69378662109
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_general
+
+; cse_alife_object properties
+game_vertex_id = 834
+distance = 2.0999999
+level_vertex_id = 45150
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\padalshik\stalker_padalshik_4
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -111.9885635376, 0.85259413719177, -509.69378662109
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7913]
+
+; cse_abstract properties
+section_name = stalker
+name = val_padalshik_stalker0006
+position = -114.68700408936, 0.84781801700592, -521.47546386719
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 2052
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_padalshik_veteran
+
+; cse_alife_object properties
+game_vertex_id = 834
+distance = 2.0999999
+level_vertex_id = 42972
+object_flags = 0xfffffffb
+custom_data = <<END
+[smart_terrains]
+val_lager_stalker1 = true
+END
+
+; cse_visual properties
+visual_name = actors\bandit\stalker_bandit_veteran
+
+; cse_alife_creature_abstract properties
+g_team = 4
+g_squad = 6
+g_group = 2
+health = 2
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 2, 1, 1, 2
+main_weapon_preferences = 1, 0, 0, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -114.68700408936, 0.84781801700592, -521.47546386719
+upd:g_team = 4
+upd:g_squad = 6
+upd:g_group = 2
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7914]
+
+; cse_abstract properties
+section_name = respawn
+name = val_padalshik_respawn_1
+position = -113.01731872559, 0.68436217308044, -493.84567260742
+direction = -0.82260072231293, 0, -0.56861943006516
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 1948
+
+; cse_alife_object properties
+game_vertex_id = 834
+distance = 1.4
+level_vertex_id = 45173
+object_flags = 0xffffff3e
+custom_data = <<END
+[respawn]
+respawn_section = val_padalshik_respawn_1,10,val_padalshik_respawn_2,8,val_padalshik_respawn_3,6,val_padalshik_respawn_4,2
+max_spawn = 6
+idle_spawn = medium
+END
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1
+
+; cse_alife_space_restrictor properties
+restrictor_type = 0
+
+; se_respawn properties
+spawned_obj = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

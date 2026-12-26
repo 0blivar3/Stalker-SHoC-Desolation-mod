@@ -18135,7 +18135,7 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = mil_fblockpost
-capacity = 5
+capacity = 6
 respawn  = mil_inventory_respawn_003
 squad = 7 
 groups = 4
@@ -18180,7 +18180,7 @@ custom_data = <<END
 [smart_terrain]
 type = mil_fneutral
 capacity = 4
-community = freedom
+community = freedom, stalker
 squad = 7 
 groups = 4
 
@@ -18298,12 +18298,12 @@ object_flags = 0xffffff3e
 custom_data = <<END
 [smart_terrain]
 type = general_lager
-capacity = 4
+capacity = 7
 communities = stalker
 stay = medium
 respawn  = mil_inventory_respawn_001
-switch_0 = {=gulag_empty(mil_village_lair)}
-switch_1 = {=gulag_population_ge(mil_lager:5) !gulag_empty(mil_village_lair)}
+;switch_0 = {=gulag_empty(mil_village_lair)}
+;switch_1 = {=gulag_population_ge(mil_lager:5) !gulag_empty(mil_village_lair)}
 
 [random_task]
 defend_target = 3071
@@ -18419,7 +18419,7 @@ custom_data = <<END
 [smart_terrain]
 type = general_lager
 communities = killer
-capacity = 4
+capacity = 7
 END
 
 ; cse_shape properties
@@ -18496,7 +18496,7 @@ custom_data = <<END
 type = general_lager
 capacity = 7
 ;cond = {+mil_dolg_dead}, {+mil_lukash_dead}
-communities = stalker
+communities = stalker, dolg
 switch_0 = {=gulag_empty(mil_village_lair)}
 switch_1 = {=gulag_population_ge(mil_smart_dolg_kamp:6) !gulag_empty(mil_village_lair)}
 stay = long
@@ -18538,7 +18538,7 @@ custom_data = <<END
 type = general_lair
 cond = {+mil_miser_task_complete}, {+mil_miser_task_failed}
 capacity = 1
-communities = controller
+communities = controller, tushkano
 stay = long
 END
 
@@ -29252,3 +29252,615 @@ artefact_position_offset = 0x6479
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+[7886]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_darkvalley_111
+position = 66.2316970825195, -5.35272598266602, -69.7103500366211
+direction = 0.0450606308877468, 0.764543831348419, -0.0510500557720661
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 1590
+
+; cse_alife_object properties
+game_vertex_id = 1591
+distance = 0.40000001
+level_vertex_id = 364454
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = mil_way_if_reject_to_val
+END
+story_id = 9111
+
+; cse_shape properties
+shapes = 1
+shape_0:type = box
+shape_0:axis_x = 1,0,0
+shape_0:axis_y = 0,1,0
+shape_0:axis_z = 0,0,1
+shape_0:offset = 0,0,0
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 897
+dest_level_vertex_id = 70578
+dest_position = -89.2835464477539, -4.46073341369629, 22.0335540771484
+dest_direction = 0, -1.94888961315155, 0
+dest_level_name = l04_darkvalley
+dest_graph_point = start_actor_01
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7887]
+
+; cse_abstract properties
+section_name = level_changer
+name = exit_to_rostok_105
+position = -384.681701660156, -14.1594276428223, 399.035003662109
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 6
+spawn_id = 1592
+
+; cse_alife_object properties
+game_vertex_id = 1848
+distance = 0.60000038
+level_vertex_id = 316
+object_flags = 0xffffff3e
+custom_data = <<END
+[pt_move_if_reject]
+path = mil_way_if_reject_to_ros1
+END
+story_id = 9105
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1.5
+
+; cse_alife_space_restrictor properties
+restrictor_type = 3
+
+; cse_alife_level_changer properties
+dest_game_vertex_id = 1360
+dest_level_vertex_id = 372
+dest_position = -288.556365966797, 0.0107336426153779, 103.335578918457
+dest_direction = 1.47868323326111, -1.53888964653015, 0.2942935526371
+dest_level_name = l06_rostok
+dest_graph_point = start_actor_01
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7904]
+
+; cse_abstract properties
+section_name = stalker
+name = sim_stalker_master_polkan
+position = -92.981376647949, -20.671463012695, 220.93830871582
+direction = -0.73395550251007, 0.00167097919620574, 0.67919754981995
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_stalker_master_polkan
+
+; cse_alife_object properties
+game_vertex_id = 1589
+distance = 6.2999997
+level_vertex_id = 299755
+object_flags = 0xffffffbf
+custom_data = <<END
+; stalker_custom_data.ltx
+[game_info]
+END
+
+; cse_visual properties
+visual_name = actors\militari\stalker_militari_1
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -92.981376647949, -20.671463012695, 220.93830871582
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7918]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_stalker_milhutor
+position = -192.98959350586, -13.049824714661,3 8.388191223145
+direction = -0.73395550251007, 0.00167097919620574, 0.67919754981995
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_stalker_general
+
+; cse_alife_object properties
+game_vertex_id = 1550
+distance = 6.2999997
+level_vertex_id = 131935
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+none = true
+[logic]
+cfg = scripts\mil\mil_stalker_milhutor_sit.ltx
+END
+
+; cse_visual properties
+visual_name = actors\neytral\stalker_neytral_hood_8
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -192.98959350586, -13.049824714661,3 8.388191223145
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7919]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_stalkernadereve_trup
+position = -318.84133911133, -9.6480140686035, 212.12037658691
+direction = 0.94535779953003, 0, -0.32603478431702
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_stalker_hunter
+
+; cse_alife_object properties
+game_vertex_id = 1688
+distance = 6.2999997
+level_vertex_id = 24682
+object_flags = 0xffffffbf
+custom_data = <<END
+[dont_spawn_character_supplies]
+[spawn]
+af_fireball
+ammo_12x76_dart = 2
+wpn_toz34
+END
+
+; cse_visual properties
+visual_name = actors\neytral\stalker_neytral_hood_9
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 0
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -318.84133911133, -9.6480140686035, 212.12037658691
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7920]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_soldiertrup_0000
+position = -31.729845046997,-20.637136459351,371.89215087891
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_soldier_specnaz
+
+; cse_alife_object properties
+game_vertex_id = 1714
+distance = 6.2999997
+level_vertex_id = 276427
+object_flags = 0xffffffbf
+custom_data = <<END
+[dont_spawn_character_supplies]
+[spawn]
+medkit_army
+END
+
+; cse_visual properties
+visual_name = actors\soldier\soldier_spetsnaz
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 0
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -31.729845046997,-20.637136459351,371.89215087891
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7921]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_soldiertrup_0001
+position = -17.986497879028,-18.220663070679,365.74478149414
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_soldier_specnaz
+
+; cse_alife_object properties
+game_vertex_id = 1708
+distance = 6.2999997
+level_vertex_id = 289384
+object_flags = 0xffffffbf
+custom_data = <<END
+[dont_spawn_character_supplies]
+[spawn]
+medkit_army = 2
+END
+
+; cse_visual properties
+visual_name = actors\soldier\soldier_antigas
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 0
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -17.986497879028,-18.220663070679,365.74478149414
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7922]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_soldiertrup_0002
+position = -40.521095275879,-17.156642913818,352.85568237305
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_Soldier_master
+
+; cse_alife_object properties
+game_vertex_id = 1709
+distance = 6.2999997
+level_vertex_id = 268140
+object_flags = 0xffffffbf
+custom_data = <<END
+[dont_spawn_character_supplies]
+[spawn]
+ammo_9x39_sp5 = 1
+END
+
+; cse_visual properties
+visual_name = actors\militari\stalker_militari_2_antigas
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 0
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -40.521095275879,-17.156642913818,352.85568237305
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7923]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_soldiertrup_commander
+position = -14.762345314026,-20.016284942627,398.20935058594
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_soldier_commander
+
+; cse_alife_object properties
+game_vertex_id = 1716
+distance = 6.2999997
+level_vertex_id = 292881
+object_flags = 0xffffffbf
+custom_data = <<END
+[dont_spawn_character_supplies]
+[spawn]
+vodka = 2
+END
+
+; cse_visual properties
+visual_name = actors\soldier\soldier_beret_3
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 0
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -14.762345314026,-20.016284942627,398.20935058594
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7926]
+
+; cse_abstract properties
+section_name = smart_terrain
+name = mil_smart_dolg_bloodsuckervillage
+position = -212.45553588867,-21.887664794922,199.35494995117
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4195
+
+; cse_alife_object properties
+game_vertex_id = 1658
+distance = 18.9
+level_vertex_id = 115594
+object_flags = 0xffffff3e
+custom_data = <<END
+[smart_terrain]
+type = mil_smart_dolg_bloodsuckervillage
+communities = dolg
+capacity = 7
+stay = default
+END
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1.88559973239899
+
+; cse_alife_space_restrictor properties
+restrictor_type = 0
+
+; se_smart_terrain properties
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7927]
+
+; cse_abstract properties
+section_name = respawn
+name = mil_dolg_bloodsuckervillage_respawn
+position = -205.7555847168,-21.924404144287,211.04669189453
+direction = 0,0,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4229
+
+; cse_alife_object properties
+game_vertex_id = 1658
+distance = 16.1
+level_vertex_id = 121569
+object_flags = 0xffffff3e
+custom_data = <<END
+[respawn]
+respawn_section = bar_dolg_respawn_1,bar_dolg_respawn_2
+max_count = 5
+min_count = 3
+max_spawn = 2
+idle_spawn = medium
+END
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 1
+
+; cse_alife_space_restrictor properties
+restrictor_type = 0
+
+; se_respawn properties
+spawned_obj = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7928]
+
+; cse_abstract properties
+section_name = stalker
+name = mil_dolg_zmeelov
+position = -218.62124633789, -21.792970657349, 192.76881408691
+direction = 0, 0 ,0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 4315
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = mil_dolg_zmeelov
+
+; cse_alife_object properties
+game_vertex_id = 1646
+distance = 6.2999997
+level_vertex_id = 110800
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+mil_smart_dolg_bloodsuckervillage = true
+END
+
+; cse_visual properties
+visual_name = actors\dolg\stalker_do_nauchniy
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 1, 1, 1, 0, 2
+main_weapon_preferences = 1, 1, 1, 2
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = -218.62124633789, -21.792970657349, 192.76881408691
+upd:o_torso = 0.00167097919620574, -0.0653657838702202, 0
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

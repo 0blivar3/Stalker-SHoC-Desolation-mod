@@ -5828,7 +5828,7 @@ type = general_lager
 capacity = 3
 communities = stalker
 ;cond = {+garbage_meetstalker_done},{+garbage_meetstalker_die}
-stay = quick
+stay = medium
 groups = 5
 END
 
@@ -14707,7 +14707,7 @@ spawn_id = 846
 
 ; cse_alife_trader_abstract properties
 money = 5000
-character_profile = sim_stalker_general
+character_profile = gar_trup_forest
 
 ; cse_alife_object properties
 game_vertex_id = 404
@@ -14921,3 +14921,141 @@ upd:g_squad = 2
 upd:start_dialog = 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7895]
+
+; cse_abstract properties
+section_name = stalker
+name = gar_killer_trup_0000
+position = 108.89656829834, 8.5468673706055, 157.79411315918
+direction = -0.1028690636158, 0, 0.99469488859177
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 846
+
+; cse_alife_trader_abstract properties
+money = 5000
+character_profile = sim_killer_general
+
+; cse_alife_object properties
+game_vertex_id = 374
+distance = 100.1
+level_vertex_id = 273750
+object_flags = 0xfffffff7
+custom_data = <<END
+[dont_spawn_character_supplies]
+[spawn]
+wpn_addon_silencer
+END
+
+; cse_visual properties
+visual_name = actors\killer\stalker_ki_mask
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+health = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+equipment_preferences = 2, 0, 1, 2, 0
+main_weapon_preferences = 2, 0, 1, 1
+
+; cse_ph_skeleton properties
+
+; se_stalker properties
+squad_id = 
+upd:health = 0
+upd:timestamp = 0x9138a
+upd:creature_flags = 0x8b
+upd:position = 108.89656829834, 8.5468673706055, 157.79411315918
+
+; cse_alife_human_stalker properties
+upd:start_dialog = 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7924]
+
+; cse_abstract properties
+section_name = smart_terrain
+name = gar_smart_monster_lair6
+position = 259.13528442383,-9.4391098022461,-139.85792541504
+direction = -0.0351694896817207, 0.00397643959149718, 0.112610504031181
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 1197
+
+; cse_alife_object properties
+game_vertex_id = 404
+distance = 3.5
+level_vertex_id = 372440
+object_flags = 0xffffff3e
+custom_data = <<END
+[smart_terrain]
+type = general_lair
+capacity = 1
+communities = bloodsucker
+END
+
+; cse_shape properties
+shapes = 1
+shape_0:type = sphere
+shape_0:offset = 0,0,0
+shape_0:radius = 20
+
+; cse_alife_space_restrictor properties
+restrictor_type = 0
+
+; se_smart_terrain properties
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[7925]
+
+; cse_abstract properties
+section_name = bloodsucker_strong
+name = gar_bloodsucker_strong
+position = 259.13528442383,-9.4391098022461,-139.85792541504
+direction = 0, 0, 0
+id = 65535
+version = 118
+script_version = 7
+spawn_id = 1197
+
+; cse_alife_object properties
+game_vertex_id = 404
+distance = 15.4
+level_vertex_id = 373347
+object_flags = 0xffffffbf
+custom_data = <<END
+[smart_terrains]
+gar_smart_monster_lair6 = true
+END
+
+; cse_visual properties
+visual_name = monsters\krovosos\krovosos_strong
+
+; cse_alife_creature_abstract properties
+g_team = 0
+g_squad = 0
+g_group = 0
+dynamic_out_restrictions = 
+dynamic_in_restrictions = 
+
+; cse_alife_monster_abstract properties
+
+; cse_ph_skeleton properties
+
+; cse_alife_monster_base properties
+
+; se_monster properties
+squad_id = 
+upd:health = 1
+upd:timestamp = 0
+upd:creature_flags = 0
+upd:position = 259.13528442383,-9.4391098022461,-139.85792541504
