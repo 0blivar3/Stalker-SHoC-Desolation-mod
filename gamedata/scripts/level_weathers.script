@@ -125,7 +125,10 @@ local function update_dynamic_weather(force)
 
     local weather_id = string.format("amk_%s_%s_%d", current_state, next_state, hour)
 
-    level.set_weather(weather_id, force == true)
+    -- Reapply the hourly section forcibly. Without this, X-Ray can keep the
+    -- previous section's daytime lighting after the in-game hour changes;
+    -- reloading a save applies the current section and temporarily fixes it.
+    level.set_weather(weather_id, true)
     store_dynamic_weather(next_state, hour_stamp, until_stamp, weather_id)
 
     printf("DESOLATION WEATHER: %s -> %s, hour %02d, duration until %d",
