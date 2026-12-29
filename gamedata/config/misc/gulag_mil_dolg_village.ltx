@@ -1,0 +1,81 @@
+;--------------------------------------------------------------------------
+; Лагерь Долга в Кровососовке (mil_smart_dolg_bloodsuckervillage)
+;--------------------------------------------------------------------------
+
+; --- 1. Командир отряда (Змеелов) ---
+[logic@mil_smart_dolg_bloodsuckervillage_leader]
+active = walker@mil_smart_dolg_bloodsuckervillage_leader
+combat_ignore = combat_ignore@mil_smart_dolg_bloodsuckervillage_leader
+danger = danger_ignore@mil_smart_dolg_bloodsuckervillage_leader
+
+[walker@mil_smart_dolg_bloodsuckervillage_leader]
+path_walk = leader_walk
+path_look = leader_look
+def_state_standing = guard
+combat_ignore_cond = {=dist_to_enemy_ge(15)}
+danger = danger_ignore@mil_smart_dolg_bloodsuckervillage_leader
+meet = meet@mil_smart_dolg_bloodsuckervillage_leader
+
+[meet@mil_smart_dolg_bloodsuckervillage_leader]
+use = true
+use_wpn = true
+meet_talk_enabled = true
+victim = nil
+victim_wpn = nil
+meet_state = 5|guard
+meet_state_wpn = 5|guard
+
+[combat_ignore@mil_smart_dolg_bloodsuckervillage_leader]
+combat_ignore_cond = {=dist_to_enemy_ge(15)}
+
+[danger_ignore@mil_smart_dolg_bloodsuckervillage_leader]
+ignore_types = corpse, grenade, sound, hit
+ignore_distance = 0
+
+; --- 2. Снайпер / наблюдатель наверху ---
+[logic@mil_smart_dolg_bloodsuckervillage_sniper]
+active = camper@mil_smart_dolg_bloodsuckervillage_sniper
+danger = danger_ignore@mil_smart_dolg_bloodsuckervillage
+
+[camper@mil_smart_dolg_bloodsuckervillage_sniper]
+path_walk = sniper_walk
+path_look = sniper_look
+def_state_standing = hide
+def_state_campering = hide
+radius = 10
+
+; --- 3. Боец в доме (стоит) ---
+[logic@mil_smart_dolg_bloodsuckervillage_house]
+active = walker@mil_smart_dolg_bloodsuckervillage_house
+danger = danger_ignore@mil_smart_dolg_bloodsuckervillage
+
+[walker@mil_smart_dolg_bloodsuckervillage_house]
+path_walk = house_walk
+path_look = house_look
+def_state_standing = wait
+meet = meet@mil_smart_dolg_bloodsuckervillage_house
+
+[meet@mil_smart_dolg_bloodsuckervillage_house]
+use = true
+use_wpn = false
+meet_talk_enabled = true
+victim = 4|actor
+victim_wpn = 4|actor
+meet_state = 4|wait
+meet_state_wpn = 4|backoff@threat_weap
+
+; --- 4. Бойцы у костра (2 места) ---
+[logic@mil_smart_dolg_bloodsuckervillage_kamp]
+active = kamp@mil_smart_dolg_bloodsuckervillage_kamp
+danger = danger_ignore@mil_smart_dolg_bloodsuckervillage
+
+[kamp@mil_smart_dolg_bloodsuckervillage_kamp]
+center_point = kamp
+path_walk = kamp
+radius = 2.0
+
+;--------------------------------------------------------------------------
+; Общие секции реакций для остальных бойцов
+;--------------------------------------------------------------------------
+[danger_ignore@mil_smart_dolg_bloodsuckervillage]
+ignore_types = corpse

@@ -936,7 +936,42 @@
 	<string id="esc_puteshestvennik_name">
 		<text>Путешественник</text>
 	</string>
+	<string id="esc_guardpetrovich_name">
+		<text>Петрович</text>
+	</string>
+	<string id="esc_leha_multitool_name">
+		<text>Лёха Мультитул</text>
+	</string>
 	<!-------------------------------------Свалка----------------------------------------------------->
 	<string id="gar_kochegar_name">
 		<text>Кочегар</text>
+		</string>
+	<!-------------------------------------ТД----------------------------------------------------->
+	<string id="val_padalshik_leader_name">
+		<text>Падальщик</text>
+		</string>
+		<string id="val_padalshik_trader_name">
+		<text>Барыга</text>
+		</string>
+	<!-------------------------------------Бар----------------------------------------------------->
+	<string id="bar_bandit_alkash_name">
+		<text>Самогон</text>
+	</string>
+	<string id="bar_dvustvolka_name">
+		<text>Двустволка</text>
+	</string>
+	<string id="des_stalker_oreh_name">
+		<text>Орех</text>
+	</string>
+	<!-------------------------------------ДТ----------------------------------------------------->
+	<string id="ros_stalker_kremen_name">
+		<text>Кремень</text>
+	</string>
+	<!-------------------------------------Янтарь----------------------------------------------------->
+	<string id="des_yan_professor_name">
+		<text>Профессор</text>
+	</string>
+	<!-------------------------------------АС----------------------------------------------------->
+	<string id="mil_dolg_zmeelov_name">
+		<text>Змеелов</text>
 	</string>

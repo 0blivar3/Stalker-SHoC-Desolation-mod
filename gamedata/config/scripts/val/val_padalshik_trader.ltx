@@ -1,0 +1,21 @@
+[logic]
+active = walker
+trade = misc\trade_padalshik.ltx
+inv_max_weight = 10000
+
+[walker]
+path_walk = val_padalshiktrader_walk
+path_look = val_padalshiktrader_look
+danger = danger_ignore
+meet = meet
+
+[danger_ignore]
+ignore_distance = 5
+
+[meet]
+use = true
+use_wpn = true
+meet_state = 5|wait@wait
+meet_state_wpn = 5|wait@wait
+victim = 5|actor
+victim_wpn = 5|actor

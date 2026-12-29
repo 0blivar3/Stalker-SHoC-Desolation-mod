@@ -6,27 +6,22 @@
 		<main_wnd>
 		</main_wnd>
                 </item>
-
-
--->
 	</intro_logo>
 
 	<intro_game>
-		<play_each_item>1</play_each_item>
-		<global_wnd x="0" y="0" width="1024" height="768">
-			<auto_static x="0" y="0" width="1024" height="768" stretch="1">
-				<window_name>back</window_name>
-				<texture>intro\intro_back</texture>
-			</auto_static>
+				<global_wnd width="1024" height="768">
 		</global_wnd>
+		<item>
+		<main_wnd>
+		</main_wnd>
+                </item>
 
-		<item type="video">
-			<sound>characters_voice\scenario\video\intro_stalker</sound>
-			<pause_state>on</pause_state>
-			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
-				<texture x="0" y="1" width="512" height="286">intro\intro_stalker</texture>
-			</video_wnd>
-		</item>
+				<global_wnd width="1024" height="768">
+		</global_wnd>
+		<item>
+		<main_wnd>
+		</main_wnd>
+                </item>
 	</intro_game>
 
 

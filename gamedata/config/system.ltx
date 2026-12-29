@@ -72,7 +72,7 @@ ang_speed2	= 7.0
 ang_speed3	= 2.0
 
 [texture_desc]
-files = ui_mp_icon_rank, ui_icons_map, ui_common, ui_old_textures, ui_ingame, ui_map_description, ui_models_multiplayer, ui_team_logo, ui_team_logo_small, ui_mainmenu, ui_mp_main, ui_statistics, ui_hud, ui_numpad, ui_inventory, ui_inventory2, ui_iconstotal, ui_pda, ui_icons_npc, ui_npc_monster, ui_npc_unique, ui_buy_menu, ui_asus_intro, ui_button_sleep
+files = ui_mp_icon_rank, ui_icons_map, ui_common, ui_old_textures, ui_ingame, ui_map_description, ui_models_multiplayer, ui_team_logo, ui_team_logo_small, ui_mainmenu, ui_mp_main, ui_statistics, ui_hud, ui_numpad, ui_inventory, ui_inventory2, ui_iconstotal, ui_pda, ui_icons_npc, ui_npc_monster, ui_npc_unique, ui_buy_menu, ui_asus_intro, ui_button_sleep, ui_sleep_dialog
 
 [info_portions]
 ;список xml файлов, содержащих info_portions
@@ -82,13 +82,13 @@ files = info_portions, info_portions_light, info_portions_test, info_lchanger_ic
 files = encyclopedia_infos, storyline_info_to_diary, encyclopedia_weapons, encyclopedia_mutants, encyclopedia_zone, encyclopedia_social, encyclopedia_equipment, encyclopedia_tutorial
 
 [dialogs]
-files = dialogs_test, dialogs, dialogs_escape, dialogs_garbage, dialogs_agroprom, dialogs_deadcity, dialogs_darkvalley, dialogs_pripyat, dialogs_bar, dialogs_yantar, dialogs_military, dialogs_labx18, dialogs_radar, dialogs_aes
+files = dialogs_test, dialogs, dialogs_escape, dialogs_garbage, dialogs_agroprom, dialogs_deadcity, dialogs_darkvalley, dialogs_pripyat, dialogs_bar, dialogs_yantar, dialogs_military, dialogs_labx18, dialogs_radar, dialogs_aes, dialogs_desolation_escape
 
 [profiles]
 ;список xml файлов, содержащих профили сталкеров и торговцев
 files =  npc_profile
 ;список xml файлов, содержащих описания конкретных сталкеров и торговцев
-specific_characters_files = character_desc_general, character_desc_simulation,character_desc_escape, character_desc_garbage, character_desc_agroprom, character_desc_darkvalley, character_desc_deadcity, character_desc_bar, character_desc_yantar, character_desc_military, character_desc_radar, character_desc_pripyat, character_desc_aes, character_desc_kishka, character_desc_sarcofag
+specific_characters_files = character_desc_general, character_desc_simulation,character_desc_escape, character_desc_garbage, character_desc_agroprom, character_desc_darkvalley, character_desc_deadcity, character_desc_bar, character_desc_yantar, character_desc_military, character_desc_radar, character_desc_pripyat, character_desc_aes, character_desc_kishka, character_desc_sarcofag, character_desc_desolation
 
 [artefacts_tasks]
 ;имя скриптовой функции, которая вызывается для создания
@@ -767,22 +767,49 @@ actors\monolit\stalker_mo_hood_9
 actors\monolit\stalker_mo_mask
 actors\monolit\stalker_mo_nauchniy
 
-///Mod 
+///Mod (Desolation)
 //Bandit
 actors\bandit\stalker_bandit_5_2
+actors\bandit\stalker_bandit_3a
+actors\bandit\stalker_bandit_4a
+actors\bandit\stalker_bandit_5a
+actors\bandit\stalker_bandit_5_2a
+actors\bandit\stalker_bandit_8a
+actors\bandit\stalker_bandit_3b
+actors\bandit\stalker_bandit_4b
+actors\bandit\stalker_bandit_5b
+actors\bandit\stalker_bandit_5_2b
+actors\bandit\stalker_bandit_8b
+actors\bandit\stalker_bandit_specnaz_ki_head_1
+actors\bandit\stalker_bandit_specnaz_mask
+actors\bandit\stalker_bandit_specnaz_antigas
+actors\bandit\stalker_bandit_veteran_antigas
+actors\bandit\stalker_bandit_master_antigas
+actors\bandit\stalker_bandit_exoskeleton
 
 //novice
 
 //novice realism
 actors\novice\green_stalker_2a
+actors\novice\green_stalker_3a
 actors\novice\green_stalker_4a
 actors\novice\green_stalker_5a
+actors\novice\green_stalker_6a
 actors\novice\green_stalker_2b
 actors\novice\green_stalker_2b_2
+actors\novice\green_stalker_3b
 actors\novice\green_stalker_4b
 actors\novice\green_stalker_5b
+actors\novice\green_stalker_6b
+actors\novice\green_stalker_2c
+actors\novice\green_stalker_3c
+actors\novice\green_stalker_4c
+actors\novice\green_stalker_5c
+actors\novice\green_stalker_6c
 actors\novice\green_stalker_antigas_brown
 actors\novice\green_stalker_antigas3
+actors\novice\green_stalker_antigas4
+actors\novice\green_stalker_antigas5
 actors\novice\green_stalker_realism_1
 actors\novice\green_stalker_realism_2
 actors\novice\green_stalker_realism_3
@@ -796,20 +823,54 @@ actors\novice\rain_stalker_1
 actors\novice\rain_stalker_2
 actors\novice\rain_stalker_3
 actors\novice\rain_stalker_4
+actors\novice\green_stalker_2b_guest_bar
 
 //neytral
+actors\neytral\stalker_neytral_gp5
 actors\neytral\stalker_neytral_antigas
+actors\neytral\stalker_neytral_2_protivogaz
 actors\neytral\stalker_neytral_balon_9
+actors\neytral\stalker_neytral_balon_10
 actors\neytral\stalker_neytral_hood_8_mask
 actors\neytral\stalker_neytral_hood_10
+actors\neytral\stalker_neytral_hood_11
 actors\neytral\stalker_neytral_rukzak_2_glasses
+actors\neytral\stalker_neytral_rukzak_8
 actors\neytral\stalker_neytral_antigasa
+actors\neytral\stalker_neytral_balon_2_exclusive
+actors\neytral\stalker_neytral_balon_8a
+actors\neytral\stalker_neytral_hood_2a
+actors\neytral\stalker_neytral_hood_8a
+actors\neytral\stalker_neytral_hood_8a_mask
+actors\neytral\stalker_neytral_hood_9a
+actors\neytral\stalker_neytral_hood_uzora
+actors\neytral\stalker_neytral_rukzak_2a
+actors\neytral\stalker_neytral_antigas_security
 
 //Dolg
+actors\dolg\stalker_do_hood_2
 actors\dolg\stalker_do_hood_9
+actors\dolg\stalker_do_hood_uzor
+actors\dolg\stalker_do_rukzak_4
+actors\dolg\stalker_do_balon_9
+actors\dolg\stalker_do_antigas_2
+actors\dolg\stalker_do_rasp_1
+actors\dolg\stalker_do_gp5
+actors\dolg\stalker_do_militari
+actors\dolg\stalker_do_militari_2
+actors\dolg\stalker_do_zmeelov
 
 //Svoboda/Freedom
+actors\svoboda\stalker_sv_hood_9_cop
+actors\svoboda\stalker_sv_balon_11
 actors\svoboda\stalker_sv_balon_2_sniper
+actors\svoboda\stalker_sv_gp5_straj
+actors\svoboda\stalker_sv_gp5_veter
+actors\svoboda\stalker_sv_rasp_1
+actors\svoboda\stalker_sv_rasp_1_1
+actors\svoboda\stalker_svoboda_spetsnaz
+actors\svoboda\stalker_svoboda_spetsnaz_mask
+actors\svoboda\stalker_svoboda_antigas
 
 //Soldier
 actors\soldier\soldier_bandana_7
@@ -823,6 +884,89 @@ actors\soldier\soldier_bandana_uzor
 actors\soldier\soldier_bandana_mask
 actors\soldier\soldier_obichniy_2
 actors\soldier\soldier_obichniy_mask
+actors\soldier\soldier_beret_1_berill
+actors\soldier\soldier_beret_2_berill
+actors\soldier\soldier_beret_3_berill
+actors\soldier\soldier_exoskeleton
+
+//Ecolog
+actors\ecolog\stalker_ecolog_balon_8
+actors\ecolog\stalker_ecolog_hood_2
+actors\ecolog\stalker_ecolog_hood_8
+actors\ecolog\stalker_ecolog_hood_9
+actors\ecolog\stalker_ecolog_hood_uzor
+actors\ecolog\stalker_ecolog_rukzak_2
+actors\ecolog\stalker_ecolog_professor
+
+//Monolith
+actors\monolit\stalker_mo_antigas_cop
+actors\monolit\stalker_mo_antigas
+actors\monolit\stalker_mo_gp5
+actors\monolit\stalker_mo_rasp_1
+
+//Padalshik
+actors\padalshik\stalker_padalshik_3
+actors\padalshik\stalker_padalshik_4
+actors\padalshik\stalker_padalshik_5
+actors\padalshik\stalker_padalshik_5_2
+actors\padalshik\stalker_padalshik_5_3
+actors\padalshik\stalker_padalshik_8
+actors\padalshik\stalker_padalshik_3a
+actors\padalshik\stalker_padalshik_4a
+actors\padalshik\stalker_padalshik_5a
+actors\padalshik\stalker_padalshik_5_2a
+actors\padalshik\stalker_padalshik_5_3a
+actors\padalshik\stalker_padalshik_8a
+actors\padalshik\stalker_padalshik_trader
+actors\padalshik\stalker_padalshik_leader
 
 //Other
 actors\corpse\stalker_neytral_hood_9_corpse
+actors\desolation\dark_stalker_oreh
+
+//Mutants
+monsters\dog\dog
+monsters\dog\dog_dead
+monsters\dog\dog_bulterier
+monsters\dog\dog_bulterier_dead
+monsters\dog\dog_red
+monsters\dog\dog_red_dead
+monsters\dog\dog_white
+monsters\dog\dog_white_dead
+monsters\flesh\flesh
+monsters\flesh\flesh_dead
+monsters\flesh\flesh_strong
+monsters\kontroler\kontroler
+monsters\kontroler\kontroler_dead
+monsters\kontroler\kontroler_2
+monsters\kontroler\kontroler_3
+monsters\kontroler\kontroler_4
+monsters\kontroler\kontroler_5
+monsters\krovosos\krovosos
+monsters\krovosos\krovosos_xray
+monsters\krovosos\krovosos_dead
+monsters\krovosos\krovosos_strong
+monsters\krovosos\krovosos_strong_xray
+monsters\krovosos\krovosos_strong_dead
+monsters\krovosos\krovosos_swamp
+monsters\krovosos\krovosos_swamp_dead
+monsters\mutant_boar\mutant_boar
+monsters\mutant_boar\mutant_boar_dead
+monsters\mutant_boar\mutant_boar_strong
+monsters\poltergeist\poltergeyst_dead
+monsters\pseudodog\pseudodog
+monsters\pseudodog\pseudodog_dead
+monsters\pseudodog\pseudodog_grey
+monsters\pseudodog\pseudodog_grey_strong
+monsters\pseudodog\pseudodog_grey_strong
+monsters\psevdogigant\psevdogigant
+monsters\psevdogigant\psevdogigant_dead
+monsters\psevdogigant\psevdogigant_strong
+monsters\snork\snork
+monsters\snork\snork_dead
+monsters\snork\snork_cs_normal
+monsters\snork\snork_cs_normal_dead
+monsters\snork\snork_cs_strong
+monsters\snork\snork_cs_strong_dead
+monsters\tushkano\tushkano
+monsters\tushkano\tushkano_dead

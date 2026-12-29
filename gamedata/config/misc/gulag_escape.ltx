@@ -480,6 +480,21 @@ meet = meet@lager
 
 [death@fanat]
 on_info = %+esc_fanat_die%
+
+[logic@esc_lager_odinokiydom_kamp]
+active = kamp@esc_lager_odinokiydom
+
+[kamp@esc_lager_odinokiydom]
+center_point = odinokiydom_stalker_kamp
+radius = 1.5
+def_state_moving = walk
+
+[logic@esc_lager_odinokiydom_sleeper]
+active = sleeper@esc_lager_odinokiydom
+
+[sleeper@esc_lager_odinokiydom]
+path_main = odinokiydom_stalker_sleeper
+wakeable = false
 ;-----------------------------------
 ;----- Soldiers on the bridge ------
 ;-----------------------------------

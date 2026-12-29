@@ -1,0 +1,32 @@
+[logic]
+active = walker
+danger = danger_ignore
+combat_ignore = combat_ignore
+
+[walker]
+path_walk = yan_ecolog_professor_walk
+path_look = yan_ecolog_professor_look
+def_state_standing = ward
+combat_ignore_cond = always
+danger = danger_ignore
+meet = meet
+
+[meet]
+use = true
+use_wpn = false
+meet_talk_enabled = true
+victim = 4|actor
+victim_wpn = 4|actor
+meet_state = 4|ward
+meet_state_wpn = 4|hands_up
+
+[danger_ignore]
+ignore_types = corpse, grenade, sound, hit
+ignore_distance = 0
+ignore_distance_grenade = 0
+ignore_distance_corpse = 0
+ignore_distance_hit = 0
+ignore_distance_sound = 0
+
+[combat_ignore]
+combat_ignore_cond = always

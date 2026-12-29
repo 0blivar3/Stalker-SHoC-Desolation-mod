@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding="windows-1251"?>
+<xml>
+<!--------------------Полкан--------------------->
+	<specific_character id="sim_stalker_master_polkan" team_default = "1">
+		<name>sim_stalker_master_polkan_name</name>
+		<icon>ui_npc_u_stalker_militari_1</icon>
+		<map_icon x="1" y="0"></map_icon>
+		<bio>sim_stalker_general_bio</bio>
+
+		<class>sim_stalker_master_polkan</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+
+		<snd_config>characters_voice\human_03\stalker\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<rank>912</rank>
+		<reputation>156</reputation>
+
+		<visual>actors\soldier\stalker_military_green</visual>
+		<supplies>
+			[spawn] \n
+			wpn_usp \n
+			ammo_11.43x23_fmj \n
+			wpn_g36 \n
+			ammo_5.56x45_ap = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<!--------------------Павел Наёмник--------------------->
+	<specific_character id="sim_stalker_pavel_naemnik" team_default = "1">
+		<name>sim_stalker_pavel_naemnik_name</name>
+		<icon>ui_npc_u_stalker_ki_head_1</icon>
+		<map_icon x="1" y="0"></map_icon>
+		<bio>sim_stalker_general_bio</bio>
+
+		<class>sim_stalker_pavel_naemnik</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+
+		<snd_config>characters_voice\human_01\killer\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<rank>415</rank>
+		<reputation>-65</reputation>
+
+		<visual>actors\killer\stalker_ki_head_1</visual>
+		<supplies>
+			[spawn] \n
+			wpn_ak74 = 1, scope \n
+			ammo_5.45x39_fmj = 1 \n
+			wpn_beretta \n
+			ammo_9x19_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<!--------------------Кремень-------------------->
+	<specific_character id="ros_stalker_kremen" team_default = "1">
+		<name>ros_stalker_kremen_name</name>
+		<icon>ui_npc_u_soldier_spetsnaz</icon>
+		<map_icon x="1" y="0"></map_icon>
+		<bio>sim_stalker_general_bio</bio>
+
+		<class>ros_stalker_kremen</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+
+		<snd_config>characters_voice\human_02\stalker\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<rank>678</rank>
+		<reputation>155</reputation>
+
+		<visual>actors\soldier\soldier_spetsnaz</visual>
+		<supplies>
+			[spawn] \n
+			wpn_l85 \n
+			ammo_5.56x45_ap = 1 \n
+			wpn_walther \n
+			ammo_9x19_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<!--------------------Жертва шпиона наёмников--------------------->
+	<specific_character id="mil_stalker_zhertva_shpiona" team_default = "1">
+		<name>GENERATE_NAME_stalker</name>
+		<icon>ui_npc_u_stalker_neytral_hood_8</icon>
+		<map_icon x="1" y="0"></map_icon>
+		<bio>sim_stalker_general_bio</bio>
+
+		<class>mil_stalker_zhertva_shpiona</class>
+		<community>stalker</community> <terrain_sect>stalker_terrain</terrain_sect>
+
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<rank>478</rank>
+		<reputation>-78</reputation>
+		<visual>actors\neytral\stalker_neytral_hood_8</visual>
+		<supplies>
+			[spawn] \n
+			wpn_ak74u \n
+			ammo_5.45x39_fmj = 1 \n
+			wpn_hpsa \n
+			ammo_9x19_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<!--------------------Профессор--------------------->
+	<specific_character id="des_yan_professor" team_default = "1">
+		<name>des_yan_professor_name</name>
+		<icon>ui_npc_u_stalker_ecolog</icon>
+		<map_icon x="1" y="0"></map_icon>
+		<bio>sim_stalker_general_bio</bio>
+
+		<class>des_yan_professor</class>
+		<community>ecolog</community> <terrain_sect>stalker_ecolog_terrain</terrain_sect>
+
+		<snd_config>characters_voice\human_02\newbie\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<rank>51</rank>
+		<reputation>578</reputation>
+		<visual>actors\ecolog\stalker_ecolog_professor</visual>
+		<supplies>
+			[spawn] \n
+			wpn_fort \n
+			ammo_9x18_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+	
+	<!--------------------Орех--------------------->
+	<specific_character id="des_stalker_oreh" team_default = "1">
+		<name>des_stalker_oreh_name</name>
+		<icon>ui_npc_u_stalker_bandit_veteran</icon>
+		<map_icon x="1" y="0"></map_icon>
+		<bio>sim_stalker_general_bio</bio>
+
+		<class>des_stalker_oreh</class>
+		<community>stalker</community> <terrain_sect>stalker_ecolog_terrain</terrain_sect>
+
+		<snd_config>characters_voice\human_01\stalker\</snd_config>
+		<crouch_type>0</crouch_type>		
+		<rank>412</rank>
+		<reputation>78</reputation>
+		<visual>actors\desolation\dark_stalker_oreh</visual>
+		<supplies>
+			[spawn] \n
+			wpn_wincheaster1300 \n
+			ammo_12x76_dart = 1 \n
+			wpn_hpsa \n
+			ammo_9x19_fmj = 1 \n
+			device_torch \n
+#include "gameplay\character_items.xml"\n
+#include "gameplay\character_food.xml" \n
+#include "gameplay\character_drugs.xml"
+		</supplies>
+		
+#include "gameplay\character_criticals_2.xml"
+#include "gameplay\character_dialogs.xml"
+	</specific_character>
+</xml>

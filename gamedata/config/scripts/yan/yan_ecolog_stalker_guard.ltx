@@ -1,0 +1,21 @@
+[logic]
+active = walker
+danger = danger_ignore
+
+[walker]
+path_walk = yan_ecolog_guard_walk
+path_look = yan_ecolog_guard_look
+def_state_standing = guard
+meet = meet
+
+[meet]
+use = true
+use_wpn = false
+meet_talk_enabled = true
+victim = 7|actor
+victim_wpn = 7|actor
+meet_state = 7|guard@talk_hello
+meet_state_wpn = 7|threat@threat_weap
+
+[danger_ignore]
+ignore_distance = 0

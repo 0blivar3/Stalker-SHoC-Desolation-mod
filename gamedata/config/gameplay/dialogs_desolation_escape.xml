@@ -1,0 +1,187 @@
+
+<game_dialogs>
+
+    <!-- Петрович: о Сидоровиче -->
+    <dialog id="petrovich_about_trader">
+        <phrase_list>
+            <phrase id="0">
+                <text>petrovich_trader_intro</text>
+                <next>1</next>
+                <next>3</next>
+                <next>5</next>
+                <next>7</next>
+            </phrase>
+
+            <phrase id="1">
+                <text>petrovich_trader_0</text>
+                <next>2</next>
+            </phrase>
+            <phrase id="2">
+                <text>petrovich_trader_1</text>
+            </phrase>
+
+            <phrase id="3">
+                <text>petrovich_trader_2</text>
+                <next>4</next>
+            </phrase>
+            <phrase id="4">
+                <text>petrovich_trader_3</text>
+            </phrase>
+
+            <phrase id="5">
+                <text>petrovich_trader_4</text>
+                <next>6</next>
+            </phrase>
+            <phrase id="6">
+                <text>petrovich_trader_5</text>
+            </phrase>
+
+            <phrase id="7">
+                <text>petrovich_trader_6</text>
+                <next>8</next>
+            </phrase>
+            <phrase id="8">
+                <text>petrovich_trader_7</text>
+            </phrase>
+        </phrase_list>
+    </dialog>
+
+
+    <!-- Петрович: о Кордоне -->
+    <dialog id="petrovich_about_cordon">
+        <phrase_list>
+            <phrase id="0">
+                <text>petrovich_cordon_intro</text>
+                <next>1</next>
+                <next>3</next>
+                <next>5</next>
+                <next>7</next>
+            </phrase>
+
+            <phrase id="1">
+                <text>petrovich_cordon_0</text>
+                <next>2</next>
+            </phrase>
+            <phrase id="2">
+                <text>petrovich_cordon_1</text>
+            </phrase>
+
+            <phrase id="3">
+                <text>petrovich_cordon_2</text>
+                <next>4</next>
+            </phrase>
+            <phrase id="4">
+                <text>petrovich_cordon_3</text>
+            </phrase>
+
+            <phrase id="5">
+                <text>petrovich_cordon_4</text>
+                <next>6</next>
+            </phrase>
+            <phrase id="6">
+                <text>petrovich_cordon_5</text>
+            </phrase>
+
+            <phrase id="7">
+                <text>petrovich_cordon_6</text>
+                <next>8</next>
+            </phrase>
+            <phrase id="8">
+                <text>petrovich_cordon_7</text>
+            </phrase>
+        </phrase_list>
+    </dialog>
+
+
+    <!-- Петрович: о работе -->
+    <dialog id="petrovich_about_work">
+        <phrase_list>
+            <phrase id="0">
+                <text>petrovich_work_intro</text>
+                <next>1</next>
+                <next>3</next>
+                <next>5</next>
+                <next>7</next>
+            </phrase>
+
+            <phrase id="1">
+                <text>petrovich_work_0</text>
+                <next>2</next>
+            </phrase>
+            <phrase id="2">
+                <text>petrovich_work_1</text>
+            </phrase>
+
+            <phrase id="3">
+                <text>petrovich_work_2</text>
+                <next>4</next>
+            </phrase>
+            <phrase id="4">
+                <text>petrovich_work_3</text>
+            </phrase>
+
+            <phrase id="5">
+                <text>petrovich_work_4</text>
+                <next>6</next>
+            </phrase>
+            <phrase id="6">
+                <text>petrovich_work_5</text>
+            </phrase>
+
+            <phrase id="7">
+                <text>petrovich_work_6</text>
+                <next>8</next>
+            </phrase>
+            <phrase id="8">
+                <text>petrovich_work_7</text>
+            </phrase>
+        </phrase_list>
+    </dialog>
+
+
+    <!-- Петрович: советы -->
+    <dialog id="petrovich_advice">
+        <phrase_list>
+            <phrase id="0">
+                <text>petrovich_advice_intro</text>
+                <next>1</next>
+                <next>3</next>
+                <next>5</next>
+                <next>7</next>
+            </phrase>
+
+            <phrase id="1">
+                <text>petrovich_advice_0</text>
+                <next>2</next>
+            </phrase>
+            <phrase id="2">
+                <text>petrovich_advice_1</text>
+            </phrase>
+
+            <phrase id="3">
+                <text>petrovich_advice_2</text>
+                <next>4</next>
+            </phrase>
+            <phrase id="4">
+                <text>petrovich_advice_3</text>
+            </phrase>
+
+            <phrase id="5">
+                <text>petrovich_advice_4</text>
+                <next>6</next>
+            </phrase>
+            <phrase id="6">
+                <text>petrovich_advice_5</text>
+            </phrase>
+
+            <phrase id="7">
+                <text>petrovich_advice_6</text>
+                <next>8</next>
+            </phrase>
+            <phrase id="8">
+                <text>petrovich_advice_7</text>
+            </phrase>
+        </phrase_list>
+    </dialog>
+
+</game_dialogs>

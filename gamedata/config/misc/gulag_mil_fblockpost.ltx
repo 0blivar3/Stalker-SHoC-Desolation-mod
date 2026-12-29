@@ -156,3 +156,32 @@ threshold@mil_fbarier
 danger = danger@mil_freedom
 meet = no_meet
 
+[logic@mil_fblockpost_bino]
+active = walker@mil_fblockpost_bino_guard
+danger = danger_ignore@mil_fblockpost_bino
+
+[walker@mil_fblockpost_bino_guard]
+path_walk = bino_walk
+path_look = bino_look
+def_state_standing = guard
+on_timer = 20000 | walker@mil_fblockpost_bino_look
+meet = meet@mil_fblockpost_bino
+
+[walker@mil_fblockpost_bino_look]
+path_walk = bino_walk
+path_look = bino_look
+def_state_standing = binocular
+on_timer = 10000 | walker@mil_fblockpost_bino_guard
+meet = meet@mil_fblockpost_bino
+
+[meet@mil_fblockpost_bino]
+use = true
+use_wpn = false
+meet_talk_enabled = true
+victim = 7|actor
+victim_wpn = 7|actor
+meet_state = 7|guard@talk_hello
+meet_state_wpn = 7|threat@threat_weap
+
+[danger_ignore@mil_fblockpost_bino]
+ignore_types = corpse

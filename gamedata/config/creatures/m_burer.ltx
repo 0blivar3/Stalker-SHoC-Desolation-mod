@@ -9,7 +9,8 @@ $npc					= on						; option for Level Editor
 $prefetch 				 = 16
 visual					= monsters\burer\burer
 corpse_visual			= monsters\burer\burer
-MaxHealthValue		    = 100						; range [0..200]
+icon = ui_npc_monster_burer	;
+MaxHealthValue		    = 400						; range [0..200]
 
 Spawn_Inventory_Item_Section = mutant_burer_hand
 Spawn_Inventory_Item_Probability = 0.2
@@ -38,7 +39,7 @@ ph_crash_speed_max			= 30
 ph_collision_damage_factor	= 0.1
 ph_mass 				= 70;	100
 
-destroyed_vis_name	 = physics\Dead_Body\trupik_crash
+destroyed_vis_name = physics\dead_body\skelet_crash_monster	;
 
 ;----------------------------------------------------------------------------
 ph_skeleton_airr_lin_factor   = 2.0 ;550.0 (изменно из-за того, что убрано домножение коэффициент 0.002 из кода)
@@ -157,19 +158,22 @@ max_hear_dist			= 60
 ;-------------------------------------------------------------------------
 ; Vision
 ;-------------------------------------------------------------------------
-DynamicObjectsCount		= 32
-eye_fov					= 130
-eye_range				= 110
+eye_fov					= 100
+eye_range				= 30	;60	;30
 
-min_view_distance   		= 0.6				; коэффициент, который множится на eye_range, в зависимости от угла
+; number of visible objects monster can handle
+DynamicObjectsCount		= 32		
+
+min_view_distance   		= 0.4				; коэффициент, который множится на eye_range, в зависимости от угла
 max_view_distance	 		= 1.0				; коэффициент, который множится на eye_range, в зависимости от угла
 visibility_threshold	 	= 100.0				; значение, при достижении суммой которого объект считается видимым
-always_visible_distance 	= 0.3
+always_visible_distance 	= 0.2
 time_quant					= 0.001
 decrease_value				= 0.01				; значение, на которое уменьшается вес, если объект попал в фрустум, но отсёкся по каким-то причинам
 velocity_factor		     	= 0.5
 luminocity_factor			= 0.5 				; фактор освещения (только для Актёра)
 transparency_threshold		= 0.25
+
 
 ;-------------------------------------------------------------------------
 ; Morale
@@ -192,7 +196,7 @@ Gravi_Time_To_Hold			= 1200	; milisec
 Gravi_Radius				= 3.0
 Gravi_Impulse_To_Objects	= 60.0
 Gravi_Impulse_To_Enemy		= 400.0
-Gravi_Hit_Power				= 50.0
+Gravi_Hit_Power				= 0.65
 
 ;-------------------------------------------------------------------------
 ; Tele Ability
@@ -269,7 +273,7 @@ species					= burer
 rank					= 0
 spec_rank				= weak
 community				= burer
-monster_type			= indoor
+;monster_type			= indoor
 
 ;=================================================================================
 ; Burer Attack Params
@@ -334,7 +338,7 @@ radiation_immunity		= 0.0
 telepatic_immunity		= 1.0
 chemical_burn_immunity	= 1.0
 explosion_immunity		= 0.5
-fire_wound_immunity		= 0.5
+fire_wound_immunity		= 0.6
 
 ;=================================================================================
 ; Burer Damage
@@ -383,36 +387,7 @@ time_release		= 0.85		; fade out
 ;=================================================================================
 
 
-[burer_arena]:m_burer_e
-$spawn			= "monsters\arena\burer_arena"
-visual				= monsters\burer\burer_1
-panic_threshold		= 0.05
-species				= arena_monstr
-spec_rank			= weak
-rank				= 0
-community			= burer
-
-explosion_immunity		= 0.2
-fire_wound_immunity		= 0.1
-
-; Gravi Strike
-Gravi_Speed					= 76	; meter/sec	
-Gravi_Step					= 2		; meter
-Gravi_Time_To_Hold			= 1200	; milisec
-Gravi_Radius				= 3.0
-Gravi_Impulse_To_Objects	= 60.0
-Gravi_Impulse_To_Enemy		= 400.0
-Gravi_Hit_Power				= 0.5
-
-; Tele Strike
-Tele_Max_Handled_Objects = 3	;1;3	
-Tele_Time_To_Hold		 = 100	;600
-Tele_Object_Min_Mass	 = 30.0
-Tele_Object_Max_Mass	 = 2000.0 ;1000.0
-Tele_Find_Radius		 = 15	;7.0
-
-
-[m_burer_normal]:m_burer_e
+[burer_weak]:m_burer_e
 $spawn		= "monsters\burers\burer_normal"
 monster_type		= indoor
 rank				= 0
@@ -420,20 +395,14 @@ spec_rank			= weak
 community			= burer
 Tele_Time_To_Hold	= 200
 
-[m_burer_normal_black]:m_burer_e
-$spawn		= "monsters\burers\burer_normal_black"
-visual				= monsters\burer\burer_1
+[burer_strong]:m_burer_e
+$spawn		= "monsters\burers\burer_normal"
 monster_type		= indoor
 rank				= 0
 spec_rank			= weak
 community			= burer
 Tele_Time_To_Hold	= 200
+Health					= 400
+visual					= monsters\burer\burer_1
+corpse_visual			= monsters\burer\burer_1
 
-[burer_indoor]:m_burer_normal
-$spawn			= "monsters\burers\burer_indoor"
-monster_type	= indoor
-Tele_Time_To_Hold		 = 200
-
-[burer_outdoor]:m_burer_normal
-$spawn			= "monsters\burers\burer_outdoor"
-;monster_type	= outdoor

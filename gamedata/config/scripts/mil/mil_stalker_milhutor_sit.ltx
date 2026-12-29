@@ -1,0 +1,17 @@
+[logic]
+active = walker
+
+[walker]
+path_walk = stalker_mil_smart_dolg_kamp_hutor_walk
+path_look = stalker_mil_smart_dolg_kamp_hutor_look
+def_state_standing = sit
+meet = meet
+
+[meet]
+use = true
+use_wpn = false
+meet_talk_enabled = true
+victim = 4|actor
+victim_wpn = 4|actor
+meet_state = 4|sit@talk_hello
+meet_state_wpn = 4|backoff@threat_weap

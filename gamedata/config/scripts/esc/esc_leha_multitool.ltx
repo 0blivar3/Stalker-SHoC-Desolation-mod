@@ -1,0 +1,19 @@
+[logic]
+active = walker@mechanic
+danger = danger_ignore
+
+[walker@mechanic]
+path_walk = esc2_st_fabric_stalker_mechanic_walk
+path_look = esc2_st_fabric_stalker_mechanic_look
+meet = meet
+
+[meet]
+use = true
+use_wpn = true
+victim = 5|actor
+victim_wpn = 5|actor
+meet_state = 3|wait@wait
+meet_state_wpn = 3|wait@wait
+
+[danger_ignore]
+ignore_distance = 5

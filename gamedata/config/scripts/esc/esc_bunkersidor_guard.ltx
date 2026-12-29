@@ -1,0 +1,20 @@
+[logic]
+active = walker@stand
+danger = danger_ignore
+
+[walker@stand]
+path_walk = esc_bunkersidorguard_walk
+path_look = esc_bunkersidorguard_look
+meet = meet
+
+[meet]
+use = true
+use_wpn = false
+victim = 10|actor
+victim_wpn = 10|actor
+meet_state = 5|guard@wait
+meet_state_wpn = 8|backoff@threat_weap
+syndata = backoff@threat_weap
+
+[danger_ignore]
+ignore_distance = 5
