@@ -54,7 +54,7 @@ local function get_weather_state()
     return "clear"
 end
 
-local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id, streak)
+local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id, streak, transition_until)
     if not db.actor then
         return
     end
@@ -64,6 +64,7 @@ local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id,
     xr_logic.pstor_store(db.actor, "des_weather_until", until_stamp)
     xr_logic.pstor_store(db.actor, "des_weather_id", weather_id)
     xr_logic.pstor_store(db.actor, "des_weather_streak", streak)
+    xr_logic.pstor_store(db.actor, "des_weather_transition_until", transition_until or -1)
 end
 
 local function get_weather_duration(state)
@@ -123,6 +124,9 @@ local function update_dynamic_weather(force)
     local hour_stamp = day * 24 + hour
     local last_stamp = xr_logic.pstor_retrieve(db.actor, "des_weather_stamp", -1)
     local last_weather = xr_logic.pstor_retrieve(db.actor, "des_weather_id", nil)
+    local transition_until = xr_logic.pstor_retrieve(
+        db.actor, "des_weather_transition_until", -1
+    )
 
     -- Reapply the exact saved weather when loading a save in the same game hour.
     if force and last_weather and last_stamp == hour_stamp then
@@ -138,10 +142,28 @@ local function update_dynamic_weather(force)
     local current_state = get_weather_state()
     local until_stamp = xr_logic.pstor_retrieve(db.actor, "des_weather_until", -1)
     local streak = xr_logic.pstor_retrieve(db.actor, "des_weather_streak", 1)
+
+    -- Keep the transition section active for its complete two-hour LTX sequence.
+    -- Replacing it on the next hour would interrupt the clear -> overcast,
+    -- overcast -> rain, or other transition before its target key is reached.
+    if last_weather and transition_until > hour_stamp then
+        store_dynamic_weather(
+            current_state,
+            hour_stamp,
+            until_stamp,
+            last_weather,
+            streak,
+            transition_until
+        )
+
+        printf("DESOLATION WEATHER: transition continues, hour %02d, until %d",
+            hour, transition_until)
+        return
+    end
+
     local next_state = current_state
 
     -- Keep the current weather until its randomly selected duration expires.
-    -- The LTX transition section starts the visual transition on the following hour.
     if until_stamp < 0 or hour_stamp >= until_stamp then
         next_state = get_next_weather_state(current_state, streak)
         if next_state == current_state then
@@ -153,15 +175,27 @@ local function update_dynamic_weather(force)
     end
 
     local weather_id = string.format("amk_%s_%s_%d", current_state, next_state, hour)
+    local new_transition_until = -1
 
-    -- Reapply the hourly section forcibly. Without this, X-Ray can keep the
-    -- previous section's daytime lighting after the in-game hour changes;
-    -- reloading a save applies the current section and temporarily fixes it.
+    if next_state ~= current_state then
+        -- The matching AMK LTX section spans the current and following hours.
+        new_transition_until = hour_stamp + 2
+    end
+
+    -- Keep the existing forced hourly refresh outside an active transition:
+    -- it is currently relied on to refresh time-of-day lighting in SHoC.
     level.set_weather(weather_id, true)
-    store_dynamic_weather(next_state, hour_stamp, until_stamp, weather_id, streak)
+    store_dynamic_weather(
+        next_state,
+        hour_stamp,
+        until_stamp,
+        weather_id,
+        streak,
+        new_transition_until
+    )
 
-    printf("DESOLATION WEATHER: %s -> %s, hour %02d, duration until %d",
-        current_state, next_state, hour, until_stamp)
+    printf("DESOLATION WEATHER: %s -> %s, hour %02d, duration until %d, transition until %d",
+        current_state, next_state, hour, until_stamp, new_transition_until)
 end
 class "WeatherManager"
 function WeatherManager:__init()
