@@ -502,10 +502,10 @@ function on_enemies_found(victim, vdata)
 		distances[from.id] = {}
 		for b=1, table.getn(team_B) do
 			local to = team_B[b].player
-			distances[to.id] = {}
+			if not distances[to.id] then distances[to.id] = {} end
 			if (from and to and from.id and to.id) then
 				-- ðàññòîÿíèå ìåæäó âðàæäóþùèìè
-				local dist = math.floor(from.position:distance_to(to.position))
+				local dist = math.max(1, math.floor(from.position:distance_to(to.position)))
 				-- îãíåâàÿ ìîùü êîìàíäû À ñ ó÷åòîì ðàññòîÿíèÿ äðóã äî äðóãà
 				local fp_A = math.floor(team_A[a].firepower / (dist / dist_coeff))
 				-- îãíåâàÿ ìîùü êîìàíäû Á ñ ó÷åòîì ðàññòîÿíèÿ äðóã äî äðóãà
@@ -803,7 +803,8 @@ function on_monsters_found(victim, vdata)
 	for a=1, table.getn(team_A) do
 		local from = team_A[a].player distances[from.id] = {}
 		for b=1, table.getn(team_B) do
-			local to = team_B[b].player distances[to.id] = {}
+			local to = team_B[b].player
+			if not distances[to.id] then distances[to.id] = {} end
 			if (from and to and from.id and to.id) then
 				local dist = math.floor(from.position:distance_to(to.position))
 				local fp_A = math.floor(team_A[a].firepower / (dist / dist_coeff))
