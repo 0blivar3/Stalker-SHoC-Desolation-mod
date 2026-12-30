@@ -1,5 +1,5 @@
-<<<<<<< HEAD
-=======
+level_weathers = {}
+
 -- Desolation dynamic weather (AMK transition tables)
 -- Weather presets are defined in config\\weathers\\weather_default_dynamic.ltx.
 
@@ -147,7 +147,6 @@ local function update_dynamic_weather(force)
     printf("DESOLATION WEATHER: %s -> %s, hour %02d, duration until %d",
         current_state, next_state, hour, until_stamp)
 end
->>>>>>> 8979e4138b521c7f7faa6b12a4e7713b33541c16
 class "WeatherManager"
 function WeatherManager:__init()
 	--printf					("WeatherManager:WeatherManager()")
@@ -158,7 +157,7 @@ end
 
 function WeatherManager:reset()
 	--printf					("WeatherManager:WeatherManager():Reset()")
-	-- Загрузить кондлист с погодой.
+	-- Г‡Г ГЈГ°ГіГ§ГЁГІГј ГЄГ®Г­Г¤Г«ГЁГ±ГІ Г± ГЇГ®ГЈГ®Г¤Г®Г©.
 	local ini = ini_file("game.ltx")
 	local weather = utils.cfg_get_string(ini, level.name(), "weathers", db.actor, false, "", "default")
 	local postprocess = utils.cfg_get_string(ini, level.name(), "postprocess", db.actor, false, "")
@@ -170,8 +169,13 @@ function WeatherManager:reset()
 		level.remove_pp_effector(999)
 	end	
 
+	if is_dynamic_weather_level() then
+		update_dynamic_weather(true)
+		return
+	end
+
 	if weather == "default" then
-		-- сетим дефолтовую погоду
+		-- Г±ГҐГІГЁГ¬ Г¤ГҐГґГ®Г«ГІГ®ГўГіГѕ ГЇГ®ГЈГ®Г¤Гі
 		self.weather_list = xr_logic.parse_condlist(db.actor, level.name(), "weather", "default")
 	else		
 		self.weather_list = xr_logic.parse_condlist(db.actor, level.name(), "weather", weather)
@@ -199,15 +203,22 @@ end
 
 function WeatherManager:update()
 	if self.update_time <= time_global() then
-		printf("weather_update day [%s]", level.get_time_days())
-		
-		if self.update_level ~= level.name() then
-			self:select_weather(true)			
+		if is_dynamic_weather_level() then
+			update_dynamic_weather(false)
+		else
+			printf("weather_update day [%s]", level.get_time_days())
+			
+			if self.update_level ~= level.name() then
+				self:select_weather(true)			
+			end
+			
+			if self.weather_change_day ~= level.get_time_days() then
+				self:select_weather(false)
+			end
 		end
-		
-		if self.weather_change_day ~= level.get_time_days() then
-			self:select_weather(false)
-		end
-		self.update_time = self.update_time + 10000
+		self.update_time = time_global() + 10000
 	end
 end
+
+-- Expose the manager through the module expected by bind_stalker.script.
+level_weathers.WeatherManager = WeatherManager
