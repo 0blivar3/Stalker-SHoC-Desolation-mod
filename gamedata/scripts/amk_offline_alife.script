@@ -1,59 +1,59 @@
 --[[
-copyright © sokol_jack & xStream
+copyright В© sokol_jack & xStream
 
-это версия для чистой игры
-версия с вырезанными новостями, тоесть события будут происходит но не будут афишироваться
+ГЅГІГ® ГўГҐГ°Г±ГЁГї Г¤Г«Гї Г·ГЁГ±ГІГ®Г© ГЁГЈГ°Г»
+ГўГҐГ°Г±ГЁГї Г± ГўГ»Г°ГҐГ§Г Г­Г­Г»Г¬ГЁ Г­Г®ГўГ®Г±ГІГїГ¬ГЁ, ГІГ®ГҐГ±ГІГј Г±Г®ГЎГ»ГІГЁГї ГЎГіГ¤ГіГІ ГЇГ°Г®ГЁГ±ГµГ®Г¤ГЁГІ Г­Г® Г­ГҐ ГЎГіГ¤ГіГІ Г ГґГЁГёГЁГ°Г®ГўГ ГІГјГ±Гї
 ]]
 
 off_npcs={}
 items={}
 relation_matrix={}
 tables_ready = false
-in_debug = true -- если поставить true то в консоль будут выводиться некоторые результаты работы
-freeplay = true -- использовать ли весь набор карт (смотри комент к freeplay_maps)
+in_debug = true -- ГҐГ±Г«ГЁ ГЇГ®Г±ГІГ ГўГЁГІГј true ГІГ® Гў ГЄГ®Г­Г±Г®Г«Гј ГЎГіГ¤ГіГІ ГўГ»ГўГ®Г¤ГЁГІГјГ±Гї Г­ГҐГЄГ®ГІГ®Г°Г»ГҐ Г°ГҐГ§ГіГ«ГјГІГ ГІГ» Г°Г ГЎГ®ГІГ»
+freeplay = true -- ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ ГІГј Г«ГЁ ГўГҐГ±Гј Г­Г ГЎГ®Г° ГЄГ Г°ГІ (Г±Г¬Г®ГІГ°ГЁ ГЄГ®Г¬ГҐГ­ГІ ГЄ freeplay_maps)
 local bFlag = false
 local iCounter = 0
 local iTime = -1
 local iFreq = 60 * 3
 local initialized = false
 local monster_params = {}
--- список карт на которых будут происходить оффлайн события
+-- Г±ГЇГЁГ±Г®ГЄ ГЄГ Г°ГІ Г­Г  ГЄГ®ГІГ®Г°Г»Гµ ГЎГіГ¤ГіГІ ГЇГ°Г®ГЁГ±ГµГ®Г¤ГЁГІГј Г®ГґГґГ«Г Г©Г­ Г±Г®ГЎГ»ГІГЁГї
 local maps={ "l01_escape", "l02_garbage", "l03_agroprom", "l04_darkvalley", "l05_bar", "l06_rostok", "l07_military", "l08_yantar" }
--- фриплейный список карт на которых будут происходить оффлайн события
--- тут включены радар, припять, АЭС, АЭС2... в нормальной игре эти уровни не обрабатываются
+-- ГґГ°ГЁГЇГ«ГҐГ©Г­Г»Г© Г±ГЇГЁГ±Г®ГЄ ГЄГ Г°ГІ Г­Г  ГЄГ®ГІГ®Г°Г»Гµ ГЎГіГ¤ГіГІ ГЇГ°Г®ГЁГ±ГµГ®Г¤ГЁГІГј Г®ГґГґГ«Г Г©Г­ Г±Г®ГЎГ»ГІГЁГї
+-- ГІГіГІ ГўГЄГ«ГѕГ·ГҐГ­Г» Г°Г Г¤Г Г°, ГЇГ°ГЁГЇГїГІГј, ГЂГќГ‘, ГЂГќГ‘2... Гў Г­Г®Г°Г¬Г Г«ГјГ­Г®Г© ГЁГЈГ°ГҐ ГЅГІГЁ ГіГ°Г®ГўГ­ГЁ Г­ГҐ Г®ГЎГ°Г ГЎГ ГІГ»ГўГ ГѕГІГ±Гї
 local freeplay_maps={ "l01_escape", "l02_garbage", "l03_agroprom", "l04_darkvalley", "l05_bar", "l06_rostok", "l07_military", "l08_yantar", "l10_radar", "l11_pripyat", "l12_stancia", "l12_stancia_2" }
--- список защищенных от оббирания коробок и тайников
--- если указана цифра то она расценивается как story_id
--- если указана строка то как имя
+-- Г±ГЇГЁГ±Г®ГЄ Г§Г Г№ГЁГ№ГҐГ­Г­Г»Гµ Г®ГІ Г®ГЎГЎГЁГ°Г Г­ГЁГї ГЄГ®Г°Г®ГЎГ®ГЄ ГЁ ГІГ Г©Г­ГЁГЄГ®Гў
+-- ГҐГ±Г«ГЁ ГіГЄГ Г§Г Г­Г  Г¶ГЁГґГ°Г  ГІГ® Г®Г­Г  Г°Г Г±Г¶ГҐГ­ГЁГўГ ГҐГІГ±Гї ГЄГ ГЄ story_id
+-- ГҐГ±Г«ГЁ ГіГЄГ Г§Г Г­Г  Г±ГІГ°Г®ГЄГ  ГІГ® ГЄГ ГЄ ГЁГ¬Гї
 local protected = { 5008, 5013, 5014, 5041, 5065, 5084, 5104, 5205, 5222, 5226, 5237, 5238, 5243, 5244, 5245, 5246, 5247, 5248, 5249, 5250, 5254, 5255, 5408, 5413, 5428, 5433, 5434, 5444, 5446, 5470, 5471, 5472, 5473, 5474, 573 }
--- список защищенных от подбирания объектов (любых)
--- если указана цифра то она расценивается как story_id
--- если указана строка то как имя объекта
+-- Г±ГЇГЁГ±Г®ГЄ Г§Г Г№ГЁГ№ГҐГ­Г­Г»Гµ Г®ГІ ГЇГ®Г¤ГЎГЁГ°Г Г­ГЁГї Г®ГЎГєГҐГЄГІГ®Гў (Г«ГѕГЎГ»Гµ)
+-- ГҐГ±Г«ГЁ ГіГЄГ Г§Г Г­Г  Г¶ГЁГґГ°Г  ГІГ® Г®Г­Г  Г°Г Г±Г¶ГҐГ­ГЁГўГ ГҐГІГ±Гї ГЄГ ГЄ story_id
+-- ГҐГ±Г«ГЁ ГіГЄГ Г§Г Г­Г  Г±ГІГ°Г®ГЄГ  ГІГ® ГЄГ ГЄ ГЁГ¬Гї Г®ГЎГєГҐГЄГІГ 
 local protected_obj = { }
 local rel_enemy,rel_friend
 
--- радиус видимости вещей
+-- Г°Г Г¤ГЁГіГ± ГўГЁГ¤ГЁГ¬Г®Г±ГІГЁ ГўГҐГ№ГҐГ©
 local look_radius=100
 
--- интенсивность поиска
--- обновление происходит рандомно
--- то тут можно варьировать нагрузку,
--- чем больше это число тем больше рандомных сталкеров будут обработаны за один заход
+-- ГЁГ­ГІГҐГ­Г±ГЁГўГ­Г®Г±ГІГј ГЇГ®ГЁГ±ГЄГ 
+-- Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ ГЇГ°Г®ГЁГ±ГµГ®Г¤ГЁГІ Г°Г Г­Г¤Г®Г¬Г­Г®
+-- ГІГ® ГІГіГІ Г¬Г®Г¦Г­Г® ГўГ Г°ГјГЁГ°Г®ГўГ ГІГј Г­Г ГЈГ°ГіГ§ГЄГі,
+-- Г·ГҐГ¬ ГЎГ®Г«ГјГёГҐ ГЅГІГ® Г·ГЁГ±Г«Г® ГІГҐГ¬ ГЎГ®Г«ГјГёГҐ Г°Г Г­Г¤Г®Г¬Г­Г»Гµ Г±ГІГ Г«ГЄГҐГ°Г®Гў ГЎГіГ¤ГіГІ Г®ГЎГ°Г ГЎГ®ГІГ Г­Г» Г§Г  Г®Г¤ГЁГ­ Г§Г ГµГ®Г¤
 local search_intensivity=60
--- максимальное количество раундов боя за одно обновление
+-- Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®ГҐ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® Г°Г ГіГ­Г¤Г®Гў ГЎГ®Гї Г§Г  Г®Г¤Г­Г® Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ
 local max_rounds = 10
--- рана при которой нпц в бою считается тяжело раненым и не может продолжать бой
+-- Г°Г Г­Г  ГЇГ°ГЁ ГЄГ®ГІГ®Г°Г®Г© Г­ГЇГ¶ Гў ГЎГ®Гѕ Г±Г·ГЁГІГ ГҐГІГ±Гї ГІГїГ¦ГҐГ«Г® Г°Г Г­ГҐГ­Г»Г¬ ГЁ Г­ГҐ Г¬Г®Г¦ГҐГІ ГЇГ°Г®Г¤Г®Г«Г¦Г ГІГј ГЎГ®Г©
 local health_wound = 0.20
--- количество реального здоровья выставляемое при тяжелом ранении
+-- ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® Г°ГҐГ Г«ГјГ­Г®ГЈГ® Г§Г¤Г®Г°Г®ГўГјГї ГўГ»Г±ГІГ ГўГ«ГїГҐГ¬Г®ГҐ ГЇГ°ГЁ ГІГїГ¦ГҐГ«Г®Г¬ Г°Г Г­ГҐГ­ГЁГЁ
 local health_wound_set = 0.02
--- базовая огневая мощь
+-- ГЎГ Г§Г®ГўГ Гї Г®ГЈГ­ГҐГўГ Гї Г¬Г®Г№Гј
 local base_fp = 1400
 
 local dist_coeff = 8
 local sell_limit = 3000
--- максимально возможное увеличение ранга от убийства врага
+-- Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г® ГўГ®Г§Г¬Г®Г¦Г­Г®ГҐ ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ Г°Г Г­ГЈГ  Г®ГІ ГіГЎГЁГ©Г±ГІГўГ  ГўГ°Г ГЈГ 
 local rate_kill_base = 100
--- максимально возможное увеличение ранга с нахождения артефакта
+-- Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г® ГўГ®Г§Г¬Г®Г¦Г­Г®ГҐ ГіГўГҐГ«ГЁГ·ГҐГ­ГЁГҐ Г°Г Г­ГЈГ  Г± Г­Г ГµГ®Г¦Г¤ГҐГ­ГЁГї Г Г°ГІГҐГґГ ГЄГІГ 
 local rate_art_found = 100
 local to_actor = 150
 
@@ -94,7 +94,7 @@ function update()
 			iCounter = 1
 		else
 			-- xlog("offline_update")
-			local obj obj = alife():object(iCounter)
+			local obj = alife():object(iCounter)
 			add_fresh_meat(obj)
 			iCounter = iCounter + 1
 		end
@@ -142,8 +142,8 @@ function add_fresh_meat(obj)
 						end
 					end
 				elseif string.find(obj:section_name(),"^af_") then
-					-- если секция объекта начинается с af_
-					-- обычно так у артефактов
+					-- ГҐГ±Г«ГЁ Г±ГҐГЄГ¶ГЁГї Г®ГЎГєГҐГЄГІГ  Г­Г Г·ГЁГ­Г ГҐГІГ±Гї Г± af_
+					-- Г®ГЎГ»Г·Г­Г® ГІГ ГЄ Гі Г Г°ГІГҐГґГ ГЄГІГ®Гў
 					if (obj.parent_id ~= nil) then
 						local p_obj = alife():object(obj.parent_id)
 						if (p_obj) then
@@ -229,8 +229,8 @@ function update_tables(level)
 		if (obj and alife():level_name(game_graph():vertex(obj.m_game_vertex_id):level_id())==level) then
 			add_fresh_meat(obj)
 		elseif (obj and obj.parent_id ~= nil) then
-			-- если объект комуто пренадлежит
-			-- проверить что парент находится на данном уровне (level которая передается в эту функцию)
+			-- ГҐГ±Г«ГЁ Г®ГЎГєГҐГЄГІ ГЄГ®Г¬ГіГІГ® ГЇГ°ГҐГ­Г Г¤Г«ГҐГ¦ГЁГІ
+			-- ГЇГ°Г®ГўГҐГ°ГЁГІГј Г·ГІГ® ГЇГ Г°ГҐГ­ГІ Г­Г ГµГ®Г¤ГЁГІГ±Гї Г­Г  Г¤Г Г­Г­Г®Г¬ ГіГ°Г®ГўГ­ГҐ (level ГЄГ®ГІГ®Г°Г Гї ГЇГҐГ°ГҐГ¤Г ГҐГІГ±Гї Гў ГЅГІГі ГґГіГ­ГЄГ¶ГЁГѕ)
 			local p_obj = alife():object(obj.parent_id)
 			if (p_obj) then
 				local p_map = alife():level_name(game_graph():vertex(p_obj.m_game_vertex_id):level_id())
@@ -244,67 +244,67 @@ end
 
 function offline_alife()
 	-- xlog("offline_alife()")
-	-- берем рандомный уровень
+	-- ГЎГҐГ°ГҐГ¬ Г°Г Г­Г¤Г®Г¬Г­Г»Г© ГіГ°Г®ГўГҐГ­Гј
 	local lname = maps[math.random(table.getn(maps))]
 	local st = 0
 
-	-- если есть нпц на уровне который выбран
+	-- ГҐГ±Г«ГЁ ГҐГ±ГІГј Г­ГЇГ¶ Г­Г  ГіГ°Г®ГўГ­ГҐ ГЄГ®ГІГ®Г°Г»Г© ГўГ»ГЎГ°Г Г­
 	if off_npcs[lname] then
-		-- получить количество сталкеров
+		-- ГЇГ®Г«ГіГ·ГЁГІГј ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® Г±ГІГ Г«ГЄГҐГ°Г®Гў
 		st = table.getn(off_npcs[lname].stalkers)
 	end
 	if st>0 then
 
 		for search = 1,search_intensivity do
 
-			-- берем рандомный номер сталкера
+			-- ГЎГҐГ°ГҐГ¬ Г°Г Г­Г¤Г®Г¬Г­Г»Г© Г­Г®Г¬ГҐГ° Г±ГІГ Г«ГЄГҐГ°Г 
 			local rnd = math.random(st)
 
 			if off_npcs[lname].stalkers[rnd] then
 
-				-- считаем его как жертву
+				-- Г±Г·ГЁГІГ ГҐГ¬ ГҐГЈГ® ГЄГ ГЄ Г¦ГҐГ°ГІГўГі
 				local victim = alife():object(off_npcs[lname].stalkers[rnd].id)
 
 				if victim and not victim.online and victim.health and victim.can_switch_online and victim:health()>0 and victim:can_switch_online() then
-					-- если чувак оффлайн и жив и может перейти онлайн
+					-- ГҐГ±Г«ГЁ Г·ГіГўГ ГЄ Г®ГґГґГ«Г Г©Г­ ГЁ Г¦ГЁГў ГЁ Г¬Г®Г¦ГҐГІ ГЇГҐГ°ГҐГ©ГІГЁ Г®Г­Г«Г Г©Г­
 
-					-- получаем его обстоятельства
+					-- ГЇГ®Г«ГіГ·Г ГҐГ¬ ГҐГЈГ® Г®ГЎГ±ГІГ®ГїГІГҐГ«ГјГ±ГІГўГ 
 					local vdata = collect_info(victim,lname)
 
-					-- проверяем у него творится
+					-- ГЇГ°Г®ГўГҐГ°ГїГҐГ¬ Гі Г­ГҐГЈГ® ГІГўГ®Г°ГЁГІГ±Гї
 					if table.getn(vdata.enemies)>0 then
-						-- если есть враги поблизости
+						-- ГҐГ±Г«ГЁ ГҐГ±ГІГј ГўГ°Г ГЈГЁ ГЇГ®ГЎГ«ГЁГ§Г®Г±ГІГЁ
 
 						on_enemies_found(victim, vdata)
 						break
 					elseif table.getn(vdata.monsters)>0 then
-						-- если есть монстры
+						-- ГҐГ±Г«ГЁ ГҐГ±ГІГј Г¬Г®Г­Г±ГІГ°Г»
 
 						on_monsters_found(victim, vdata)
 						break
 					elseif table.getn(vdata.corpses.stalkers)>0 then
-						-- если обнаружил труп сталкера
+						-- ГҐГ±Г«ГЁ Г®ГЎГ­Г Г°ГіГ¦ГЁГ« ГІГ°ГіГЇ Г±ГІГ Г«ГЄГҐГ°Г 
 
 						on_npc_corpses_found(victim, vdata)
 						break
 					elseif table.getn(vdata.corpses.monsters)>0 then
-						-- если обнаружил труп монстра
+						-- ГҐГ±Г«ГЁ Г®ГЎГ­Г Г°ГіГ¦ГЁГ« ГІГ°ГіГЇ Г¬Г®Г­Г±ГІГ°Г 
 
 						on_monster_corpses_found(victim, vdata)
 						break
 					elseif table.getn(vdata.weapons.seen)>0 then
-						-- если нашел оружие
+						-- ГҐГ±Г«ГЁ Г­Г ГёГҐГ« Г®Г°ГіГ¦ГЁГҐ
 
 						on_weapons_found(victim, vdata)
 						break
 					elseif table.getn(vdata.artefacts)>0 then
-						-- если нашел артефакт
+						-- ГҐГ±Г«ГЁ Г­Г ГёГҐГ« Г Г°ГІГҐГґГ ГЄГІ
 
 						on_artifacts_found(victim, vdata)
 						break
 					elseif items[victim.id] and table.getn(items[victim.id]) > 0 then
-						-- если есть предметы ?? неуверен
-						-- но вобщем тут будет обрабатываться торговля
+						-- ГҐГ±Г«ГЁ ГҐГ±ГІГј ГЇГ°ГҐГ¤Г¬ГҐГІГ» ?? Г­ГҐГіГўГҐГ°ГҐГ­
+						-- Г­Г® ГўГ®ГЎГ№ГҐГ¬ ГІГіГІ ГЎГіГ¤ГҐГІ Г®ГЎГ°Г ГЎГ ГІГ»ГўГ ГІГјГ±Гї ГІГ®Г°ГЈГ®ГўГ«Гї
 
 						local item_list = {}
 						local curr_wpn = get_npc_weapon(victim)
@@ -331,13 +331,13 @@ function offline_alife()
 end
 
 function collect_info(victim,map)
-	-- сбор информации об обстановке вокруг сталкера
+	-- Г±ГЎГ®Г° ГЁГ­ГґГ®Г°Г¬Г Г¶ГЁГЁ Г®ГЎ Г®ГЎГ±ГІГ Г­Г®ГўГЄГҐ ГўГ®ГЄГ°ГіГЈ Г±ГІГ Г«ГЄГҐГ°Г 
 	local vdata = {}
 	vdata.rank = victim:rank()
 	vdata.health = victim:health()
 	vdata.community = victim:community()
 	
-	-- поиск оружия
+	-- ГЇГ®ГЁГ±ГЄ Г®Г°ГіГ¦ГЁГї
 	local wp = table.getn(off_npcs[map].weapons)
 	vdata.fire_power = 0
 	vdata.weapons={own={},seen={}}
@@ -347,8 +347,8 @@ function collect_info(victim,map)
 				local weapon = alife():object(off_npcs[map].weapons[w].id)
 				if weapon then
 					if weapon.parent_id == victim.id then
-						-- если владелец оружия сам сталкер
-						-- добавить оружие в его собственные
+						-- ГҐГ±Г«ГЁ ГўГ«Г Г¤ГҐГ«ГҐГ¶ Г®Г°ГіГ¦ГЁГї Г±Г Г¬ Г±ГІГ Г«ГЄГҐГ°
+						-- Г¤Г®ГЎГ ГўГЁГІГј Г®Г°ГіГ¦ГЁГҐ Гў ГҐГЈГ® Г±Г®ГЎГ±ГІГўГҐГ­Г­Г»ГҐ
 						table.insert(vdata.weapons.own, weapon)
 						local fd = utils.cfg_get_number(system_ini(), weapon:section_name(), "fire_distance", weapon, false, 1)
 						local bs = utils.cfg_get_number(system_ini(), weapon:section_name(), "bullet_speed", weapon, false, 1)
@@ -359,8 +359,8 @@ function collect_info(victim,map)
 						end
 					elseif weapon:can_switch_online() and victim.position:distance_to(weapon.position)<look_radius and sobj_is_far(weapon, to_actor) then
 						if weapon.parent_id==nil or weapon.parent_id==65535 or (alife():object(weapon.parent_id) and alife():object(weapon.parent_id):section_name()=="inventory_box") then
-							-- если сталкер мог увидеть оружие
-							-- добавить в те что видел
+							-- ГҐГ±Г«ГЁ Г±ГІГ Г«ГЄГҐГ° Г¬Г®ГЈ ГіГўГЁГ¤ГҐГІГј Г®Г°ГіГ¦ГЁГҐ
+							-- Г¤Г®ГЎГ ГўГЁГІГј Гў ГІГҐ Г·ГІГ® ГўГЁГ¤ГҐГ«
 							table.insert(vdata.weapons.seen, weapon)
 						end
 					end
@@ -369,7 +369,7 @@ function collect_info(victim,map)
 		end
 	end
 	
-	-- поиск сталкеров
+	-- ГЇГ®ГЁГ±ГЄ Г±ГІГ Г«ГЄГҐГ°Г®Гў
 	vdata.friends={}
 	vdata.enemies={}
 	vdata.corpses={monsters={},stalkers={}}
@@ -379,19 +379,19 @@ function collect_info(victim,map)
 				local opponent = alife():object(off_npcs[map].stalkers[a].id)
 				if opponent and opponent.id~=victim.id and opponent.health and opponent.can_switch_online and opponent:can_switch_online() then
 					if victim.position:distance_to(opponent.position)<look_radius then
-					-- если опонент в радиусе видимости
+					-- ГҐГ±Г«ГЁ Г®ГЇГ®Г­ГҐГ­ГІ Гў Г°Г Г¤ГЁГіГ±ГҐ ГўГЁГ¤ГЁГ¬Г®Г±ГІГЁ
 						if opponent:health()>0 then
-						-- если опонент жив
+						-- ГҐГ±Г«ГЁ Г®ГЇГ®Г­ГҐГ­ГІ Г¦ГЁГў
 							local rel = relation_check(victim,opponent)
 							if rel>=rel_friend then
-								-- если опонент друг
+								-- ГҐГ±Г«ГЁ Г®ГЇГ®Г­ГҐГ­ГІ Г¤Г°ГіГЈ
 								table.insert(vdata.friends, opponent)
 							elseif rel<=rel_enemy then
-								-- если враг
+								-- ГҐГ±Г«ГЁ ГўГ°Г ГЈ
 								table.insert(vdata.enemies, opponent)
 							end
 						else
-						-- если не жив значит труп
+						-- ГҐГ±Г«ГЁ Г­ГҐ Г¦ГЁГў Г§Г­Г Г·ГЁГІ ГІГ°ГіГЇ
 							if (sobj_is_far(opponent, to_actor)) then
 								table.insert(vdata.corpses.stalkers, opponent)
 							end
@@ -401,7 +401,7 @@ function collect_info(victim,map)
 			end
 		end
 	end
-	-- поиск монстров
+	-- ГЇГ®ГЁГ±ГЄ Г¬Г®Г­Г±ГІГ°Г®Гў
 	vdata.monsters={}
 	if off_npcs[map].monsters then
 		if table.getn(off_npcs[map].monsters)>0 then
@@ -409,12 +409,12 @@ function collect_info(victim,map)
 				if off_npcs[map].monsters[a] then
 					local monster = alife():object(off_npcs[map].monsters[a].id)
 					if monster and monster.health and monster.can_switch_online and monster:can_switch_online() and victim.position:distance_to(monster.position)<look_radius then
-					-- если монстр в поле зрения
+					-- ГҐГ±Г«ГЁ Г¬Г®Г­Г±ГІГ° Гў ГЇГ®Г«ГҐ Г§Г°ГҐГ­ГЁГї
 						if monster:health()>0 then
-						-- если монстр живой
+						-- ГҐГ±Г«ГЁ Г¬Г®Г­Г±ГІГ° Г¦ГЁГўГ®Г©
 							table.insert(vdata.monsters, monster)
 						else
-						-- если тушка монстра
+						-- ГҐГ±Г«ГЁ ГІГіГёГЄГ  Г¬Г®Г­Г±ГІГ°Г 
 							if (sobj_is_far(monster, to_actor)) then
 								table.insert(vdata.corpses.monsters, monster)
 							end
@@ -424,7 +424,7 @@ function collect_info(victim,map)
 			end
 		end
 	end
-	-- поиск артефактов
+	-- ГЇГ®ГЁГ±ГЄ Г Г°ГІГҐГґГ ГЄГІГ®Гў
 	vdata.artefacts={}
 	if off_npcs[map].artefacts then
 		if table.getn(off_npcs[map].artefacts)>0 then
@@ -432,11 +432,11 @@ function collect_info(victim,map)
 				if off_npcs[map].artefacts[a] then
 					local artefact = alife():object(off_npcs[map].artefacts[a].id)
 					if (artefact and artefact.can_switch_online and artefact:can_switch_online() and victim.position:distance_to(artefact.position)<look_radius and sobj_is_far(artefact, to_actor)) then
-					-- если артефакт в поле видимости
+					-- ГҐГ±Г«ГЁ Г Г°ГІГҐГґГ ГЄГІ Гў ГЇГ®Г«ГҐ ГўГЁГ¤ГЁГ¬Г®Г±ГІГЁ
 						if artefact.parent_id==nil or artefact.parent_id==65535 or (alife():object(artefact.parent_id) and (alife():object(artefact.parent_id):section_name()=="inventory_box" or (alife():object(artefact.parent_id):clsid()>172 and alife():object(artefact.parent_id):clsid()<180))) then
-						-- если артефакт не принадлежит комуто, или принадлежит но это к примеру коробка
+						-- ГҐГ±Г«ГЁ Г Г°ГІГҐГґГ ГЄГІ Г­ГҐ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ ГЄГ®Г¬ГіГІГ®, ГЁГ«ГЁ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁГІ Г­Г® ГЅГІГ® ГЄ ГЇГ°ГЁГ¬ГҐГ°Гі ГЄГ®Г°Г®ГЎГЄГ 
 							table.insert(vdata.artefacts, artefact)
-							-- запомним что мы его "видели"
+							-- Г§Г ГЇГ®Г¬Г­ГЁГ¬ Г·ГІГ® Г¬Г» ГҐГЈГ® "ГўГЁГ¤ГҐГ«ГЁ"
 						end
 					end
 				end
@@ -455,7 +455,7 @@ function relation_check(victim,opponent)
 end
 
 function on_enemies_found(victim, vdata)
-	-- функция обработки врагов, бой и всё такое
+	-- ГґГіГ­ГЄГ¶ГЁГї Г®ГЎГ°Г ГЎГ®ГІГЄГЁ ГўГ°Г ГЈГ®Гў, ГЎГ®Г© ГЁ ГўГ±Вё ГІГ ГЄГ®ГҐ
 	if (victim == nil or vdata == nil) then
 		return
 	end
@@ -504,11 +504,11 @@ function on_enemies_found(victim, vdata)
 			local to = team_B[b].player
 			distances[to.id] = {}
 			if (from and to and from.id and to.id) then
-				-- расстояние между враждующими
+				-- Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ Г¬ГҐГ¦Г¤Гі ГўГ°Г Г¦Г¤ГіГѕГ№ГЁГ¬ГЁ
 				local dist = math.floor(from.position:distance_to(to.position))
-				-- огневая мощь команды А с учетом расстояния друг до друга
+				-- Г®ГЈГ­ГҐГўГ Гї Г¬Г®Г№Гј ГЄГ®Г¬Г Г­Г¤Г» ГЂ Г± ГіГ·ГҐГІГ®Г¬ Г°Г Г±Г±ГІГ®ГїГ­ГЁГї Г¤Г°ГіГЈ Г¤Г® Г¤Г°ГіГЈГ 
 				local fp_A = math.floor(team_A[a].firepower / (dist / dist_coeff))
-				-- огневая мощь команды Б с учетом расстояния друг до друга
+				-- Г®ГЈГ­ГҐГўГ Гї Г¬Г®Г№Гј ГЄГ®Г¬Г Г­Г¤Г» ГЃ Г± ГіГ·ГҐГІГ®Г¬ Г°Г Г±Г±ГІГ®ГїГ­ГЁГї Г¤Г°ГіГЈ Г¤Г® Г¤Г°ГіГЈГ 
 				local fp_B = math.floor(team_B[b].firepower / (dist / dist_coeff))
 				
 				local item = {distance = dist, fpA = fp_A, fpB = fp_B}
@@ -517,17 +517,17 @@ function on_enemies_found(victim, vdata)
 			end
 		end
 	end
-	-- сортируем команды по рангу
+	-- Г±Г®Г°ГІГЁГ°ГіГҐГ¬ ГЄГ®Г¬Г Г­Г¤Г» ГЇГ® Г°Г Г­ГЈГі
 	table.sort(team_A, function(a,b) return a.rank > b.rank end)
 	table.sort(team_B, function(a,b) return a.rank > b.rank end)
-	local size_A = table.getn(team_A) -- размер комадны
+	local size_A = table.getn(team_A) -- Г°Г Г§Г¬ГҐГ° ГЄГ®Г¬Г Г¤Г­Г»
 	local size_B = table.getn(team_B)
-	local died_A = 0 -- количество погибших
+	local died_A = 0 -- ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГЇГ®ГЈГЁГЎГёГЁГµ
 	local died_B = 0
-	-- далее идут боевые раунды
+	-- Г¤Г Г«ГҐГҐ ГЁГ¤ГіГІ ГЎГ®ГҐГўГ»ГҐ Г°Г ГіГ­Г¤Г»
 	for i=1, max_rounds do
 		if (table.getn(team_A) >0 and table.getn(team_B) > 0) then
-		-- если в обоих командах остались бойцы
+		-- ГҐГ±Г«ГЁ Гў Г®ГЎГ®ГЁГµ ГЄГ®Г¬Г Г­Г¤Г Гµ Г®Г±ГІГ Г«ГЁГ±Гј ГЎГ®Г©Г¶Г»
 			local index = table.getn(team_A)
 			local attacker
 			local defender
@@ -539,24 +539,24 @@ function on_enemies_found(victim, vdata)
 				index = table.getn(team_B)
 			end
 			for j = 1, index do
-				-- атакующий - боец под номером j из команды А
+				-- Г ГІГ ГЄГіГѕГ№ГЁГ© - ГЎГ®ГҐГ¶ ГЇГ®Г¤ Г­Г®Г¬ГҐГ°Г®Г¬ j ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г» ГЂ
 				attacker = team_A[j]
-				-- защищающийся - случайный боец из команды Б
+				-- Г§Г Г№ГЁГ№Г ГѕГ№ГЁГ©Г±Гї - Г±Г«ГіГ·Г Г©Г­Г»Г© ГЎГ®ГҐГ¶ ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г» ГЃ
 				defender = team_B[math.random(table.getn(team_B))]
 				if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
-				-- если оба живы
-					-- информация по расстояним и огневой мощи между двумя бойцами
+				-- ГҐГ±Г«ГЁ Г®ГЎГ  Г¦ГЁГўГ»
+					-- ГЁГ­ГґГ®Г°Г¬Г Г¶ГЁГї ГЇГ® Г°Г Г±Г±ГІГ®ГїГ­ГЁГ¬ ГЁ Г®ГЈГ­ГҐГўГ®Г© Г¬Г®Г№ГЁ Г¬ГҐГ¦Г¤Гі Г¤ГўГіГ¬Гї ГЎГ®Г©Г¶Г Г¬ГЁ
 					attack_info = distances[attacker.player.id][defender.player.id]
-					-- вероятность попадания учитывая ранг
+					-- ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј ГЇГ®ГЇГ Г¤Г Г­ГЁГї ГіГ·ГЁГІГ»ГўГ Гї Г°Г Г­ГЈ
 					rank_hit_chance = math.floor((attacker.rank - defender.rank) / 50)
-					-- вероятность попадания учитывая расстояние
+					-- ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј ГЇГ®ГЇГ Г¤Г Г­ГЁГї ГіГ·ГЁГІГ»ГўГ Гї Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ
 					distance_hit_chance = 100 - math.floor((attack_info.distance) / 1.5)
-					-- суммарная вероятность попадания
+					-- Г±ГіГ¬Г¬Г Г°Г­Г Гї ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГј ГЇГ®ГЇГ Г¤Г Г­ГЁГї
 					hit_chance = distance_hit_chance + rank_hit_chance
 					if ((math.random() * 100) < hit_chance) then
-					-- если попал
+					-- ГҐГ±Г«ГЁ ГЇГ®ГЇГ Г«
 						if (attack_info.fp >= base_fp) then
-						-- если огневая мощь больше базовой то ранение смертельно
+						-- ГҐГ±Г«ГЁ Г®ГЈГ­ГҐГўГ Гї Г¬Г®Г№Гј ГЎГ®Г«ГјГёГҐ ГЎГ Г§Г®ГўГ®Г© ГІГ® Г°Г Г­ГҐГ­ГЁГҐ Г±Г¬ГҐГ°ГІГҐГ«ГјГ­Г®
 							defender.health = 0
 						else
 							defender.health = defender.health - (attack_info.fp / base_fp)
@@ -566,28 +566,28 @@ function on_enemies_found(victim, vdata)
 						end
 						
 						if (defender.health <= 0) then
-						-- если защищающийся умер
+						-- ГҐГ±Г«ГЁ Г§Г Г№ГЁГ№Г ГѕГ№ГЁГ©Г±Гї ГіГ¬ГҐГ°
 							if (IsStalker(attacker.player) and attacker.player.community) then
 								local m_comm = attacker.player:community()
 								if (m_comm == "stalker" or m_comm == "dolg" or m_comm == "freedom") then
-								-- если атакующий был сталкером долговцем или свободовцем
-								-- увеличим ранг
+								-- ГҐГ±Г«ГЁ Г ГІГ ГЄГіГѕГ№ГЁГ© ГЎГ»Г« Г±ГІГ Г«ГЄГҐГ°Г®Г¬ Г¤Г®Г«ГЈГ®ГўГ¶ГҐГ¬ ГЁГ«ГЁ Г±ГўГ®ГЎГ®Г¤Г®ГўГ¶ГҐГ¬
+								-- ГіГўГҐГ«ГЁГ·ГЁГ¬ Г°Г Г­ГЈ
 									local coeff = 1
 									if (defender.rank < attacker.rank) then
-									-- если убил ниже себя по рангу то прибавка будет меньше
-									-- так как цель была относительно слабая
+									-- ГҐГ±Г«ГЁ ГіГЎГЁГ« Г­ГЁГ¦ГҐ Г±ГҐГЎГї ГЇГ® Г°Г Г­ГЈГі ГІГ® ГЇГ°ГЁГЎГ ГўГЄГ  ГЎГіГ¤ГҐГІ Г¬ГҐГ­ГјГёГҐ
+									-- ГІГ ГЄ ГЄГ ГЄ Г¶ГҐГ«Гј ГЎГ»Г«Г  Г®ГІГ­Г®Г±ГЁГІГҐГ«ГјГ­Г® Г±Г«Г ГЎГ Гї
 										coeff = 0.5
 									end
 									if (defender.rank > attacker.rank) then
-									-- если убил выше себя по рангу то прибавка будет больше
+									-- ГҐГ±Г«ГЁ ГіГЎГЁГ« ГўГ»ГёГҐ Г±ГҐГЎГї ГЇГ® Г°Г Г­ГЈГі ГІГ® ГЇГ°ГЁГЎГ ГўГЄГ  ГЎГіГ¤ГҐГІ ГЎГ®Г«ГјГёГҐ
 										coeff = 2
 									end
 									attacker.player:set_rank(attacker.player:rank() + math.floor(rate_kill_base * coeff))
 								end
 							end
-							-- сообщить менеджеру новостей о том что убит защищавшийся сталкер
+							-- Г±Г®Г®ГЎГ№ГЁГІГј Г¬ГҐГ­ГҐГ¤Г¦ГҐГ°Гі Г­Г®ГўГ®Г±ГІГҐГ© Г® ГІГ®Г¬ Г·ГІГ® ГіГЎГЁГІ Г§Г Г№ГЁГ№Г ГўГёГЁГ©Г±Гї Г±ГІГ Г«ГЄГҐГ°
 							amk_news_main.on_offline_death(defender.player, attacker.player, attacker.weapon)
-							-- обработать вещи убитого
+							-- Г®ГЎГ°Г ГЎГ®ГІГ ГІГј ГўГҐГ№ГЁ ГіГЎГЁГІГ®ГЈГ®
 							local itA
 							local l_objA
 							local item_listA = {}
@@ -619,16 +619,16 @@ function on_enemies_found(victim, vdata)
 				else
 				end
 			end
-			-- и тогда же всё наоборот
-			-- обрабатываем бойца под номером j но уже из команды Б
+			-- ГЁ ГІГ®ГЈГ¤Г  Г¦ГҐ ГўГ±Вё Г­Г Г®ГЎГ®Г°Г®ГІ
+			-- Г®ГЎГ°Г ГЎГ ГІГ»ГўГ ГҐГ¬ ГЎГ®Г©Г¶Г  ГЇГ®Г¤ Г­Г®Г¬ГҐГ°Г®Г¬ j Г­Г® ГіГ¦ГҐ ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г» ГЃ
 			if (team_B[j] ~= nil) then
 				attacker = team_B[j]
-				-- защищающийся - случайный боец из команды А
+				-- Г§Г Г№ГЁГ№Г ГѕГ№ГЁГ©Г±Гї - Г±Г«ГіГ·Г Г©Г­Г»Г© ГЎГ®ГҐГ¶ ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г» ГЂ
 				defender = team_A[math.random(table.getn(team_A))]
 				if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
-				-- если оба живы
-				-- по сути, дальше всё то же что было и выше,
-				-- так что коментировать тут не буду
+				-- ГҐГ±Г«ГЁ Г®ГЎГ  Г¦ГЁГўГ»
+				-- ГЇГ® Г±ГіГІГЁ, Г¤Г Г«ГјГёГҐ ГўГ±Вё ГІГ® Г¦ГҐ Г·ГІГ® ГЎГ»Г«Г® ГЁ ГўГ»ГёГҐ,
+				-- ГІГ ГЄ Г·ГІГ® ГЄГ®Г¬ГҐГ­ГІГЁГ°Г®ГўГ ГІГј ГІГіГІ Г­ГҐ ГЎГіГ¤Гі
 					attack_info = distances[attacker.player.id][defender.player.id]
 					rank_hit_chance = math.floor((attacker.rank - defender.rank) / 50)
 					distance_hit_chance = 100 - math.floor((attack_info.distance) / 1.5)
@@ -690,33 +690,33 @@ function on_enemies_found(victim, vdata)
 					end
 				end
 			end
-		else -- относится к if (table.getn(team_A) >0 and table.getn(team_B) > 0)
-		-- если хотя бы в одной команде никого не осталось
-		-- прекратить бой
+		else -- Г®ГІГ­Г®Г±ГЁГІГ±Гї ГЄ if (table.getn(team_A) >0 and table.getn(team_B) > 0)
+		-- ГҐГ±Г«ГЁ ГµГ®ГІГї ГЎГ» Гў Г®Г¤Г­Г®Г© ГЄГ®Г¬Г Г­Г¤ГҐ Г­ГЁГЄГ®ГЈГ® Г­ГҐ Г®Г±ГІГ Г«Г®Г±Гј
+		-- ГЇГ°ГҐГЄГ°Г ГІГЁГІГј ГЎГ®Г©
 			break
 		end
-		-- итог раунда
-		-- пробежимся еще раз по командам
-		-- подсчитаем потери и поубираем убитых за этот раунд
+		-- ГЁГІГ®ГЈ Г°Г ГіГ­Г¤Г 
+		-- ГЇГ°Г®ГЎГҐГ¦ГЁГ¬Г±Гї ГҐГ№ГҐ Г°Г Г§ ГЇГ® ГЄГ®Г¬Г Г­Г¤Г Г¬
+		-- ГЇГ®Г¤Г±Г·ГЁГІГ ГҐГ¬ ГЇГ®ГІГҐГ°ГЁ ГЁ ГЇГ®ГіГЎГЁГ°Г ГҐГ¬ ГіГЎГЁГІГ»Гµ Г§Г  ГЅГІГ®ГІ Г°Г ГіГ­Г¤
 		for kk, vv in pairs(team_A) do
 			if (vv.health <=0) then
-				-- если убит
-				-- выставить здоровье нпц в ноль
+				-- ГҐГ±Г«ГЁ ГіГЎГЁГІ
+				-- ГўГ»Г±ГІГ ГўГЁГІГј Г§Г¤Г®Г°Г®ГўГјГҐ Г­ГЇГ¶ Гў Г­Г®Г«Гј
 				set_npc_health(vv.player, 0)
-				-- убрать из команды
+				-- ГіГЎГ°Г ГІГј ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г»
 				table.remove(team_A, kk)
-				-- увеличить счетчик убитых
+				-- ГіГўГҐГ«ГЁГ·ГЁГІГј Г±Г·ГҐГІГ·ГЁГЄ ГіГЎГЁГІГ»Гµ
 				died_A = died_A + 1
 			elseif (vv.health <= health_wound and vv.health > 0) then
-				-- если здоровье выше ноля но ниже или равно порога ранености
+				-- ГҐГ±Г«ГЁ Г§Г¤Г®Г°Г®ГўГјГҐ ГўГ»ГёГҐ Г­Г®Г«Гї Г­Г® Г­ГЁГ¦ГҐ ГЁГ«ГЁ Г°Г ГўГ­Г® ГЇГ®Г°Г®ГЈГ  Г°Г Г­ГҐГ­Г®Г±ГІГЁ
 				set_npc_health(vv.player, health_wound_set)
-				-- послать новость о том что тяжело ранен
+				-- ГЇГ®Г±Г«Г ГІГј Г­Г®ГўГ®Г±ГІГј Г® ГІГ®Г¬ Г·ГІГ® ГІГїГ¦ГҐГ«Г® Г°Г Г­ГҐГ­
 				amk_news_main.on_offline_wound(vv.player)
-				-- убрать из команды
+				-- ГіГЎГ°Г ГІГј ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г»
 				table.remove(team_A, kk)
 			end
 		end
-		-- тут то же что и с командой выше
+		-- ГІГіГІ ГІГ® Г¦ГҐ Г·ГІГ® ГЁ Г± ГЄГ®Г¬Г Г­Г¤Г®Г© ГўГ»ГёГҐ
 		for kk, vv in pairs(team_B) do
 			if (vv.health <=0) then
 				set_npc_health(vv.player, 0) table.remove(team_B, kk) died_B = died_B + 1
@@ -729,7 +729,7 @@ function on_enemies_found(victim, vdata)
 	end
 end
 function on_monsters_found(victim, vdata)
--- функция обработки обнаруженных монстров
+-- ГґГіГ­ГЄГ¶ГЁГї Г®ГЎГ°Г ГЎГ®ГІГЄГЁ Г®ГЎГ­Г Г°ГіГ¦ГҐГ­Г­Г»Гµ Г¬Г®Г­Г±ГІГ°Г®Гў
 
 	if (victim == nil or vdata == nil) then
 		return
@@ -751,9 +751,9 @@ function on_monsters_found(victim, vdata)
 	table.insert(team_A, player)
 
 	if (vdata.friends and table.getn(vdata.friends) > 0) then
-	-- если есть друзья то они попытаются помочь
+	-- ГҐГ±Г«ГЁ ГҐГ±ГІГј Г¤Г°ГіГ§ГјГї ГІГ® Г®Г­ГЁ ГЇГ®ГЇГ»ГІГ ГѕГІГ±Гї ГЇГ®Г¬Г®Г·Гј
 		for i=1, table.getn(vdata.friends) do
-		-- собираем команду А
+		-- Г±Г®ГЎГЁГ°Г ГҐГ¬ ГЄГ®Г¬Г Г­Г¤Гі ГЂ
 			obj = vdata.friends[i]
 			if (obj) then
 				wpn = get_npc_weapon(obj)
@@ -766,9 +766,9 @@ function on_monsters_found(victim, vdata)
 		end
 	end
 	
-	-- собираем команду монстров
-	-- вообще странно что они скооперированы, тоесть кошки и собаки вместе будут воевать против людей
-	-- но с другой стороны - пусть будет
+	-- Г±Г®ГЎГЁГ°Г ГҐГ¬ ГЄГ®Г¬Г Г­Г¤Гі Г¬Г®Г­Г±ГІГ°Г®Гў
+	-- ГўГ®Г®ГЎГ№ГҐ Г±ГІГ°Г Г­Г­Г® Г·ГІГ® Г®Г­ГЁ Г±ГЄГ®Г®ГЇГҐГ°ГЁГ°Г®ГўГ Г­Г», ГІГ®ГҐГ±ГІГј ГЄГ®ГёГЄГЁ ГЁ Г±Г®ГЎГ ГЄГЁ ГўГ¬ГҐГ±ГІГҐ ГЎГіГ¤ГіГІ ГўГ®ГҐГўГ ГІГј ГЇГ°Г®ГІГЁГў Г«ГѕГ¤ГҐГ©
+	-- Г­Г® Г± Г¤Г°ГіГЈГ®Г© Г±ГІГ®Г°Г®Г­Г» - ГЇГіГ±ГІГј ГЎГіГ¤ГҐГІ
 
 	local params
 	for i=1, table.getn(vdata.monsters) do
@@ -797,7 +797,7 @@ function on_monsters_found(victim, vdata)
 			end
 		end
 	end
-	-- дальше собираем информацию о дистанциях и огневой мощи каждого игрока против каждого игрока вражеской группы
+	-- Г¤Г Г«ГјГёГҐ Г±Г®ГЎГЁГ°Г ГҐГ¬ ГЁГ­ГґГ®Г°Г¬Г Г¶ГЁГѕ Г® Г¤ГЁГ±ГІГ Г­Г¶ГЁГїГµ ГЁ Г®ГЈГ­ГҐГўГ®Г© Г¬Г®Г№ГЁ ГЄГ Г¦Г¤Г®ГЈГ® ГЁГЈГ°Г®ГЄГ  ГЇГ°Г®ГІГЁГў ГЄГ Г¦Г¤Г®ГЈГ® ГЁГЈГ°Г®ГЄГ  ГўГ°Г Г¦ГҐГ±ГЄГ®Г© ГЈГ°ГіГЇГЇГ»
 
 	local distances = {}
 	for a=1, table.getn(team_A) do
@@ -807,7 +807,7 @@ function on_monsters_found(victim, vdata)
 			if (from and to and from.id and to.id) then
 				local dist = math.floor(from.position:distance_to(to.position))
 				local fp_A = math.floor(team_A[a].firepower / (dist / dist_coeff))
-				-- при вычислении огневой мощи у монстров расстояние не учитывается
+				-- ГЇГ°ГЁ ГўГ»Г·ГЁГ±Г«ГҐГ­ГЁГЁ Г®ГЈГ­ГҐГўГ®Г© Г¬Г®Г№ГЁ Гі Г¬Г®Г­Г±ГІГ°Г®Гў Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ Г­ГҐ ГіГ·ГЁГІГ»ГўГ ГҐГІГ±Гї
 				local fp_B = math.floor(team_B[b].firepower)
 				local item = {distance = dist, fpA = fp_A, fpB = fp_B}
 				distances[from.id][to.id] = {distance = dist, fp = fp_A}
@@ -817,7 +817,7 @@ function on_monsters_found(victim, vdata)
 	end
 	
 
-	-- группы сортируются по рангам
+	-- ГЈГ°ГіГЇГЇГ» Г±Г®Г°ГІГЁГ°ГіГѕГІГ±Гї ГЇГ® Г°Г Г­ГЈГ Г¬
 	table.sort(team_A, function(a,b) return a.rank > b.rank end)
 	table.sort(team_B, function(a,b) return a.rank > b.rank end)
 	local size_A = table.getn(team_A)
@@ -843,19 +843,19 @@ function on_monsters_found(victim, vdata)
 				if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
 					attack_info = distances[attacker.player.id][defender.player.id]
 					rank_hit_chance = math.floor((attacker.rank - defender.rank) / 50)
-					-- тут учитывается не только расстояние но и скорость защищающегося
-					-- причем с каждым рангом расстояние сокращается
+					-- ГІГіГІ ГіГ·ГЁГІГ»ГўГ ГҐГІГ±Гї Г­ГҐ ГІГ®Г«ГјГЄГ® Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ Г­Г® ГЁ Г±ГЄГ®Г°Г®Г±ГІГј Г§Г Г№ГЁГ№Г ГѕГ№ГҐГЈГ®Г±Гї
+					-- ГЇГ°ГЁГ·ГҐГ¬ Г± ГЄГ Г¦Г¤Г»Г¬ Г°Г Г­ГЈГ®Г¬ Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ Г±Г®ГЄГ°Г Г№Г ГҐГІГ±Гї
 					local dii = math.floor(attack_info.distance - defender.speed * i * 5)
 					if (dii <=8) then
-						-- если расстояние слишком маленькое
+						-- ГҐГ±Г«ГЁ Г°Г Г±Г±ГІГ®ГїГ­ГЁГҐ Г±Г«ГЁГёГЄГ®Г¬ Г¬Г Г«ГҐГ­ГјГЄГ®ГҐ
 						dii = 45
 					end
 					distance_hit_chance = 100 - math.floor(dii / 1.5)
 					hit_chance = distance_hit_chance + rank_hit_chance
 					if ((math.random() * 100) < hit_chance) then
-						-- тут тоже интересно
-						-- учитывается имунитет монстра..
-						-- по хорошему чтото такое должно было быть и у сталкеров с брониками
+						-- ГІГіГІ ГІГ®Г¦ГҐ ГЁГ­ГІГҐГ°ГҐГ±Г­Г®
+						-- ГіГ·ГЁГІГ»ГўГ ГҐГІГ±Гї ГЁГ¬ГіГ­ГЁГІГҐГІ Г¬Г®Г­Г±ГІГ°Г ..
+						-- ГЇГ® ГµГ®Г°Г®ГёГҐГ¬Гі Г·ГІГ®ГІГ® ГІГ ГЄГ®ГҐ Г¤Г®Г«Г¦Г­Г® ГЎГ»Г«Г® ГЎГ»ГІГј ГЁ Гі Г±ГІГ Г«ГЄГҐГ°Г®Гў Г± ГЎГ°Г®Г­ГЁГЄГ Г¬ГЁ
 						if ( math.floor(attack_info.fp * defender.immunity) >= base_fp) then
 							defender.health = 0
 						else
@@ -879,7 +879,7 @@ function on_monsters_found(victim, vdata)
 								end
 							end
 							amk_news_main.on_offline_death(defender.player, attacker.player, attacker.weapon)
-							-- дальше судя по всему сбор трофеев с убитого
+							-- Г¤Г Г«ГјГёГҐ Г±ГіГ¤Гї ГЇГ® ГўГ±ГҐГ¬Гі Г±ГЎГ®Г° ГІГ°Г®ГґГҐГҐГў Г± ГіГЎГЁГІГ®ГЈГ®
 							local itA
 							local l_objA
 							local item_listA = {}
@@ -917,7 +917,7 @@ function on_monsters_found(victim, vdata)
 					if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
 						attack_info = distances[attacker.player.id][defender.player.id]
 						if (attack_info.distance - attacker.speed * i * 5 < attacker.attack_dist) then
-						-- если монстр не дальше дистанции атаки
+						-- ГҐГ±Г«ГЁ Г¬Г®Г­Г±ГІГ° Г­ГҐ Г¤Г Г«ГјГёГҐ Г¤ГЁГ±ГІГ Г­Г¶ГЁГЁ Г ГІГ ГЄГЁ
 							rank_hit_chance = math.floor((attacker.rank - defender.rank) / 50)
 							distance_hit_chance = 100
 							hit_chance = distance_hit_chance + rank_hit_chance
@@ -947,14 +947,14 @@ function on_monsters_found(victim, vdata)
 				end
 			end
 		end
-		else -- относится к if (table.getn(team_A) >0 and table.getn(team_B) > 0)
-		-- если хотя бы в одной команде никого не осталось
-		-- прекратить бой
+		else -- Г®ГІГ­Г®Г±ГЁГІГ±Гї ГЄ if (table.getn(team_A) >0 and table.getn(team_B) > 0)
+		-- ГҐГ±Г«ГЁ ГµГ®ГІГї ГЎГ» Гў Г®Г¤Г­Г®Г© ГЄГ®Г¬Г Г­Г¤ГҐ Г­ГЁГЄГ®ГЈГ® Г­ГҐ Г®Г±ГІГ Г«Г®Г±Гј
+		-- ГЇГ°ГҐГЄГ°Г ГІГЁГІГј ГЎГ®Г©
 			break
 		end
-		-- итог раунда
-		-- пробежимся еще раз по командам
-		-- подсчитаем потери и поубираем убитых за этот раунд
+		-- ГЁГІГ®ГЈ Г°Г ГіГ­Г¤Г 
+		-- ГЇГ°Г®ГЎГҐГ¦ГЁГ¬Г±Гї ГҐГ№ГҐ Г°Г Г§ ГЇГ® ГЄГ®Г¬Г Г­Г¤Г Г¬
+		-- ГЇГ®Г¤Г±Г·ГЁГІГ ГҐГ¬ ГЇГ®ГІГҐГ°ГЁ ГЁ ГЇГ®ГіГЎГЁГ°Г ГҐГ¬ ГіГЎГЁГІГ»Гµ Г§Г  ГЅГІГ®ГІ Г°Г ГіГ­Г¤
 		for kk, vv in pairs(team_A) do
 			if (vv.health <=0) then
 				set_npc_health(vv.player, 0)
@@ -982,7 +982,7 @@ function on_monsters_found(victim, vdata)
 end
 
 function on_npc_corpses_found(victim, vdata)
--- функция обработки трупов
+-- ГґГіГ­ГЄГ¶ГЁГї Г®ГЎГ°Г ГЎГ®ГІГЄГЁ ГІГ°ГіГЇГ®Гў
 	if (victim == nil or vdata == nil) then
 		return
 	end
@@ -1004,10 +1004,10 @@ function on_npc_corpses_found(victim, vdata)
 	for i=1, table.getn(vdata.corpses.stalkers) do
 		local corpse = vdata.corpses.stalkers[i]
 		if (corpse) then
-			-- если нашли труп
-			-- сообщим менеджеру новостей
+			-- ГҐГ±Г«ГЁ Г­Г ГёГ«ГЁ ГІГ°ГіГЇ
+			-- Г±Г®Г®ГЎГ№ГЁГ¬ Г¬ГҐГ­ГҐГ¤Г¦ГҐГ°Гі Г­Г®ГўГ®Г±ГІГҐГ©
 			amk_news_main.on_offline_corpse_found(victim, corpse)
-			-- соберем трофеи, если они есть
+			-- Г±Г®ГЎГҐГ°ГҐГ¬ ГІГ°Г®ГґГҐГЁ, ГҐГ±Г«ГЁ Г®Г­ГЁ ГҐГ±ГІГј
 			id = corpse.id
 			if (id and items[id]) then
 				for a=1, table.getn(items[id]) do
@@ -1031,7 +1031,7 @@ function on_npc_corpses_found(victim, vdata)
 end
 
 function on_monster_corpses_found(victim, vdata)
--- если найдем труп монстра
+-- ГҐГ±Г«ГЁ Г­Г Г©Г¤ГҐГ¬ ГІГ°ГіГЇ Г¬Г®Г­Г±ГІГ°Г 
 	if (victim == nil or vdata == nil) then
 		return
 	end
@@ -1078,7 +1078,7 @@ function on_monster_corpses_found(victim, vdata)
 end
 
 function on_weapons_found(victim, vdata)
--- если найдено оружие
+-- ГҐГ±Г«ГЁ Г­Г Г©Г¤ГҐГ­Г® Г®Г°ГіГ¦ГЁГҐ
 	if (victim == nil or vdata == nil) then
 		return
 	end
@@ -1112,7 +1112,7 @@ function on_artifacts_found(victim, vdata)
 	
 	if (in_debug == true) then
 		local lname = amk_tools.get_object_levelname(victim)
-		-- local s = "found arts ("..table.getn(vdata.weapons.seen)..") for "..victim.id.." on map "..lname		-- ошибка: ссылка на таблицу оружия
+		-- local s = "found arts ("..table.getn(vdata.weapons.seen)..") for "..victim.id.." on map "..lname		-- Г®ГёГЁГЎГЄГ : Г±Г±Г»Г«ГЄГ  Г­Г  ГІГ ГЎГ«ГЁГ¶Гі Г®Г°ГіГ¦ГЁГї
 		local s = "found arts ("..table.getn(vdata.artefacts)..") for "..victim.id.." on map "..lname
 		xlog(s)
 	end
@@ -1146,8 +1146,8 @@ function on_artifacts_found(victim, vdata)
 end
 
 function pick_item(npc, obj)
--- функция подбирания предмета
--- по сути создание такого же в инвентаре нпц и удаление оригинала
+-- ГґГіГ­ГЄГ¶ГЁГї ГЇГ®Г¤ГЎГЁГ°Г Г­ГЁГї ГЇГ°ГҐГ¤Г¬ГҐГІГ 
+-- ГЇГ® Г±ГіГІГЁ Г±Г®Г§Г¤Г Г­ГЁГҐ ГІГ ГЄГ®ГЈГ® Г¦ГҐ Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ Г­ГЇГ¶ ГЁ ГіГ¤Г Г«ГҐГ­ГЁГҐ Г®Г°ГЁГЈГЁГ­Г Г«Г 
 	local new = nil
 	if (npc and obj and db.actor and obj.id ~= db.actor:id()) then
 		local section = obj:section_name()
@@ -1275,8 +1275,8 @@ function dbg_show_team(team)
 end
 
 function process_trade(npc, item_list)
--- обработка торговли?
-	-- if 1==1 then				-- всегда выходить; зачем?
+-- Г®ГЎГ°Г ГЎГ®ГІГЄГ  ГІГ®Г°ГЈГ®ГўГ«ГЁ?
+	-- if 1==1 then				-- ГўГ±ГҐГЈГ¤Г  ГўГ»ГµГ®Г¤ГЁГІГј; Г§Г Г·ГҐГ¬?
 		-- return
 	-- end
 	local m_comm = ""
