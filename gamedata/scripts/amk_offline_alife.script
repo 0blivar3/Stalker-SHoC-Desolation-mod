@@ -806,7 +806,7 @@ function on_monsters_found(victim, vdata)
 			local to = team_B[b].player
 			if not distances[to.id] then distances[to.id] = {} end
 			if (from and to and from.id and to.id) then
-				local dist = math.floor(from.position:distance_to(to.position))
+				local dist = math.max(1, math.floor(from.position:distance_to(to.position)))
 				local fp_A = math.floor(team_A[a].firepower / (dist / dist_coeff))
 				-- ïðè âû÷èñëåíèè îãíåâîé ìîùè ó ìîíñòðîâ ðàññòîÿíèå íå ó÷èòûâàåòñÿ
 				local fp_B = math.floor(team_B[b].firepower)
