@@ -54,7 +54,7 @@ local function get_weather_state()
     return "clear"
 end
 
-local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id, streak)
+local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id)
     if not db.actor then
         return
     end
@@ -63,7 +63,6 @@ local function store_dynamic_weather(state, hour_stamp, until_stamp, weather_id,
     xr_logic.pstor_store(db.actor, "des_weather_stamp", hour_stamp)
     xr_logic.pstor_store(db.actor, "des_weather_until", until_stamp)
     xr_logic.pstor_store(db.actor, "des_weather_id", weather_id)
-    xr_logic.pstor_store(db.actor, "des_weather_streak", streak)
 end
 
 local function get_weather_duration(state)
@@ -126,18 +125,12 @@ local function update_dynamic_weather(force)
 
     local current_state = get_weather_state()
     local until_stamp = xr_logic.pstor_retrieve(db.actor, "des_weather_until", -1)
-    local streak = xr_logic.pstor_retrieve(db.actor, "des_weather_streak", 1)
     local next_state = current_state
 
     -- Keep the current weather until its randomly selected duration expires.
     -- The LTX transition section starts the visual transition on the following hour.
     if until_stamp < 0 or hour_stamp >= until_stamp then
         next_state = get_next_weather_state(current_state)
-        if next_state == current_state then
-            streak = streak + 1
-        else
-            streak = 1
-        end
         until_stamp = hour_stamp + get_weather_duration(next_state)
     end
 
@@ -147,7 +140,7 @@ local function update_dynamic_weather(force)
     -- previous section's daytime lighting after the in-game hour changes;
     -- reloading a save applies the current section and temporarily fixes it.
     level.set_weather(weather_id, true)
-    store_dynamic_weather(next_state, hour_stamp, until_stamp, weather_id, streak)
+    store_dynamic_weather(next_state, hour_stamp, until_stamp, weather_id)
 
     printf("DESOLATION WEATHER: %s -> %s, hour %02d, duration until %d",
         current_state, next_state, hour, until_stamp)
