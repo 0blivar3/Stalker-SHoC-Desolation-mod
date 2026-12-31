@@ -28,6 +28,7 @@ local simMaxCount = {
 	freedom_novice = 50, freedom_regular = 20, freedom_veteran = 26, freedom_master = 21,
 	bandit_novice = 40, bandit_regular = 50, bandit_veteran = 18, bandit_master = 10,
 	zombied_novice = 20, zombied_regular = 15, zombied_veteran = 10, zombied_master = 10,
+	padalshik_novice = 40, padalshik_regular = 50, padalshik_veteran = 18, padalshik_master = 10,
 	
 	rat_weak = 0,	
 	tushkano_weak = 150,

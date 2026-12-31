@@ -348,8 +348,8 @@ end
 			prior = 16, state = {0,1},
             -- online = true,
 			in_rest = "", out_rest = "",
-			predicate = function(obj_info)
-        					return obj_info.profile_name == "esc_shustryi"
+						predicate = function(obj_info)
+				return obj_info.profile_name == "esc_vasya_zabor"
 						end
 		}
 		table.insert(sj, t)
@@ -401,6 +401,18 @@ end
 			idle = 0,
 			prior = 0, state = {0,1},
 			in_rest = "", out_rest = "esc_lager_guard_kill_zone"
+		}
+		-- двое у костра во дворике (круглосуточно)
+		t = { section = "logic@esc_lager_dvorik_kamp",
+			idle = 0,
+			prior = 7, state = {0, 1},
+			in_rest = "", out_rest = ""
+		}
+		table.insert(sj, t)
+		t = { section = "logic@esc_lager_dvorik_kamp",
+			idle = 0,
+			prior = 7, state = {0, 1},
+			in_rest = "", out_rest = ""
 		}
 		table.insert(sj, t)
 	end

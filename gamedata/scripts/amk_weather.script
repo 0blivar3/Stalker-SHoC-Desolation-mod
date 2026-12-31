@@ -1,0 +1,132 @@
+-- Оптимизированный менеджер динамической погоды AMK
+-- Спецификация: Lua 5.1 (STALKER X-Ray Engine)
+
+sync_done = false
+amk_weather = false
+local dynlasthour
+local dynweathers = {}
+
+local indoor_level = {
+    l01_escape           = 0,
+    l02_garbage          = 0,
+    l03_agroprom         = 0,
+    l03u_agr_underground = 1,
+    l04_darkvalley       = 0,
+    l04u_labx18          = 1,
+    l05_bar              = 0,
+    l06_rostok           = 0,
+    l07_military         = 0,
+    l08_yantar           = 0,
+    l08u_brainlab        = 1,
+    l10_radar            = 0,
+    l10u_bunker          = 1,
+    l11_pripyat          = 0,
+    l12_stancia          = 0,
+    l12_stancia_2        = 0,
+    l12u_control_monolith = 1,
+    l12u_sarcofag        = 1
+}
+
+function on_spawn()
+    xiani.xlog("amk_weather:on_spawn")
+    local level_name = level.name()
+    local w
+    
+    if (level_name == 'l10_radar' and not has_alife_info("bun_antenna_off")) or (indoor_level[level_name] == 1) then
+        amk_weather = false
+        w = level.get_weather()
+    else
+        w = amk.load_variable("dynweather", nil)
+        if w == nil then
+            -- Безопасный дефолт, если переменная пустая
+            local hour = level.get_time_hours()
+            w = string.format("amk_pasmurno_pasmurno_%d", hour)
+        end
+    end
+
+    amk_weather = true
+    xiani.xlog("amk_weather:true | w=" .. tostring(w))
+    level.set_weather(w, true)
+    load_weathers()
+end
+
+function weather_manager()
+    if not sync_done then return end
+
+    local level_name = level.name()
+    if (level_name == 'l10_radar' and not has_alife_info("bun_antenna_off")) or (indoor_level[level_name] == 1) then
+        amk_weather = false
+        return
+    end
+
+    local hour = level.get_time_hours()
+    local dynlasthour = amk.load_variable("dynlasthour", -1)
+
+    if dynlasthour < hour or (hour == 0 and dynlasthour == 23) then
+        -- ИСПРАВЛЕНО: корректная проверка хэш-таблицы в Lua 5.1 через next() вместо table.getn
+        if next(dynweathers) == nil then
+            load_weathers()
+        end
+
+        local next_weather = nil
+        local rnd = math.random(1, 100)
+        local dynw = amk.load_variable("dynw", "pasmurno")
+
+        if dynweathers[dynw] then
+            for k, v in pairs(dynweathers[dynw]) do
+                if v >= rnd then
+                    next_weather = k
+                    break
+                end
+                rnd = rnd - v
+            end
+        end
+        
+        -- Фаллбэк на случай некорректных весов в конфигурационном файле
+        if not next_weather then next_weather = dynw end
+
+        local weather_string = string.format("amk_%s_%s_%d", dynw, next_weather, hour)
+        xiani.xlog("set weather " .. weather_string)
+        
+        level.set_weather(weather_string, false)
+        amk_weather = true
+
+        amk.save_variable("dynw", next_weather)
+        amk.save_variable("dynlasthour", hour)
+        amk.save_variable("dynweather", weather_string)
+    end
+end
+
+function load_weathers()
+    xiani.xlog("load weathers")
+    local w_ini = ini_file("weathers\\amk_weather_config.ltx")
+    local weather_section = "weathers"
+
+    if w_ini and w_ini:section_exist(weather_section) then
+        local lines_count = w_ini:line_count(weather_section)
+        for i = 0, (lines_count - 1) do
+            local _, weather_type, switch_section = w_ini:r_line(weather_section, i, "", "")
+            
+            if weather_type and switch_section and switch_section ~= "" then
+                dynweathers[weather_type] = {}
+                
+                if w_ini:section_exist(switch_section) then
+                    local switch_count = w_ini:line_count(switch_section)
+                    for si = 0, (switch_count - 1) do
+                        local _, next_weather_type, prob_str = w_ini:r_line(switch_section, si, "", "")
+                        
+                        if next_weather_type then
+                            local prob = 0
+                            if prob_str and prob_str ~= '' then
+                                prob = w_ini:r_float(switch_section, next_weather_type)
+                            end
+                            dynweathers[weather_type][next_weather_type] = prob
+                        end
+                    end
+                end
+            end
+        end
+    else
+        abort("amk_weather: section 'weathers' or amk_weather_config.ltx does not exist!")
+    end
+end

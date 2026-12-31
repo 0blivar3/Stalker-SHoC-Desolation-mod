@@ -779,6 +779,9 @@ end
 if obj:section() == "explosive_fuelcan" then
 gun_take_sound()
 end
+if obj:section() == "sleep_bag" then
+outfit_take_sound()
+end
 end
 
 function pistol_take_sound()

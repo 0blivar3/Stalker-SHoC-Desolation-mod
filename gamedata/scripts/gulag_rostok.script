@@ -1,0 +1,80 @@
+local t
+
+function load_job(sj, gname, type, squad, groups)
+    if type == "ros_smart_monster9" then
+        t = {
+            section = "logic@ros_smart_monster9_giant1",
+            idle = 0,
+            prior = 10,
+            state = {0},
+            squad = squad,
+            group = groups[0],
+            position_threshold = 100,
+            in_rest = "",
+            out_rest = ""
+        }
+        table.insert(sj, t)
+
+        t = {
+            section = "logic@ros_smart_monster9_giant2",
+            idle = 0,
+            prior = 9,
+            state = {0},
+            squad = squad,
+            group = groups[0],
+            position_threshold = 100,
+            in_rest = "",
+            out_rest = ""
+        }
+        table.insert(sj, t)
+
+    elseif type == "ros_smart_zombied_tunnel" then
+        local jobs = {
+            "logic@ros_smart_zombied_tunnel_walk1",
+            "logic@ros_smart_zombied_tunnel_walk2",
+            "logic@ros_smart_zombied_tunnel_guard1",
+            "logic@ros_smart_zombied_tunnel_guard2"
+        }
+        for i, sec in ipairs(jobs) do
+            t = {
+                section = sec,
+                idle = 0,
+                prior = 5,
+                state = {0},
+                squad = squad,
+                group = groups[0],
+                position_threshold = 100,
+                in_rest = "",
+                out_rest = ""
+            }
+            table.insert(sj, t)
+        end
+    end
+end
+
+function load_states(gname, type)
+    if type == "ros_smart_monster9" or type == "ros_smart_zombied_tunnel" then
+        return function(gulag)
+            return 0
+        end
+    end
+    return nil
+end
+
+function load_ltx(gname, type)
+    return nil
+end
+
+function checkStalker(npc_community, gulag_type, npc_rank, se_obj)
+    if gulag_type == "ros_smart_zombied_tunnel" then
+        return npc_community == "zombied"
+    end
+    return false
+end
+
+function checkMonster(npc_community, gulag_type, npc_rank, se_obj)
+    if gulag_type == "ros_smart_monster9" then
+        return npc_community == "giant"
+    end
+    return false
+end
