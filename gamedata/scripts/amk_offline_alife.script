@@ -104,6 +104,16 @@ function update()
 	end
 end
 
+function is_offline_alife_actor(obj)
+	if not obj or obj.m_story_id == nil or obj.m_story_id ~= 4294967296 then
+		return false
+	end
+	if obj_is_protected(obj) then
+		return false
+	end
+	return IsStalker(obj) or IsMonster(obj)
+end
+
 function add_fresh_meat(obj)
 	if obj and obj.m_game_vertex_id and db.actor and db.actor:id() ~= obj.id then
 		if game_graph():valid_vertex_id(obj.m_game_vertex_id) then
@@ -267,7 +277,7 @@ function offline_alife()
 				-- ñ÷èòàåì åãî êàê æåðòâó
 				local victim = alife():object(off_npcs[lname].stalkers[rnd].id)
 
-				if victim and not victim.online and victim.health and victim.can_switch_online and victim:health()>0 and victim:can_switch_online() then
+				if is_offline_alife_actor(victim) and IsStalker(victim) and not victim.online and victim.health and victim.can_switch_online and victim:health()>0 and victim:can_switch_online() then
 					-- åñëè ÷óâàê îôôëàéí è æèâ è ìîæåò ïåðåéòè îíëàéí
 
 					-- ïîëó÷àåì åãî îáñòîÿòåëüñòâà
@@ -458,7 +468,7 @@ end
 
 function on_enemies_found(victim, vdata)
 	-- ôóíêöèÿ îáðàáîòêè âðàãîâ, áîé è âñ¸ òàêîå
-	if (victim == nil or vdata == nil) then
+	if (not is_offline_alife_actor(victim) or not IsStalker(victim) or vdata == nil) then
 		return
 	end
 	if (in_debug == true) then
@@ -478,7 +488,7 @@ function on_enemies_found(victim, vdata)
 	if (vdata.friends and table.getn(vdata.friends) > 0) then
 		for i=1, table.getn(vdata.friends) do
 			obj = vdata.friends[i]
-			if (obj) then
+			if (obj and is_offline_alife_actor(obj) and IsStalker(obj)) then
 				wpn = get_npc_weapon(obj)
 				rank = obj:rank()
 				health = obj:health()
@@ -490,11 +500,8 @@ function on_enemies_found(victim, vdata)
 	end
 	for i=1, table.getn(vdata.enemies) do
 		obj = vdata.enemies[i]
-		if (obj) then
+		if (obj and is_offline_alife_actor(obj) and IsStalker(obj)) then
 			wpn = get_npc_weapon(obj)
-			if (wpn == nil) then
-				list_npc_items(obj)
-			end
 			rank = obj:rank() health = obj:health() firepower = get_weapon_firepower(wpn) player = {player = obj, weapon = wpn, rank = rank, health = health, firepower = firepower} table.insert(team_B, player)
 		end
 	end
@@ -731,7 +738,7 @@ end
 function on_monsters_found(victim, vdata)
 -- ôóíêöèÿ îáðàáîòêè îáíàðóæåííûõ ìîíñòðîâ
 
-	if (victim == nil or vdata == nil) then
+	if (not is_offline_alife_actor(victim) or not IsStalker(victim) or vdata == nil) then
 		return
 	end
 	if (in_debug == true) then
@@ -775,7 +782,7 @@ function on_monsters_found(victim, vdata)
 
 		obj = vdata.monsters[i]
 
-		if (obj) then
+		if (obj and is_offline_alife_actor(obj) and IsMonster(obj)) then
 
 			params = get_monster_params(obj)
 
@@ -1171,29 +1178,27 @@ function pick_item(npc, obj)
 end
 
 function get_npc_weapon(npc)
-	local obj = nil
-	local fp = 0
-	if (npc) then
-		local map = amk_tools.get_object_levelname(npc)
-			if (map and off_npcs[map]) then
-				local wp = table.getn(off_npcs[map].weapons)
-				if wp>0 then
-					for w=1,wp do
-						if off_npcs[map].weapons[w] then
-							local weapon = alife():object(off_npcs[map].weapons[w].id)
-							if weapon and weapon.parent_id == npc.id and isWeapon(weapon) then
-								local cur_fp = get_weapon_firepower(weapon)
-								if cur_fp > fp then
-									fp = cur_fp
-									obj = weapon
-								end
-							end
-						end
-					end
-				end
+	local best_weapon = nil
+	local best_firepower = 0
+	if not npc or not items or not items[npc.id] then
+		return nil
+	end
+
+	for i=1, table.getn(items[npc.id]) do
+		local entry = items[npc.id][i]
+		local weapon = nil
+		if entry and entry.id then
+			weapon = alife():object(entry.id)
+		end
+		if weapon and weapon.parent_id == npc.id and isWeapon(weapon) then
+			local firepower = get_weapon_firepower(weapon)
+			if firepower > best_firepower then
+				best_firepower = firepower
+				best_weapon = weapon
 			end
 		end
-	return obj
+	end
+	return best_weapon
 end
 
 function get_weapon_firepower(wpn)
@@ -1229,7 +1234,7 @@ function get_item_cost(item)
 end
 
 function set_npc_health(obj, health)
-	if (obj and health >=0 and health <=2) then
+	if (obj and is_offline_alife_actor(obj) and health >=0 and health <=2) then
 		if (_g.IsMonster(obj)) then
 			local tbl = amk_tools.read_monster_params(obj)
 			tbl.health = health
@@ -1240,21 +1245,6 @@ function set_npc_health(obj, health)
 			tbl.health = health
 			tbl.updhealth = health
 			amk_tools.write_stalker_params(tbl, obj)
-		end
-	end
-end
-
-function list_npc_items(obj)
-	if (obj) then
-		local it
-		local find = 0
-		for a=1,65534 do
-			it = alife():object(a)
-			if (it and it.parent_id == obj.id) then
-				if (_g.isWeapon(it)) then
-					find = it.id
-				end
-			end
 		end
 	end
 end
