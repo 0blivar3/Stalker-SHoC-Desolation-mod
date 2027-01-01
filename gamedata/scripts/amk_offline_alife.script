@@ -225,15 +225,17 @@ function update_tables(level)
 	local obj
 	for a=1,65534 do
 		obj = alife():object(a)
-		if (obj and alife():level_name(game_graph():vertex(obj.m_game_vertex_id):level_id())==level) then
-			add_fresh_meat(obj)
-		elseif (obj and obj.parent_id ~= nil) then
-			-- åñëè îáúåêò êîìóòî ïðåíàäëåæèò
-			-- ïðîâåðèòü ÷òî ïàðåíò íàõîäèòñÿ íà äàííîì óðîâíå (level êîòîðàÿ ïåðåäàåòñÿ â ýòó ôóíêöèþ)
+		if obj and obj.m_game_vertex_id and game_graph():valid_vertex_id(obj.m_game_vertex_id) then
+			local obj_map = alife():level_name(game_graph():vertex(obj.m_game_vertex_id):level_id())
+			if obj_map == level then
+				add_fresh_meat(obj)
+			end
+		elseif obj and obj.parent_id ~= nil then
+			-- If the object belongs to another object, check its parent's level.
 			local p_obj = alife():object(obj.parent_id)
-			if (p_obj) then
+			if p_obj and p_obj.m_game_vertex_id and game_graph():valid_vertex_id(p_obj.m_game_vertex_id) then
 				local p_map = alife():level_name(game_graph():vertex(p_obj.m_game_vertex_id):level_id())
-				if (p_map == level) then
+				if p_map == level then
 					add_fresh_meat(obj)
 				end
 			end
@@ -696,7 +698,8 @@ function on_enemies_found(victim, vdata)
 		-- èòîã ðàóíäà
 		-- ïðîáåæèìñÿ åùå ðàç ïî êîìàíäàì
 		-- ïîäñ÷èòàåì ïîòåðè è ïîóáèðàåì óáèòûõ çà ýòîò ðàóíä
-		for kk, vv in pairs(team_A) do
+		for kk = table.getn(team_A), 1, -1 do
+			local vv = team_A[kk]
 			if (vv.health <=0) then
 				-- åñëè óáèò
 				-- âûñòàâèòü çäîðîâüå íïö â íîëü
@@ -714,7 +717,8 @@ function on_enemies_found(victim, vdata)
 			end
 		end
 		-- òóò òî æå ÷òî è ñ êîìàíäîé âûøå
-		for kk, vv in pairs(team_B) do
+		for kk = table.getn(team_B), 1, -1 do
+			local vv = team_B[kk]
 			if (vv.health <=0) then
 				set_npc_health(vv.player, 0) table.remove(team_B, kk) died_B = died_B + 1
 			elseif (vv.health <= health_wound and vv.health > 0) then
@@ -950,7 +954,8 @@ function on_monsters_found(victim, vdata)
 		-- èòîã ðàóíäà
 		-- ïðîáåæèìñÿ åùå ðàç ïî êîìàíäàì
 		-- ïîäñ÷èòàåì ïîòåðè è ïîóáèðàåì óáèòûõ çà ýòîò ðàóíä
-		for kk, vv in pairs(team_A) do
+		for kk = table.getn(team_A), 1, -1 do
+			local vv = team_A[kk]
 			if (vv.health <=0) then
 				set_npc_health(vv.player, 0)
 				table.remove(team_A, kk)
@@ -960,7 +965,8 @@ function on_monsters_found(victim, vdata)
 				table.remove(team_A, kk)
 			end
 		end
-		for kk, vv in pairs(team_B) do
+		for kk = table.getn(team_B), 1, -1 do
+			local vv = team_B[kk]
 			if (vv.health <=0) then
 				set_npc_health(vv.player, 0)
 				table.remove(team_B, kk)
