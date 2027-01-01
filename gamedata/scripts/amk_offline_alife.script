@@ -763,7 +763,7 @@ function on_monsters_found(victim, vdata)
 		for i=1, table.getn(vdata.friends) do
 		-- ñîáèðàåì êîìàíäó À
 			obj = vdata.friends[i]
-			if (obj) then
+			if (obj and is_offline_alife_actor(obj) and IsStalker(obj)) then
 				wpn = get_npc_weapon(obj)
 				rank = obj:rank()
 				health = obj:health()
