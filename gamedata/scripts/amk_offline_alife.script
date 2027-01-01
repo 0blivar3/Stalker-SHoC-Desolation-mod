@@ -115,6 +115,13 @@ function is_offline_alife_actor(obj)
 end
 
 function add_fresh_meat(obj)
+	if obj and db.actor and db.actor:id() ~= obj.id and obj.parent_id ~= nil and not IsMonster(obj) and not IsStalker(obj) then
+		if not items[obj.parent_id] then
+			items[obj.parent_id] = {}
+		end
+		table.insert(items[obj.parent_id], obj)
+	end
+
 	if obj and obj.m_game_vertex_id and db.actor and db.actor:id() ~= obj.id then
 		if game_graph():valid_vertex_id(obj.m_game_vertex_id) then
 			local map=alife():level_name(game_graph():vertex(obj.m_game_vertex_id):level_id())
@@ -179,12 +186,6 @@ function add_fresh_meat(obj)
 						table.insert(off_npcs[map].artefacts, obj)
 					end
 				end
-			end
-			if (obj.parent_id ~= nil and IsMonster(obj)==false and IsStalker(obj)==false) then
-				if not items[obj.parent_id] then
-					items[obj.parent_id] = {}
-				end
-				table.insert(items[obj.parent_id], obj)
 			end
 		end
 	end
